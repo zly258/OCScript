@@ -15,12 +15,10 @@ namespace ModelScript.Application.Services
     public sealed class ScriptRunService
     {
         private static string T(string key, params object[] args) => LanguageManager.Instance.GetString(key, args);
-        private readonly ScriptValidator _validator;
         private readonly IScriptExecutionRuntime _runtime;
 
-        public ScriptRunService(ScriptValidator validator, IScriptExecutionRuntime runtime)
+        public ScriptRunService(IScriptExecutionRuntime runtime)
         {
-            _validator = validator ?? throw new ArgumentNullException(nameof(validator));
             _runtime = runtime ?? throw new ArgumentNullException(nameof(runtime));
         }
 
@@ -30,7 +28,7 @@ namespace ModelScript.Application.Services
             {
                 ScriptModelContextService.Normalize(script);
 
-                ScriptValidationResult validationResult = _validator.ValidateForRun(script);
+                ScriptValidationResult validationResult = ScriptValidator.ValidateForRun(script);
                 if (!validationResult.Success)
                     return ScriptRunResult.Fail(validationResult.GetMessage());
 

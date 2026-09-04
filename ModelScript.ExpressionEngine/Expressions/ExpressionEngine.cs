@@ -46,7 +46,7 @@ namespace ModelScript.Expressions
                 return result;
             }
 
-            return new ExpressionEvaluator().Evaluate(node, context, expression);
+            return ExpressionEvaluator.Evaluate(node, context, expression);
         }
 
         public static HashSet<string> GetVariables(string expression)
@@ -76,4 +76,3 @@ namespace ModelScript.Expressions
         }
     }
 }
-

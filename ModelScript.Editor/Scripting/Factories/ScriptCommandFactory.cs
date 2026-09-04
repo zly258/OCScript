@@ -111,7 +111,7 @@ namespace ModelScript.Scripting.Factories
             return result;
         }
 
-        private static IReadOnlyList<CommandDescriptor> BuildDescriptors<TBase>(
+        private static List<CommandDescriptor> BuildDescriptors<TBase>(
             IReadOnlyList<ScriptTypeRegistration<TBase>> registrations) where TBase : class
         {
             List<CommandDescriptor> descriptors = registrations

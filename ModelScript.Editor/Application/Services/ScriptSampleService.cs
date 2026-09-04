@@ -10,12 +10,11 @@ using System.IO;
 namespace ModelScript.Application.Services
 {
     /// <summary>
-    /// Service for discovering, loading, validating, and installing sample models into the user library.
-    /// Decoupled from UI controls and dialogs.
+    /// Operations for discovering, loading, validating, and installing sample models into the user library.
     /// </summary>
-    public sealed class ScriptSampleService
+    public static class ScriptSampleService
     {
-        public string ResolveSampleFilePath(string baseDirectory, string fileName, string culture = null)
+        public static string ResolveSampleFilePath(string baseDirectory, string fileName, string culture = null)
         {
             if (string.IsNullOrWhiteSpace(baseDirectory) || string.IsNullOrWhiteSpace(fileName))
                 return null;
@@ -35,13 +34,10 @@ namespace ModelScript.Application.Services
                 return enPath;
 
             string directPath = Path.Combine(baseDirectory, "Samples", fileName);
-            if (File.Exists(directPath))
-                return directPath;
-
-            return null;
+            return File.Exists(directPath) ? directPath : null;
         }
 
-        public ScriptInfo PrepareSampleForInstall(string filePath, ScriptValidator validator)
+        public static ScriptInfo PrepareSampleForInstall(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
                 throw new FileNotFoundException($"Sample file not found: {filePath}", filePath);
@@ -55,28 +51,25 @@ namespace ModelScript.Application.Services
             sample.Location = ScriptStoragePaths.GetScriptLibraryPath();
             ScriptModelContextService.Normalize(sample);
 
-            if (validator != null)
-            {
-                ScriptValidationResult validation = validator.ValidateForSave(sample);
-                if (!validation.Success)
-                    throw new InvalidDataException(validation.GetMessage());
-            }
+            ScriptValidationResult validation = ScriptValidator.ValidateForSave(sample);
+            if (!validation.Success)
+                throw new InvalidDataException(validation.GetMessage());
 
             return sample;
         }
 
-        public ScriptInfo InstallSample(string baseDirectory, string fileName, ScriptValidator validator, string culture = null)
+        public static ScriptInfo InstallSample(string baseDirectory, string fileName, string culture = null)
         {
             string path = ResolveSampleFilePath(baseDirectory, fileName, culture);
             if (path == null)
                 throw new FileNotFoundException($"Sample file '{fileName}' was not found.");
 
-            ScriptInfo sample = PrepareSampleForInstall(path, validator);
+            ScriptInfo sample = PrepareSampleForInstall(path);
             ScriptHelper.SaveToJson(sample);
             return sample;
         }
 
-        public IReadOnlyList<ScriptInfo> InstallAllSamples(string baseDirectory, string culture, ScriptValidator validator)
+        public static IReadOnlyList<ScriptInfo> InstallAllSamples(string baseDirectory, string culture)
         {
             List<ScriptInfo> installed = new();
             if (string.IsNullOrWhiteSpace(baseDirectory))
@@ -95,13 +88,13 @@ namespace ModelScript.Application.Services
             {
                 try
                 {
-                    ScriptInfo sample = PrepareSampleForInstall(file, validator);
+                    ScriptInfo sample = PrepareSampleForInstall(file);
                     ScriptHelper.SaveToJson(sample);
                     installed.Add(sample);
                 }
                 catch
                 {
-                    // Ignore corrupted individual sample files during batch import
+                    // Ignore corrupted individual sample files during batch import.
                 }
             }
 

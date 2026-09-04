@@ -16,7 +16,9 @@ namespace ModelScript.Application.Services
     /// </summary>
     public sealed class ScriptNameService
     {
-        private static string T(string key) => LanguageManager.Instance.GetString(key);
+        private readonly LanguageManager _languageManager = LanguageManager.Instance;
+
+        private string T(string key) => _languageManager.GetString(key);
 
         public string GenerateScriptName(IEnumerable<string> existingNames)
         {
@@ -30,7 +32,7 @@ namespace ModelScript.Application.Services
             HashSet<string> existingNames = new HashSet<string>(
                 parameterNames.Concat(reservedNames ?? Array.Empty<string>())
                     .Where(x => !string.IsNullOrWhiteSpace(x)),
-                System.StringComparer.OrdinalIgnoreCase);
+                StringComparer.OrdinalIgnoreCase);
 
             for (int index = 0; index < 1000; index++)
             {
@@ -74,14 +76,13 @@ namespace ModelScript.Application.Services
             CommandDescriptor descriptor = ScriptCommandFactory.GetTransformDescriptor(transform.GetType());
             if (descriptor != null && !string.IsNullOrWhiteSpace(descriptor.DisplayNameKey))
             {
-                string localized = LanguageManager.Instance.GetString(descriptor.DisplayNameKey);
+                string localized = _languageManager.GetString(descriptor.DisplayNameKey);
                 if (!string.IsNullOrWhiteSpace(localized))
                     return localized;
             }
 
             return transform.GetType().Name;
         }
-
 
         public string GetParameterDisplayName(ScriptParameterInfo parameter)
         {
@@ -96,13 +97,13 @@ namespace ModelScript.Application.Services
             if (command == null)
                 return string.Empty;
 
-            if (!string.IsNullOrWhiteSpace(command.Name) && !string.Equals(command.Name, command.GetType().Name, System.StringComparison.Ordinal))
+            if (!string.IsNullOrWhiteSpace(command.Name) && !string.Equals(command.Name, command.GetType().Name, StringComparison.Ordinal))
                 return command.Name;
 
             return GetCommandTypeDisplayName(command);
         }
 
-        private static string GetCommandTypeDisplayName(BaseCommand command)
+        private string GetCommandTypeDisplayName(BaseCommand command)
         {
             if (command == null)
                 return string.Empty;
@@ -110,7 +111,7 @@ namespace ModelScript.Application.Services
             CommandDescriptor descriptor = ScriptCommandFactory.GetCommandDescriptor(command.GetType());
             if (descriptor != null && !string.IsNullOrWhiteSpace(descriptor.DisplayNameKey))
             {
-                string localized = LanguageManager.Instance.GetString(descriptor.DisplayNameKey);
+                string localized = _languageManager.GetString(descriptor.DisplayNameKey);
                 if (!string.IsNullOrWhiteSpace(localized) &&
                     !string.Equals(localized, descriptor.DisplayNameKey, StringComparison.Ordinal))
                 {
@@ -127,7 +128,7 @@ namespace ModelScript.Application.Services
                 return string.Empty;
 
             if (!string.IsNullOrWhiteSpace(transform.Name) &&
-                !string.Equals(transform.Name, transform.GetType().Name, System.StringComparison.Ordinal))
+                !string.Equals(transform.Name, transform.GetType().Name, StringComparison.Ordinal))
             {
                 return transform.Name;
             }
@@ -140,7 +141,9 @@ namespace ModelScript.Application.Services
             if (string.IsNullOrWhiteSpace(baseName))
                 baseName = T("DisplayName_Name");
 
-            HashSet<string> nameSet = new HashSet<string>((existingNames ?? Array.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x)), System.StringComparer.OrdinalIgnoreCase);
+            HashSet<string> nameSet = new HashSet<string>(
+                (existingNames ?? Array.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x)),
+                StringComparer.OrdinalIgnoreCase);
             string name = baseName;
             int index = 1;
             while (nameSet.Contains(name))
@@ -170,4 +173,3 @@ namespace ModelScript.Application.Services
         }
     }
 }
-

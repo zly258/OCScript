@@ -7,9 +7,9 @@ namespace ModelScript.Expressions.Evaluation
     /// <summary>
     /// Evaluates an expression syntax tree.
     /// </summary>
-    public sealed class ExpressionEvaluator
+    public static class ExpressionEvaluator
     {
-        public ExpressionEvaluationResult Evaluate(ExpressionNode node, ExpressionEvaluationContext context, string expression)
+        public static ExpressionEvaluationResult Evaluate(ExpressionNode node, ExpressionEvaluationContext context, string expression)
         {
             try
             {

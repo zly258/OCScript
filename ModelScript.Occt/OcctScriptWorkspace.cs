@@ -190,7 +190,7 @@ namespace ModelScript.Occt
                             if (!commands.TryGetValue(memberId, out BaseCommand member) || member == null || !member.GetIsDraw())
                                 continue;
                             IReadOnlyList<IGraphicEntity> memberBuilt = builder.CreateGraphics(member, runtime, context);
-                            memberBuilt = builder.ApplyCommandTransforms(group, memberBuilt, runtime);
+                            memberBuilt = ScriptGraphicBuilder.ApplyCommandTransforms(group, memberBuilt, runtime);
                             AddPreviewItems(items, root.Id, model, member, memberBuilt);
                         }
                     }

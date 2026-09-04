@@ -7,28 +7,22 @@ using System.Collections.Generic;
 namespace ModelScript.Application.Services
 {
     /// <summary>
-    /// Application-level editor session that owns script validation, persistence, runtime values,
+    /// Application-level editor session that owns script persistence, runtime values,
     /// library loading and execution. UI code coordinates presentation only.
     /// </summary>
     public sealed class ScriptEditorSession
     {
-        private readonly ScriptValidator _validator;
         private readonly ScriptLibraryService _library;
-        private readonly ScriptSaveService _save;
         private readonly ScriptRunService _run;
         private readonly ScriptValueRuntimeService _values;
 
-        public ScriptValidator Validator => _validator;
         public ScriptHistoryService History { get; } = new();
-        public ScriptSampleService Samples { get; } = new();
 
         public ScriptEditorSession(IScriptExecutionRuntime runtime)
         {
             ArgumentNullException.ThrowIfNull(runtime);
-            _validator = new ScriptValidator();
-            _library = new ScriptLibraryService(_validator);
-            _save = new ScriptSaveService(_validator);
-            _run = new ScriptRunService(_validator, runtime);
+            _library = new ScriptLibraryService();
+            _run = new ScriptRunService(runtime);
             _values = new ScriptValueRuntimeService();
         }
 
@@ -44,13 +38,9 @@ namespace ModelScript.Application.Services
 
         public Dictionary<string, object> GetValues() => _values.GetValues();
 
-        public ScriptValidationResult ValidateForSave(ScriptInfo script) => _validator.ValidateForSave(script);
-
-        public ScriptValidationResult ValidateForRun(ScriptInfo script) => _validator.ValidateForRun(script);
-
         public ScriptValidationResult Save(ScriptInfo script)
         {
-            ScriptValidationResult result = _save.Save(script);
+            ScriptValidationResult result = ScriptSaveService.Save(script);
             if (result.Success)
                 _values.Attach(script);
             return result;

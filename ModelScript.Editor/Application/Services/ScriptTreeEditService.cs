@@ -17,8 +17,12 @@ namespace ModelScript.Application.Services
     /// </summary>
     public sealed class ScriptTreeEditService
     {
-        private static string T(string key, params object[] args) => LanguageManager.Instance.GetString(key, args);
         private const string DefaultGroupName = "Default";
+        private readonly LanguageManager _languageManager = LanguageManager.Instance;
+        private readonly StringComparer _nameComparer = StringComparer.OrdinalIgnoreCase;
+        private readonly ScriptNameService _fallbackNameService = new();
+
+        private string T(string key, params object[] args) => _languageManager.GetString(key, args);
 
         public static TreeViewItem EnsureRoot(TreeView treeView)
         {
@@ -34,21 +38,29 @@ namespace ModelScript.Application.Services
                 Tag = "ScriptsRoot",
                 FontWeight = FontWeights.Bold
             };
-            TreeNodeHeaderService.SetHeader(root, ModelScript.Localization.LanguageManager.Instance.GetString("Scripts"), false);
+            TreeNodeHeaderService.SetHeader(root, LanguageManager.Instance.GetString("Scripts"), false);
             treeView.Items.Add(root);
+            return root;
+        }
+
+        private TreeViewItem GetRoot(TreeView treeView)
+        {
+            TreeViewItem root = EnsureRoot(treeView);
+            if (root != null && string.Equals(root.Tag as string, "ScriptsRoot", StringComparison.Ordinal))
+                TreeNodeHeaderService.SetHeader(root, _languageManager.GetString("Scripts"), false);
             return root;
         }
 
         public string GenerateNewScriptName(TreeView treeView, ScriptNameService nameService)
         {
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             IEnumerable<string> names = root == null
                 ? Enumerable.Empty<string>()
                 : GetAllScriptNodes(root)
                     .Select(TreeNodeHeaderService.GetText)
                     .Where(x => !string.IsNullOrWhiteSpace(x));
 
-            return nameService.GenerateScriptName(names);
+            return (nameService ?? _fallbackNameService).GenerateScriptName(names);
         }
 
         public TreeViewItem CreateScript(TreeView treeView, TreeViewItem selectedNode, string scriptName)
@@ -56,7 +68,7 @@ namespace ModelScript.Application.Services
             if (string.IsNullOrWhiteSpace(scriptName))
                 return null;
 
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             if (root == null)
                 return null;
 
@@ -88,13 +100,13 @@ namespace ModelScript.Application.Services
             if (string.IsNullOrWhiteSpace(groupName))
                 return null;
 
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             if (root == null)
                 return null;
 
             string finalName = groupName.Trim();
             TreeViewItem existing = root.Items.OfType<TreeViewItem>()
-                .FirstOrDefault(item => item.Tag == null && string.Equals(TreeNodeHeaderService.GetText(item), finalName, StringComparison.OrdinalIgnoreCase));
+                .FirstOrDefault(item => item.Tag == null && _nameComparer.Equals(TreeNodeHeaderService.GetText(item), finalName));
             if (existing != null)
             {
                 existing.IsSelected = true;
@@ -115,13 +127,13 @@ namespace ModelScript.Application.Services
                 return false;
 
             string finalName = newName.Trim();
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             ScriptInfo script = selectedNode.Tag as ScriptInfo;
             if (script != null)
             {
                 bool duplicate = GetAllScriptNodes(root)
                     .Any(x => !ReferenceEquals(x, selectedNode)
-                        && string.Equals(TreeNodeHeaderService.GetText(x), finalName, StringComparison.OrdinalIgnoreCase));
+                        && _nameComparer.Equals(TreeNodeHeaderService.GetText(x), finalName));
                 if (duplicate)
                 {
                     onError?.Invoke(T("Validation_ScriptNameExists", finalName));
@@ -137,7 +149,7 @@ namespace ModelScript.Application.Services
             if (selectedNode.Parent is ItemsControl parent
                 && parent.Items.OfType<TreeViewItem>().Any(x => !ReferenceEquals(x, selectedNode)
                     && x.Tag == null
-                    && string.Equals(TreeNodeHeaderService.GetText(x), finalName, StringComparison.OrdinalIgnoreCase)))
+                    && _nameComparer.Equals(TreeNodeHeaderService.GetText(x), finalName)))
             {
                 onError?.Invoke(T("Validation_GroupNameExists", finalName));
                 return false;
@@ -169,7 +181,7 @@ namespace ModelScript.Application.Services
             List<ScriptInfo> scripts = nodes
                 .SelectMany(GetScriptInfos)
                 .Where(x => x != null)
-                .GroupBy(x => x.Id, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(x => x.Id, _nameComparer)
                 .Select(x => x.First())
                 .ToList();
 
@@ -197,7 +209,7 @@ namespace ModelScript.Application.Services
             if (treeView == null || clipboardService == null || !clipboardService.HasValue)
                 return false;
 
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             TreeViewItem targetGroup = ResolveTargetGroupNode(treeView, selectedNode);
             if (targetGroup == null)
                 return false;
@@ -237,7 +249,7 @@ namespace ModelScript.Application.Services
             if (groupNode != null && groupNode.Tag == null)
             {
                 HashSet<string> reservedNames = CollectScriptNames(root);
-                TreeViewItem newNode = CloneGroupNode(groupNode, nameService, reservedNames);
+                TreeViewItem newNode = CloneGroupNode(groupNode, nameService ?? _fallbackNameService, reservedNames);
                 string copiedGroupName = GenerateUniqueGroupName(targetGroup, TreeNodeHeaderService.GetText(newNode));
                 TreeNodeHeaderService.SetHeader(newNode, copiedGroupName);
                 targetGroup.Items.Add(newNode);
@@ -259,7 +271,7 @@ namespace ModelScript.Application.Services
             if (treeView == null || script == null)
                 return null;
 
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             string groupPath = string.IsNullOrWhiteSpace(script.Group) ? DefaultGroupName : script.Group;
             TreeViewItem group = EnsureGroupPath(root, groupPath);
             TreeViewItem existing = FindScriptNode(root, script.Id);
@@ -287,14 +299,14 @@ namespace ModelScript.Application.Services
             return node;
         }
 
-        private static TreeViewItem FindScriptNode(TreeViewItem parent, string scriptId)
+        private TreeViewItem FindScriptNode(TreeViewItem parent, string scriptId)
         {
             if (parent == null || string.IsNullOrWhiteSpace(scriptId))
                 return null;
 
             foreach (TreeViewItem child in parent.Items.OfType<TreeViewItem>())
             {
-                if (child.Tag is ScriptInfo script && string.Equals(script.Id, scriptId, StringComparison.OrdinalIgnoreCase))
+                if (child.Tag is ScriptInfo script && _nameComparer.Equals(script.Id, scriptId))
                     return child;
 
                 TreeViewItem nested = FindScriptNode(child, scriptId);
@@ -372,7 +384,6 @@ namespace ModelScript.Application.Services
                 return false;
 
             var updates = new List<(ScriptInfo Live, string NewGroup, string Path, bool Existed, ScriptInfo Original, ScriptInfo Persisted)>();
-            var cloneService = new ScriptObjectCloneService();
 
             foreach (TreeViewItem scriptNode in GetAllScriptNodes(groupNode))
             {
@@ -397,11 +408,11 @@ namespace ModelScript.Application.Services
                         onError?.Invoke(T("Tree_GroupPersistFailed", readError ?? path));
                         return false;
                     }
-                    persisted = cloneService.CloneScript(original);
+                    persisted = ScriptObjectCloneService.CloneScript(original);
                 }
                 else
                 {
-                    persisted = cloneService.CloneScript(live);
+                    persisted = ScriptObjectCloneService.CloneScript(live);
                 }
 
                 if (persisted == null)
@@ -457,7 +468,7 @@ namespace ModelScript.Application.Services
 
         private TreeViewItem ResolveTargetGroupNode(TreeView treeView, TreeViewItem selectedNode)
         {
-            TreeViewItem root = EnsureRoot(treeView);
+            TreeViewItem root = GetRoot(treeView);
             if (selectedNode == null)
                 return root;
 
@@ -468,14 +479,14 @@ namespace ModelScript.Application.Services
             return parentGroup ?? root;
         }
 
-        private static TreeViewItem CloneGroupNode(
+        private TreeViewItem CloneGroupNode(
             TreeViewItem sourceNode,
             ScriptNameService nameService,
             HashSet<string> reservedNames)
         {
             string header = TreeNodeHeaderService.GetText(sourceNode);
             if (string.IsNullOrWhiteSpace(header))
-                header = LanguageManager.Instance.GetString("Menu_Group");
+                header = T("Menu_Group");
 
             TreeViewItem newNode = new TreeViewItem();
             TreeNodeHeaderService.SetHeader(newNode, header);
@@ -485,7 +496,7 @@ namespace ModelScript.Application.Services
                 ScriptInfo childScript = child.Tag as ScriptInfo;
                 if (childScript != null)
                 {
-                    ScriptInfo newScript = new ScriptObjectCloneService().CloneScript(childScript);
+                    ScriptInfo newScript = ScriptObjectCloneService.CloneScript(childScript);
                     if (newScript == null)
                         continue;
 
@@ -537,10 +548,10 @@ namespace ModelScript.Application.Services
                 GetAllScriptNodes(root)
                     .Select(TreeNodeHeaderService.GetText)
                     .Where(x => !string.IsNullOrWhiteSpace(x)),
-                StringComparer.OrdinalIgnoreCase);
+                _nameComparer);
         }
 
-        private static bool MoveScriptFilesToTrash(IReadOnlyList<ScriptInfo> scripts, Action<string> onError)
+        private bool MoveScriptFilesToTrash(IReadOnlyList<ScriptInfo> scripts, Action<string> onError)
         {
             var operations = new List<(string Source, string Destination)>();
             var moved = new List<(string Source, string Destination)>();
@@ -643,4 +654,3 @@ namespace ModelScript.Application.Services
         }
     }
 }
-

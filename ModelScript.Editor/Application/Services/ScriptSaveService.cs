@@ -4,19 +4,12 @@ using ModelScript.Scripting.Models;
 
 namespace ModelScript.Application.Services
 {
-    public sealed class ScriptSaveService
+    public static class ScriptSaveService
     {
-        private readonly ScriptValidator _validator;
-
-        public ScriptSaveService(ScriptValidator validator)
-        {
-            _validator = validator;
-        }
-
-        public ScriptValidationResult Save(ScriptInfo script)
+        public static ScriptValidationResult Save(ScriptInfo script)
         {
             ScriptModelContextService.Normalize(script);
-            ScriptValidationResult result = _validator.ValidateForSave(script);
+            ScriptValidationResult result = ScriptValidator.ValidateForSave(script);
             if (!result.Success)
                 return result;
 

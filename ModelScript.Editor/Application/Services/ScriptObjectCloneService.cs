@@ -6,26 +6,26 @@ using ModelScript.Scripting.Transforms;
 namespace ModelScript.Application.Services
 {
     /// <summary>
-    /// Performs deep copies using the current JSON model format, ensuring the editor copy/paste and persistence share the same data contract.
+    /// Performs deep copies using the current JSON model format, ensuring editor copy/paste and persistence share the same data contract.
     /// </summary>
-    public sealed class ScriptObjectCloneService
+    public static class ScriptObjectCloneService
     {
-        public ScriptInfo CloneScript(ScriptInfo source)
+        public static ScriptInfo CloneScript(ScriptInfo source)
         {
             ScriptInfo clone = ScriptJsonSerializer.CloneScript(source);
             ScriptModelContextService.Normalize(clone);
             return clone;
         }
 
-        public ScriptParameterInfo CloneParameter(ScriptParameterInfo source) => ScriptJsonSerializer.CloneParameter(source);
+        public static ScriptParameterInfo CloneParameter(ScriptParameterInfo source) => ScriptJsonSerializer.CloneParameter(source);
 
-        public ScriptExpressionInfo CloneExpression(ScriptExpressionInfo source) => ScriptJsonSerializer.CloneExpression(source);
+        public static ScriptExpressionInfo CloneExpression(ScriptExpressionInfo source) => ScriptJsonSerializer.CloneExpression(source);
 
-        public BaseCommand CloneCommand(BaseCommand source) => ScriptJsonSerializer.CloneCommand(source);
+        public static BaseCommand CloneCommand(BaseCommand source) => ScriptJsonSerializer.CloneCommand(source);
 
-        public BaseTransformCommand CloneTransform(BaseTransformCommand source) => ScriptJsonSerializer.CloneTransform(source);
+        public static BaseTransformCommand CloneTransform(BaseTransformCommand source) => ScriptJsonSerializer.CloneTransform(source);
 
-        public T Clone<T>(T source) where T : class
+        public static T Clone<T>(T source) where T : class
         {
             return source switch
             {

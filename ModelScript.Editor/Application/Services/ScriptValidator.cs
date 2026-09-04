@@ -22,12 +22,13 @@ using System.Reflection;
 namespace ModelScript.Application.Services
 {
     /// <summary>Deterministic model validation performed before saving and running.</summary>
-    public sealed class ScriptValidator
+    public static class ScriptValidator
     {
         private static string T(string key, params object[] args) => LanguageManager.Instance.GetString(key, args);
-        public ScriptValidationResult ValidateForSave(ScriptInfo script) => ValidateCommon(script);
 
-        public ScriptValidationResult ValidateForRun(ScriptInfo script)
+        public static ScriptValidationResult ValidateForSave(ScriptInfo script) => ValidateCommon(script);
+
+        public static ScriptValidationResult ValidateForRun(ScriptInfo script)
         {
             ScriptValidationResult result = ValidateCommon(script);
             if (script != null && (script.InputCommands == null || script.InputCommands.Count == 0))
@@ -71,7 +72,7 @@ namespace ModelScript.Application.Services
                 parameterNames.Add(parameter.Name.Trim());
             }
 
-            ParameterEvaluationResult parameterResult = new ParameterValueEvaluator().Evaluate(script.ScriptParameterInfos);
+            ParameterEvaluationResult parameterResult = ParameterValueEvaluator.Evaluate(script.ScriptParameterInfos);
             foreach (ParameterEvaluationError error in parameterResult.Errors)
                 result.AddError(error.ToString());
 

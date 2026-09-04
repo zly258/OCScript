@@ -2,27 +2,13 @@
 {
     /// <summary>
     /// In-editor clipboard.
-    /// Holds in-process copies only; pasting produces independent copies via the script object Clone service.
+    /// Holds in-process copies only; pasting produces independent copies via the script object clone service.
     /// </summary>
     public sealed class ScriptClipboardService
     {
-        private readonly ScriptObjectCloneService _cloneService;
         private object _value;
 
-        public ScriptClipboardService()
-            : this(new ScriptObjectCloneService())
-        {
-        }
-
-        public ScriptClipboardService(ScriptObjectCloneService cloneService)
-        {
-            _cloneService = cloneService ?? new ScriptObjectCloneService();
-        }
-
-        public bool HasValue
-        {
-            get { return _value != null; }
-        }
+        public bool HasValue => _value != null;
 
         public void Set(object value)
         {
@@ -36,8 +22,7 @@
 
         public T Clone<T>() where T : class
         {
-            T source = _value as T;
-            return _cloneService.Clone(source);
+            return ScriptObjectCloneService.Clone(_value as T);
         }
 
         public bool Is<T>() where T : class
@@ -46,4 +31,3 @@
         }
     }
 }
-

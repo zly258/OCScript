@@ -39,7 +39,7 @@ namespace ModelScript.Presentation.Windows
             }
 
             ScriptModelContextService.Normalize(script);
-            ScriptValidationResult validation = _session.ValidateForSave(script);
+            ScriptValidationResult validation = ScriptValidator.ValidateForSave(script);
             if (!validation.Success)
             {
                 StatusText.Text = T("Status_ImportValidationFailed");
@@ -76,7 +76,7 @@ namespace ModelScript.Presentation.Windows
                 return;
             }
             CommitPropertyGridEdit();
-            ScriptValidationResult validation = _session.ValidateForSave(script);
+            ScriptValidationResult validation = ScriptValidator.ValidateForSave(script);
             if (!validation.Success)
             {
                 StatusText.Text = T("Status_ExportValidationFailed");

@@ -157,7 +157,7 @@ namespace ModelScript.Presentation.Tree
                 SetCheckedRecursive(child, value);
         }
 
-        private static bool HasSelectedAncestor(TreeViewItem item, ISet<TreeViewItem> selected)
+        private static bool HasSelectedAncestor(TreeViewItem item, HashSet<TreeViewItem> selected)
         {
             ItemsControl parent = item?.Parent as ItemsControl;
             while (parent is TreeViewItem treeParent)

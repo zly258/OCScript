@@ -231,7 +231,7 @@ namespace ModelScript.Expressions.Parsing
             return new NumberExpressionNode(0);
         }
 
-        private ExpressionNode ParseFunctionCall(ExpressionToken nameToken)
+        private FunctionExpressionNode ParseFunctionCall(ExpressionToken nameToken)
         {
             if (!ExpressionFunctionRegistry.IsFunctionName(nameToken.Text))
             {
@@ -292,4 +292,3 @@ namespace ModelScript.Expressions.Parsing
         }
     }
 }
-

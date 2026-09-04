@@ -13,13 +13,9 @@ namespace ModelScript.Application.Services
     /// </summary>
     public sealed class ScriptLibraryService
     {
-        private readonly ScriptValidator _validator;
-        private static string T(string key, params object[] args) => LanguageManager.Instance.GetString(key, args);
+        private readonly LanguageManager _languageManager = LanguageManager.Instance;
 
-        public ScriptLibraryService(ScriptValidator validator)
-        {
-            _validator = validator ?? throw new ArgumentNullException(nameof(validator));
-        }
+        private string T(string key, params object[] args) => _languageManager.GetString(key, args);
 
         public ScriptLoadResult LoadAll()
         {
@@ -44,7 +40,7 @@ namespace ModelScript.Application.Services
                     }
 
                     ScriptModelContextService.Normalize(script);
-                    ScriptValidationResult validation = _validator.ValidateForSave(script);
+                    ScriptValidationResult validation = ScriptValidator.ValidateForSave(script);
                     if (!validation.Success)
                     {
                         result.Errors.Add(new ScriptLoadError

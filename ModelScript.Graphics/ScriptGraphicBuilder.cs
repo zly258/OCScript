@@ -234,7 +234,7 @@ namespace ModelScript.Graphics
             return runtime.Translate(entity, offset);
         }
 
-        public IReadOnlyList<IGraphicEntity> ApplyCommandTransforms(BaseCommand command, IReadOnlyList<IGraphicEntity> source, IGraphicRuntime runtime)
+        public static IReadOnlyList<IGraphicEntity> ApplyCommandTransforms(BaseCommand command, IReadOnlyList<IGraphicEntity> source, IGraphicRuntime runtime)
         {
             IReadOnlyList<IGraphicEntity> current = source ?? Array.Empty<IGraphicEntity>();
             foreach (BaseTransformCommand transform in command?.Transforms ?? new List<BaseTransformCommand>())

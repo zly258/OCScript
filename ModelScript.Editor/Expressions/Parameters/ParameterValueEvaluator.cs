@@ -10,9 +10,9 @@ namespace ModelScript.Expressions.Parameters
     /// <summary>
     /// Parameters store only their direct default values; named expressions are evaluated centrally by the document-level ParameterHelper.
     /// </summary>
-    public sealed class ParameterValueEvaluator
+    public static class ParameterValueEvaluator
     {
-        public ParameterEvaluationResult Evaluate(IList<ScriptParameterInfo> parameters)
+        public static ParameterEvaluationResult Evaluate(IList<ScriptParameterInfo> parameters)
         {
             var result = new ParameterEvaluationResult();
             var actual = parameters ?? new List<ScriptParameterInfo>();

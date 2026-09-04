@@ -38,11 +38,13 @@ namespace ModelScript.Presentation.Interaction
 
         public TreeViewItem FindTreeViewItem(DependencyObject source)
         {
-            while (source != null && !(source is TreeViewItem))
+            if (ReferenceEquals(source, _currentDragOverItem))
+                return _currentDragOverItem;
+
+            while (source != null && source is not TreeViewItem)
                 source = VisualTreeHelper.GetParent(source);
 
             return source as TreeViewItem;
         }
     }
 }
-

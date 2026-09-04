@@ -11,7 +11,10 @@ namespace ModelScript.Presentation.Interaction
     /// <summary>Model tree reorder service. Transforms may only move inside the same owning command.</summary>
     public sealed class CommandTreeDragDropService
     {
-        private static string T(string key, params object[] args) => LanguageManager.Instance.GetString(key, args);
+        private readonly LanguageManager _languageManager = LanguageManager.Instance;
+
+        private string T(string key, params object[] args) => _languageManager.GetString(key, args);
+
         public CommandDragDropResult ValidateMove(TreeViewItem sourceItem, TreeViewItem targetItem, TreeViewItem parameterRootNode)
         {
             if (sourceItem == null) return CommandDragDropResult.Fail(T("Drag_SourceRequired"));

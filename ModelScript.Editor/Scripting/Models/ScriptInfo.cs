@@ -14,6 +14,8 @@ namespace ModelScript.Scripting.Models
     /// </summary>
     public class ScriptInfo
     {
+        private readonly LanguageManager _languageManager = LanguageManager.Instance;
+        private readonly StringComparer _commandIdComparer = StringComparer.OrdinalIgnoreCase;
         private string _location;
         private string _group;
         private string _id;
@@ -55,7 +57,7 @@ namespace ModelScript.Scripting.Models
         [LocalizedDisplayName("DisplayName_Type"), LocalizedCategory("Category_BasicInfo")]
         [ReadOnly(true)]
         [PropertyGridOrder(15)]
-        public string Type => LanguageManager.Instance.GetString("ScriptType_Model");
+        public string Type => _languageManager.GetString("ScriptType_Model");
 
         [Browsable(false)]
         public List<ScriptParameterInfo> ScriptParameterInfos { get; set; }
@@ -81,7 +83,7 @@ namespace ModelScript.Scripting.Models
         public List<string> GetOutputCommandIds(IEnumerable<BaseCommand> inputCommands)
         {
             List<BaseCommand> commands = (inputCommands ?? Enumerable.Empty<BaseCommand>()).Where(x => x != null).ToList();
-            HashSet<string> consumed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            HashSet<string> consumed = new HashSet<string>(_commandIdComparer);
 
             foreach (BaseCommand command in commands)
             {
@@ -96,6 +98,5 @@ namespace ModelScript.Scripting.Models
         }
 
         public override string ToString() => $"Id={Id}, Name={Name}";
-
     }
 }

@@ -13,6 +13,8 @@ namespace ModelScript.Presentation.Interaction
     /// </summary>
     public sealed class TreeSearchService
     {
+        private readonly StringComparison _comparison = StringComparison.OrdinalIgnoreCase;
+
         public TreeSearchResult ApplyScriptFilter(TreeView treeView, string keyword)
         {
             TreeSearchResult result = new TreeSearchResult
@@ -40,9 +42,7 @@ namespace ModelScript.Presentation.Interaction
             if (!result.HasKeyword)
             {
                 foreach (TreeViewItem node in allNodes)
-                {
                     node.Visibility = Visibility.Visible;
-                }
                 root.IsExpanded = true;
                 result.MatchCount = allNodes.Count;
                 return result;
@@ -54,7 +54,7 @@ namespace ModelScript.Presentation.Interaction
             return result;
         }
 
-        public IEnumerable<TreeViewItem> EnumerateAll(TreeViewItem parent)
+        public static IEnumerable<TreeViewItem> EnumerateAll(TreeViewItem parent)
         {
             if (parent == null)
                 yield break;
@@ -97,11 +97,10 @@ namespace ModelScript.Presentation.Interaction
         {
             ScriptInfo script = node.Tag as ScriptInfo;
             if (script != null)
-                return !string.IsNullOrWhiteSpace(script.Name) && script.Name.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0;
+                return !string.IsNullOrWhiteSpace(script.Name) && script.Name.IndexOf(keyword, _comparison) >= 0;
 
             string header = node.Header == null ? string.Empty : node.Header.ToString();
-            return !string.IsNullOrWhiteSpace(header) && header.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0;
+            return !string.IsNullOrWhiteSpace(header) && header.IndexOf(keyword, _comparison) >= 0;
         }
     }
 }
-

@@ -189,7 +189,7 @@ namespace ModelScript.Presentation.Help
                     ? commonNote
                     : specificNote + Environment.NewLine + Environment.NewLine + commonNote;
 
-                IReadOnlyList<HelpPropertyInfo> properties = BuildProperties(instance);
+                List<HelpPropertyInfo> properties = BuildProperties(instance);
                 string body = T(bodyKey, type.Name, usageNote, T("Help_PropertiesBelow"));
                 topics.Add(new HelpTopic(HelpTopicKind.Command, category, title, body, properties,
                     type.Name + " " + string.Join(" ", properties.Select(x => x.Name)) + " " + usageNote));
@@ -211,7 +211,7 @@ namespace ModelScript.Presentation.Help
                 : categoryNote + Environment.NewLine + Environment.NewLine + fallbackNote;
         }
 
-        private static IReadOnlyList<HelpPropertyInfo> BuildProperties(object instance)
+        private static List<HelpPropertyInfo> BuildProperties(object instance)
         {
             List<HelpPropertyInfo> rows = new();
             foreach (PropertyDescriptor descriptor in TypeDescriptor.GetProperties(instance).Cast<PropertyDescriptor>()

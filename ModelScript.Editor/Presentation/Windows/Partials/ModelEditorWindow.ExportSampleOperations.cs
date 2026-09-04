@@ -55,7 +55,7 @@ namespace ModelScript.Presentation.Windows
 
             try
             {
-                ScriptInfo sample = _session.Samples.InstallSample(AppContext.BaseDirectory, fileName, _session.Validator, culture);
+                ScriptInfo sample = ScriptSampleService.InstallSample(AppContext.BaseDirectory, fileName, culture);
                 _scriptTreeEditService.AddOrSelectScript(TvScripts, sample);
                 AppendLog("INFO", T("Log_SampleAdded", sample.Name));
             }
@@ -76,11 +76,9 @@ namespace ModelScript.Presentation.Windows
 
             try
             {
-                IReadOnlyList<ScriptInfo> installed = _session.Samples.InstallAllSamples(AppContext.BaseDirectory, culture, _session.Validator);
+                IReadOnlyList<ScriptInfo> installed = ScriptSampleService.InstallAllSamples(AppContext.BaseDirectory, culture);
                 foreach (ScriptInfo sample in installed)
-                {
                     _scriptTreeEditService.AddOrSelectScript(TvScripts, sample);
-                }
 
                 string msg = culture == "en-US"
                     ? $"Successfully loaded {installed.Count} English samples."
