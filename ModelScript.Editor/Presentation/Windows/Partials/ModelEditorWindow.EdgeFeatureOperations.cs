@@ -24,22 +24,6 @@ namespace ModelScript.Presentation.Windows
         private Button _clearFeatureEdgesButton;
         private Button _finishFeatureEdgesButton;
 
-        static ModelEditorWindow()
-        {
-            EventManager.RegisterClassHandler(
-                typeof(ModelEditorWindow),
-                FrameworkElement.LoadedEvent,
-                new RoutedEventHandler(OnFeatureUiLoaded));
-        }
-
-        private static void OnFeatureUiLoaded(object sender, RoutedEventArgs e)
-        {
-            if (sender is not ModelEditorWindow window)
-                return;
-
-            window.InitializeFeatureUi();
-            window.InitializeInteractionEnhancements();
-        }
 
         private void InitializeFeatureUi()
         {

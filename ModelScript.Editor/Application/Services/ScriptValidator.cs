@@ -156,43 +156,40 @@ namespace ModelScript.Application.Services
                 .GroupBy(x => x.Id, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
 
-            void Require(string owner, string id, Func<BaseCommand, bool> predicate = null)
+            void Require(BaseCommand owner, string memberName, string id)
             {
-                if (string.IsNullOrWhiteSpace(id)) { result.AddError(T("Validation_ReferenceMissing", owner)); return; }
-                if (!commands.TryGetValue(id, out BaseCommand value)) { result.AddError(T("Validation_ReferenceNotFound", owner, id)); return; }
-                if (predicate != null && !predicate(value)) result.AddError(T("Validation_ReferenceIncompatible", owner, value.Name));
+                string ownerName = (owner?.Name ?? owner?.GetType().Name ?? string.Empty) + "." + memberName;
+                if (string.IsNullOrWhiteSpace(id))
+                {
+                    result.AddError(T("Validation_ReferenceMissing", ownerName));
+                    return;
+                }
+
+                if (!commands.TryGetValue(id, out BaseCommand value))
+                {
+                    result.AddError(T("Validation_ReferenceNotFound", ownerName, id));
+                    return;
+                }
+
+                if (!ScriptCommandReferenceService.IsCompatible(owner, memberName, value))
+                    result.AddError(T("Validation_ReferenceIncompatible", ownerName, value.Name));
             }
 
             foreach (BaseCommand command in script.InputCommands.Where(x => x != null))
             {
-                switch (command)
+                foreach (ScriptPropertyContract reference in ScriptSerializationContract.GetCommand(command.GetType()).References)
                 {
-                    case ExtrudeSolidCommand extrude:
-                        Require(command.Name + ".Profile", extrude.ProfileId, x => x is ShapeCommand || x is LineCommand);
-                        break;
-                    case RevolutionSolidCommand revolve:
-                        Require(command.Name + ".Profile", revolve.ProfileId, x => x is ShapeCommand || x is LineCommand);
-                        break;
-                    case SweepSolidCommand sweep:
-                        Require(command.Name + ".Profile", sweep.ProfileId, x => x is ShapeCommand || x is LineCommand);
-                        Require(command.Name + ".Path", sweep.PathId, x => x is LineCommand || x is HelixCurveCommand);
-                        break;
-                    case LoftSolidCommand loft:
-                        foreach (string id in loft.SectionIds ?? new List<string>()) Require(command.Name + ".Sections", id, x => x is ShapeCommand || x is LineCommand);
-                        break;
-                    case BooleanSolidCommand boolean:
-                        Require(command.Name + ".Target", boolean.TargetId, x => x is SolidCommand);
-                        foreach (string id in boolean.ToolIds ?? new List<string>()) Require(command.Name + ".Tools", id, x => x is SolidCommand);
-                        break;
-                    case OffsetSolidCommand offset:
-                        Require(command.Name + ".Target", offset.TargetId, x => x is SolidCommand);
-                        break;
-                    case ComboShapeCommand comboShape:
-                        foreach (string id in comboShape.LineIds ?? new List<string>()) Require(command.Name + ".Lines", id, x => x is LineCommand);
-                        break;
-                    case GroupCommand group:
-                        foreach (string id in group.CommandIds ?? new List<string>()) Require(command.Name + ".Members", id);
-                        break;
+                    object value = reference.Property.GetValue(command);
+                    switch (value)
+                    {
+                        case string id:
+                            Require(command, reference.Property.Name, id);
+                            break;
+                        case IEnumerable<string> ids:
+                            foreach (string item in ids ?? Enumerable.Empty<string>())
+                                Require(command, reference.Property.Name, item);
+                            break;
+                    }
                 }
             }
         }
@@ -206,7 +203,7 @@ namespace ModelScript.Application.Services
 
             Dictionary<string, List<string>> edges = commands.Values.ToDictionary(
                 x => x.Id,
-                x => GetReferencedCommandIds(x).Where(id => commands.ContainsKey(id)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+                x => ScriptSerializationContract.GetCommandReferenceIds(x).Where(id => commands.ContainsKey(id)).Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
                 StringComparer.OrdinalIgnoreCase);
 
             HashSet<string> visited = new(StringComparer.OrdinalIgnoreCase);
@@ -239,9 +236,6 @@ namespace ModelScript.Application.Services
 
             foreach (string id in edges.Keys) Visit(id);
         }
-
-        private static IEnumerable<string> GetReferencedCommandIds(BaseCommand command) =>
-            command?.ReferencedCommandIds ?? Enumerable.Empty<string>();
 
         private static void ValidateValueReferences(
             ScriptInfo script,

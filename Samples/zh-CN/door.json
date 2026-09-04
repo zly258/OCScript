@@ -1,63 +1,126 @@
 {
   "schemaVersion": 8,
-  "id": "3fc733fc813a878b2734c730b9e3f59e",
-  "name": "参数化平开门",
+  "id": "a0060000000000000000000000000000",
+  "name": "单扇平开门",
   "group": "建筑构件",
   "originName": null,
   "parameters": [
-    { "name": "W", "type": "double", "defaultValue": "1000", "group": "门洞尺寸", "description": "门洞开间宽度 (mm)" },
-    { "name": "H", "type": "double", "defaultValue": "2200", "group": "门洞尺寸", "description": "门洞总高度 (mm)" },
-    { "name": "Frame", "type": "double", "defaultValue": "80", "group": "构造规格", "description": "门框截面宽度 (mm)" },
-    { "name": "Depth", "type": "double", "defaultValue": "120", "group": "构造规格", "description": "门框墙厚进深 (mm)" },
-    { "name": "LeafT", "type": "double", "defaultValue": "45", "group": "构造规格", "description": "门扇主体厚度 (mm)" },
-    { "name": "Gap", "type": "double", "defaultValue": "12", "group": "构造规格", "description": "门扇安装间隙 (mm)" },
-    { "name": "HandleR", "type": "double", "defaultValue": "12", "group": "五金配件", "description": "执手杆件半径 (mm)" },
-    { "name": "HandleL", "type": "double", "defaultValue": "110", "group": "五金配件", "description": "执手杆件长度 (mm)" },
-    { "name": "KnobR", "type": "double", "defaultValue": "26", "group": "五金配件", "description": "执手端头球体半径 (mm)" }
-  ],
-  "expressions": [
-    { "name": "Zero", "expression": "0", "type": "double" },
-    { "name": "Angle90", "expression": "90", "type": "degree" },
-    { "name": "RightX", "expression": "W-Frame", "type": "double" },
-    { "name": "TopZ", "expression": "H-Frame", "type": "double" },
-    { "name": "FrameBeamL", "expression": "W-2*Frame", "type": "double" },
-    { "name": "LeafX", "expression": "Frame+Gap", "type": "double" },
-    { "name": "LeafY", "expression": "(Depth-LeafT)/2", "type": "double" },
-    { "name": "LeafZ", "expression": "Gap", "type": "double" },
-    { "name": "LeafW", "expression": "W-2*Frame-2*Gap", "type": "double" },
-    { "name": "LeafH", "expression": "H-Frame-2*Gap", "type": "double" },
-    { "name": "HandleX", "expression": "W*0.78", "type": "double" },
-    { "name": "HandleY", "expression": "Depth/2", "type": "double" },
-    { "name": "HandleZ", "expression": "H*0.50", "type": "double" },
-    { "name": "KnobY", "expression": "HandleY+HandleL", "type": "double" }
-  ],
-  "commands": [
-    { "id": "f7d4c1064674074c66a7891bf1698510", "type": "box-solid", "name": "左门框立挺", "appearance": { "color": "#8A7561" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "Frame", "width": "Depth", "height": "H" } },
-    { "id": "6972c761f2afaa52564dc115fe21acf1", "type": "box-solid", "name": "右门框立挺", "appearance": { "color": "#8A7561" }, "values": { "originX": "RightX", "originY": "Zero", "originZ": "Zero", "length": "Frame", "width": "Depth", "height": "H" } },
-    { "id": "ab078befd9c866fc82651bf8530ec03d", "type": "box-solid", "name": "上门框横梁", "appearance": { "color": "#8A7561" }, "values": { "originX": "Frame", "originY": "Zero", "originZ": "TopZ", "length": "FrameBeamL", "width": "Depth", "height": "Frame" } },
-    { "id": "efca9baba0b609a3311d747ba72cc1a9", "type": "box-solid", "name": "门扇板面", "appearance": { "color": "#B69268" }, "values": { "originX": "LeafX", "originY": "LeafY", "originZ": "LeafZ", "length": "LeafW", "width": "LeafT", "height": "LeafH" } },
     {
-      "id": "e24d4462619f7a4954254566fee18d7b",
-      "type": "cylinder-solid",
-      "name": "把手执手轴",
-      "appearance": { "color": "#B5B8BB" },
-      "values": { "originX": "HandleX", "originY": "HandleY", "originZ": "HandleZ", "radius": "HandleR", "height": "HandleL" },
-      "transforms": [{ "type": "rotate", "name": "执手轴水平旋转", "values": { "baseX": "HandleX", "baseY": "HandleY", "baseZ": "HandleZ", "vecX": "-Angle90", "vecY": "Zero", "vecZ": "Zero" } }]
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "1000",
+      "group": "尺寸",
+      "description": "门洞宽度 (mm)"
     },
-    { "id": "718854aad3b1218d8b78639c468686db", "type": "sphere-solid", "name": "把手端头球体", "appearance": { "color": "#B5B8BB" }, "values": { "originX": "HandleX", "originY": "KnobY", "originZ": "HandleZ", "radius": "KnobR" } },
     {
-      "id": "d0060000000000000000000000000001",
+      "name": "Height",
+      "type": "double",
+      "defaultValue": "2200",
+      "group": "尺寸",
+      "description": "门洞高度 (mm)"
+    },
+    {
+      "name": "Frame",
+      "type": "double",
+      "defaultValue": "70",
+      "group": "构造",
+      "description": "门框宽度 (mm)"
+    },
+    {
+      "name": "Depth",
+      "type": "double",
+      "defaultValue": "120",
+      "group": "构造",
+      "description": "门框进深 (mm)"
+    },
+    {
+      "name": "LeafT",
+      "type": "double",
+      "defaultValue": "45",
+      "group": "构造",
+      "description": "门扇厚度 (mm)"
+    }
+  ],
+  "expressions": [],
+  "commands": [
+    {
+      "id": "c0060000000000000000000000000001",
+      "type": "box-solid",
+      "name": "左门框",
+      "appearance": {
+        "color": "#8D765E"
+      },
+      "values": {
+        "originX": "-Width/2",
+        "originY": "-Depth/2",
+        "originZ": "0",
+        "length": "Frame",
+        "width": "Depth",
+        "height": "Height"
+      }
+    },
+    {
+      "id": "c0060000000000000000000000000002",
+      "type": "box-solid",
+      "name": "右门框",
+      "appearance": {
+        "color": "#8D765E"
+      },
+      "values": {
+        "originX": "Width/2-Frame",
+        "originY": "-Depth/2",
+        "originZ": "0",
+        "length": "Frame",
+        "width": "Depth",
+        "height": "Height"
+      }
+    },
+    {
+      "id": "c0060000000000000000000000000003",
+      "type": "box-solid",
+      "name": "上门框",
+      "appearance": {
+        "color": "#8D765E"
+      },
+      "values": {
+        "originX": "-Width/2+Frame",
+        "originY": "-Depth/2",
+        "originZ": "Height-Frame",
+        "length": "Width-2*Frame",
+        "width": "Depth",
+        "height": "Frame"
+      }
+    },
+    {
+      "id": "c0060000000000000000000000000004",
+      "type": "box-solid",
+      "name": "门扇",
+      "appearance": {
+        "color": "#B88F65"
+      },
+      "values": {
+        "originX": "-Width/2+Frame+10",
+        "originY": "-LeafT/2",
+        "originZ": "10",
+        "length": "Width-2*Frame-20",
+        "width": "LeafT",
+        "height": "Height-Frame-20"
+      }
+    },
+    {
+      "id": "c0060000000000000000000000000005",
       "type": "group",
-      "name": "单开门组合",
-      "appearance": { "color": "#B69268" },
+      "name": "平开门",
+      "appearance": {
+        "color": "#8D765E"
+      },
+      "values": {},
       "references": {
         "commandIds": [
-          "f7d4c1064674074c66a7891bf1698510",
-          "6972c761f2afaa52564dc115fe21acf1",
-          "ab078befd9c866fc82651bf8530ec03d",
-          "efca9baba0b609a3311d747ba72cc1a9",
-          "e24d4462619f7a4954254566fee18d7b",
-          "718854aad3b1218d8b78639c468686db"
+          "c0060000000000000000000000000001",
+          "c0060000000000000000000000000002",
+          "c0060000000000000000000000000003",
+          "c0060000000000000000000000000004"
         ]
       }
     }

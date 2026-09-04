@@ -1,6 +1,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using ModelScript.Graphics;
 using ModelScript.Scripting.Commands;
+using ModelScript.Scripting.Commands.Curves;
 using ModelScript.Scripting.Commands.Profiles;
 using ModelScript.Scripting.Commands.Solids;
 using ModelScript.Scripting.Common;
@@ -37,6 +38,28 @@ namespace ModelScript.Tests
         }
 
         [TestMethod]
+        public void BoxWithScaleUsesRuntimeScale()
+        {
+            BoxSolidCommand command = CreateBox();
+            command.Transforms.Add(new ScaleCommand
+            {
+                Name = "Scale",
+                CenterX = "0",
+                CenterY = "0",
+                CenterZ = "0",
+                FactorX = "2",
+                FactorY = "1.5",
+                FactorZ = "0.5"
+            });
+
+            FakeGraphicRuntime runtime = new();
+            IReadOnlyList<IGraphicEntity> result = new ScriptGraphicBuilder().CreateGraphics(command, runtime);
+
+            Assert.AreEqual(1, result.Count);
+            CollectionAssert.AreEqual(new[] { "CreateBox", "Scale" }, runtime.Calls.ToArray());
+        }
+
+        [TestMethod]
         public void LinearArrayReturnsOriginalAndTranslatedCopies()
         {
             BoxSolidCommand command = CreateBox();
@@ -55,6 +78,28 @@ namespace ModelScript.Tests
             Assert.AreEqual(3, result.Count);
             Assert.AreEqual(1, runtime.Calls.Count(x => x == "CreateBox"));
             Assert.AreEqual(2, runtime.Calls.Count(x => x == "Translate"));
+        }
+
+        [TestMethod]
+        public void SplineUsesRuntimeSpline()
+        {
+            SplineLineCommand spline = new()
+            {
+                Name = "Spline",
+                Points = new List<Point2String>
+                {
+                    new() { X = "0", Y = "0" },
+                    new() { X = "10", Y = "5" },
+                    new() { X = "20", Y = "0" }
+                },
+                Periodic = false
+            };
+
+            FakeGraphicRuntime runtime = new();
+            IReadOnlyList<IGraphicEntity> result = new ScriptGraphicBuilder().CreateGraphics(spline, runtime);
+
+            Assert.AreEqual(1, result.Count);
+            CollectionAssert.AreEqual(new[] { "CreateSpline" }, runtime.Calls.ToArray());
         }
 
         [TestMethod]
@@ -94,7 +139,7 @@ namespace ModelScript.Tests
         public void AllCommandsShowcaseBuildsSuccessfully()
         {
             string repoRoot = FindRepositoryRoot();
-            string path = System.IO.Path.Combine(repoRoot, "Samples", "all-commands.json");
+            string path = System.IO.Path.Combine(repoRoot, "Samples", "zh-CN", "all-commands.json");
             Assert.IsTrue(System.IO.File.Exists(path), "all-commands.json sample not found.");
 
             string json = System.IO.File.ReadAllText(path);
@@ -173,6 +218,7 @@ namespace ModelScript.Tests
             public IGraphicEntity CreateCurveSet(IReadOnlyList<IGraphicEntity> curves) => New("CreateCurveSet");
             public IGraphicEntity Translate(IGraphicEntity entity, GraphicVector3D offset) => Transform("Translate", entity);
             public IGraphicEntity Rotate(IGraphicEntity entity, GraphicPoint3D axisPoint, GraphicVector3D axisDirection, double angleDeg) => Transform("Rotate", entity);
+            public IGraphicEntity Scale(IGraphicEntity entity, GraphicPoint3D center, double factorX, double factorY, double factorZ) => Transform("Scale", entity);
             public IGraphicEntity MirrorPlane(IGraphicEntity entity, GraphicPoint3D planePoint, GraphicVector3D planeNormal) => Transform("MirrorPlane", entity);
 
             private FakeGraphicEntity New(string call)

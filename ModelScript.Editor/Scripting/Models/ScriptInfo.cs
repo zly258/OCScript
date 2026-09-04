@@ -1,6 +1,7 @@
 ﻿using ModelScript.Infrastructure.Helpers;
 using ModelScript.Localization;
 using ModelScript.Scripting.Commands;
+using ModelScript.Scripting.Serialization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -84,11 +85,8 @@ namespace ModelScript.Scripting.Models
 
             foreach (BaseCommand command in commands)
             {
-                foreach (string referenceId in command.ReferencedCommandIds ?? Enumerable.Empty<string>())
-                {
-                    if (!string.IsNullOrWhiteSpace(referenceId))
-                        consumed.Add(referenceId.Trim());
-                }
+                foreach (string referenceId in ScriptSerializationContract.GetCommandReferenceIds(command))
+                    consumed.Add(referenceId.Trim());
             }
 
             return commands

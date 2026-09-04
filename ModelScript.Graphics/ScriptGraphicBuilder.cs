@@ -40,6 +40,8 @@ namespace ModelScript.Graphics
                 return Single(runtime.CreatePoint(MapPoint(point.Plane, E(point.X, point), E(point.Y, point))));
             if (command is LineStringCommand polyline)
                 return Single(runtime.CreatePolyline(EvaluatePoints(polyline.Points, polyline), false));
+            if (command is SplineLineCommand spline)
+                return Single(runtime.CreateSpline(EvaluatePoints(spline.Points, spline), spline.Periodic));
             if (command is ArcLineCommand arc)
                 return Single(BuildPlanarEllipse(runtime, arc, E(arc.CenterX, arc), E(arc.CenterY, arc), E(arc.Radius, arc), E(arc.Radius, arc), E(arc.StartAngle, arc), E(arc.EndAngle, arc) - E(arc.StartAngle, arc), false));
             if (command is EllipseArcLineCommand ellipseArc)
@@ -259,6 +261,21 @@ namespace ModelScript.Graphics
                 if (Math.Abs(ay) > 1e-12) result = result.Select(x => runtime.Rotate(x, basePoint, new GraphicVector3D(0, 1, 0), ay)).ToList();
                 if (Math.Abs(az) > 1e-12) result = result.Select(x => runtime.Rotate(x, basePoint, new GraphicVector3D(0, 0, 1), az)).ToList();
                 return result.ToList();
+            }
+
+            if (transform is ScaleCommand scale)
+            {
+                GraphicPoint3D center = new(ET(scale.CenterX, scale), ET(scale.CenterY, scale), ET(scale.CenterZ, scale));
+                double factorX = ET(scale.FactorX, scale);
+                double factorY = ET(scale.FactorY, scale);
+                double factorZ = ET(scale.FactorZ, scale);
+                if (Math.Abs(factorX - 1d) <= 1e-12 &&
+                    Math.Abs(factorY - 1d) <= 1e-12 &&
+                    Math.Abs(factorZ - 1d) <= 1e-12)
+                {
+                    return current;
+                }
+                return current.Select(x => runtime.Scale(x, center, factorX, factorY, factorZ)).ToList();
             }
 
             if (transform is MirrorCommand mirror)

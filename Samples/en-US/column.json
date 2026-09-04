@@ -1,60 +1,48 @@
 {
   "schemaVersion": 8,
-  "id": "b0020000000000000000000000000001",
-  "name": "Structural Column",
+  "id": "a0020000000000000000000000000000",
+  "name": "Rectangular Structural Column",
   "group": "Architecture",
   "originName": null,
   "parameters": [
-    { "name": "ColW", "type": "double", "defaultValue": "500", "group": "Dimensions", "description": "Column width (mm)" },
-    { "name": "ColD", "type": "double", "defaultValue": "500", "group": "Dimensions", "description": "Column depth (mm)" },
-    { "name": "ColH", "type": "double", "defaultValue": "3000", "group": "Dimensions", "description": "Column height (mm)" },
-    { "name": "CapW", "type": "double", "defaultValue": "750", "group": "Details", "description": "Capital width (mm)" },
-    { "name": "CapH", "type": "double", "defaultValue": "180", "group": "Details", "description": "Capital thickness (mm)" },
-    { "name": "BaseW", "type": "double", "defaultValue": "950", "group": "Details", "description": "Isolated footing width (mm)" },
-    { "name": "BaseH", "type": "double", "defaultValue": "300", "group": "Details", "description": "Isolated footing thickness (mm)" }
+    {
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "500",
+      "group": "Dimensions",
+      "description": "Column width (mm)"
+    },
+    {
+      "name": "Depth",
+      "type": "double",
+      "defaultValue": "500",
+      "group": "Dimensions",
+      "description": "Column depth (mm)"
+    },
+    {
+      "name": "Height",
+      "type": "double",
+      "defaultValue": "3200",
+      "group": "Dimensions",
+      "description": "Column height (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "BaseX", "type": "double", "expression": "(ColW-BaseW)/2" },
-    { "name": "BaseY", "type": "double", "expression": "(ColD-BaseW)/2" },
-    { "name": "BaseZ", "type": "double", "expression": "-BaseH" },
-    { "name": "CapX", "type": "double", "expression": "(ColW-CapW)/2" },
-    { "name": "CapY", "type": "double", "expression": "(ColD-CapW)/2" },
-    { "name": "CapZ", "type": "double", "expression": "ColH" }
-  ],
+  "expressions": [],
   "commands": [
     {
       "id": "c0020000000000000000000000000001",
       "type": "box-solid",
-      "name": "Footing Base",
-      "appearance": { "color": "#757E86" },
-      "values": { "originX": "BaseX", "originY": "BaseY", "originZ": "BaseZ", "length": "BaseW", "width": "BaseW", "height": "BaseH" }
-    },
-    {
-      "id": "c0020000000000000000000000000002",
-      "type": "box-solid",
-      "name": "Column Shaft",
-      "appearance": { "color": "#9DA6AD" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "ColW", "width": "ColD", "height": "ColH" }
-    },
-    {
-      "id": "c0020000000000000000000000000003",
-      "type": "box-solid",
-      "name": "Column Capital",
-      "appearance": { "color": "#88929A" },
-      "values": { "originX": "CapX", "originY": "CapY", "originZ": "CapZ", "length": "CapW", "width": "CapW", "height": "CapH" }
-    },
-    {
-      "id": "c0020000000000000000000000000004",
-      "type": "group",
-      "name": "Structural Column Assembly",
-      "appearance": { "color": "#9DA6AD" },
-      "references": {
-        "commandIds": [
-          "c0020000000000000000000000000001",
-          "c0020000000000000000000000000002",
-          "c0020000000000000000000000000003"
-        ]
+      "name": "Structural Column",
+      "appearance": {
+        "color": "#9EA7AE"
+      },
+      "values": {
+        "originX": "-Width/2",
+        "originY": "-Depth/2",
+        "originZ": "0",
+        "length": "Width",
+        "width": "Depth",
+        "height": "Height"
       }
     }
   ],

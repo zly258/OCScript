@@ -2,8 +2,10 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ribbon="clr-namespace:ModelScript.Presentation.Ribbon"
+        xmlns:controls="clr-namespace:ModelScript.Presentation.Controls"
         Title="{DynamicResource Window_Title_ScriptEditor}"
-        Width="1600" Height="940" MinWidth="1240" MinHeight="760"
+        Icon="pack://application:,,,/ModelScript.Editor;component/Assets/ModelScript.png"
+        Width="1400" Height="820" MinWidth="960" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BrushWindowBackground}"
         FontFamily="{DynamicResource AppFontFamily}" FontSize="13"
@@ -23,15 +25,29 @@
                 <ribbon:RibbonApplicationButton x:Name="ApplicationButton" Header="{DynamicResource Ribbon_Group_File}">
                     <ribbon:RibbonApplicationButton.ApplicationMenu>
                         <ribbon:RibbonApplicationMenu x:Name="ApplicationMenu">
-                            <MenuItem x:Name="BtnRibbonNewScript" Header="{DynamicResource Menu_NewScript}"/>
-                            <MenuItem x:Name="BtnOpenScriptMenu" Header="{DynamicResource Button_OpenScript}"/>
-                            <MenuItem x:Name="BtnSave" Header="{DynamicResource Button_SaveScript}"/>
-                            <MenuItem x:Name="BtnReload" Header="{DynamicResource Button_ReloadScript}"/>
-                            <Separator/>
-                            <MenuItem x:Name="BtnImportScript" Header="{DynamicResource Button_ImportScript}"/>
-                            <MenuItem x:Name="BtnExportScript" Header="{DynamicResource Button_ExportScript}"/>
-                            <Separator/>
-                            <MenuItem x:Name="BtnExportModel" Header="{DynamicResource Button_ExportModel}"/>
+                            <MenuItem x:Name="BtnRibbonNewScript"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Menu_NewScript}"/>
+                            <MenuItem x:Name="BtnOpenScriptMenu"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Button_OpenScript}"/>
+                            <MenuItem x:Name="BtnSave"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Button_SaveScript}"/>
+                            <MenuItem x:Name="BtnReload"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Button_ReloadScript}"/>
+                            <Separator Style="{StaticResource RibbonApplicationMenuSeparatorStyle}"/>
+                            <MenuItem x:Name="BtnImportScript"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Button_ImportScript}"/>
+                            <MenuItem x:Name="BtnExportScript"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Button_ExportScript}"/>
+                            <Separator Style="{StaticResource RibbonApplicationMenuSeparatorStyle}"/>
+                            <MenuItem x:Name="BtnExportModel"
+                                      Style="{StaticResource RibbonApplicationMenuItemStyle}"
+                                      Header="{DynamicResource Button_ExportModel}"/>
                         </ribbon:RibbonApplicationMenu>
                     </ribbon:RibbonApplicationButton.ApplicationMenu>
                 </ribbon:RibbonApplicationButton>
@@ -95,11 +111,12 @@
                 </ribbon:RibbonGroupHost>
             </ribbon:RibbonTab>
 
-            <ribbon:RibbonTab x:Name="RibbonTabDrawing" Header="{DynamicResource Ribbon_Tab_Drawing}">
+            <ribbon:RibbonTab x:Name="RibbonTabModeling" Header="{DynamicResource Ribbon_Tab_Modeling}">
                 <ribbon:RibbonGroupHost>
                     <ribbon:RibbonGroup x:Name="RibbonGroupGeometry" Header="{DynamicResource Ribbon_Group_Geometry}">
                         <ribbon:RibbonButton x:Name="BtnRibbonPoint" Header="{DynamicResource Menu_Point}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonLine" Header="{DynamicResource Menu_LineString}"/>
+                        <ribbon:RibbonButton x:Name="BtnRibbonSpline" Header="{DynamicResource Menu_Spline}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonArc" Header="{DynamicResource Menu_ArcLine}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonEllipseArc" Header="{DynamicResource Menu_EllipseArc}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonHelix" Header="{DynamicResource Menu_Helix}"/>
@@ -109,11 +126,6 @@
                         <ribbon:RibbonButton x:Name="BtnRibbonRegularPolygon" Header="{DynamicResource Menu_RegularPolygon}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonComboShape" Header="{DynamicResource Menu_ComboShape}"/>
                     </ribbon:RibbonGroup>
-                </ribbon:RibbonGroupHost>
-            </ribbon:RibbonTab>
-
-            <ribbon:RibbonTab x:Name="RibbonTabModeling" Header="{DynamicResource Ribbon_Tab_Modeling}">
-                <ribbon:RibbonGroupHost>
                     <ribbon:RibbonGroup x:Name="RibbonGroupPrimitives" Header="{DynamicResource Ribbon_Group_Primitives}">
                         <ribbon:RibbonButton x:Name="BtnRibbonBox" Header="{DynamicResource Menu_Box}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonCylinder" Header="{DynamicResource Menu_Cylinder}"/>
@@ -135,14 +147,10 @@
                         <ribbon:RibbonButton x:Name="BtnRibbonBoolean" Header="{DynamicResource Menu_Boolean}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonGroup" Header="{DynamicResource Menu_Group}"/>
                     </ribbon:RibbonGroup>
-                </ribbon:RibbonGroupHost>
-            </ribbon:RibbonTab>
-
-            <ribbon:RibbonTab x:Name="RibbonTabTransform" Header="{DynamicResource Ribbon_Tab_Transform}">
-                <ribbon:RibbonGroupHost>
                     <ribbon:RibbonGroup x:Name="RibbonGroupTransform" Header="{DynamicResource Ribbon_Group_Transforms}">
                         <ribbon:RibbonButton x:Name="BtnRibbonMove" Header="{DynamicResource Menu_Move}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonRotate" Header="{DynamicResource Menu_Rotate}"/>
+                        <ribbon:RibbonButton x:Name="BtnRibbonScale" Header="{DynamicResource Menu_Scale}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonMirror" Header="{DynamicResource Menu_Mirror}"/>
                     </ribbon:RibbonGroup>
                     <ribbon:RibbonGroup x:Name="RibbonGroupArray" Header="{DynamicResource Ribbon_Group_Arrays}">
@@ -157,13 +165,13 @@
 
         <Grid Grid.Row="1" Margin="8,8,8,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="248" MinWidth="200"/>
+                <ColumnDefinition Width="220" MinWidth="170"/>
                 <ColumnDefinition Width="6"/>
-                <ColumnDefinition Width="300" MinWidth="235"/>
+                <ColumnDefinition Width="260" MinWidth="190"/>
                 <ColumnDefinition Width="6"/>
-                <ColumnDefinition Width="*" MinWidth="420"/>
+                <ColumnDefinition Width="*" MinWidth="320"/>
                 <ColumnDefinition Width="6"/>
-                <ColumnDefinition Width="330" MinWidth="280"/>
+                <ColumnDefinition Width="280" MinWidth="220"/>
             </Grid.ColumnDefinitions>
 
             <Border Grid.Column="0" Style="{StaticResource PanelCardStyle}">

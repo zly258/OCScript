@@ -1,54 +1,48 @@
 {
   "schemaVersion": 8,
-  "id": "b0010000000000000000000000000001",
-  "name": "Parametric Wall",
+  "id": "a0010000000000000000000000000000",
+  "name": "Basic Wall",
   "group": "Architecture",
   "originName": null,
   "parameters": [
-    { "name": "WallL", "type": "double", "defaultValue": "3000", "group": "Dimensions", "description": "Wall length (mm)" },
-    { "name": "WallH", "type": "double", "defaultValue": "2800", "group": "Dimensions", "description": "Wall height (mm)" },
-    { "name": "CoreT", "type": "double", "defaultValue": "200", "group": "Layers", "description": "Structural core thickness (mm)" },
-    { "name": "FinishIn", "type": "double", "defaultValue": "20", "group": "Layers", "description": "Interior finish thickness (mm)" },
-    { "name": "FinishOut", "type": "double", "defaultValue": "30", "group": "Layers", "description": "Exterior finish thickness (mm)" }
+    {
+      "name": "Length",
+      "type": "double",
+      "defaultValue": "4000",
+      "group": "Dimensions",
+      "description": "Wall length (mm)"
+    },
+    {
+      "name": "Thickness",
+      "type": "double",
+      "defaultValue": "200",
+      "group": "Dimensions",
+      "description": "Wall thickness (mm)"
+    },
+    {
+      "name": "Height",
+      "type": "double",
+      "defaultValue": "3000",
+      "group": "Dimensions",
+      "description": "Wall height (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "CoreY", "type": "double", "expression": "FinishOut" },
-    { "name": "InY", "type": "double", "expression": "FinishOut+CoreT" }
-  ],
+  "expressions": [],
   "commands": [
     {
       "id": "c0010000000000000000000000000001",
       "type": "box-solid",
-      "name": "Exterior Finish Layer",
-      "appearance": { "color": "#A35D4D" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "WallL", "width": "FinishOut", "height": "WallH" }
-    },
-    {
-      "id": "c0010000000000000000000000000002",
-      "type": "box-solid",
-      "name": "Structural Core Layer",
-      "appearance": { "color": "#8B9296" },
-      "values": { "originX": "Zero", "originY": "CoreY", "originZ": "Zero", "length": "WallL", "width": "CoreT", "height": "WallH" }
-    },
-    {
-      "id": "c0010000000000000000000000000003",
-      "type": "box-solid",
-      "name": "Interior Finish Layer",
-      "appearance": { "color": "#E5E0D8" },
-      "values": { "originX": "Zero", "originY": "InY", "originZ": "Zero", "length": "WallL", "width": "FinishIn", "height": "WallH" }
-    },
-    {
-      "id": "c0010000000000000000000000000004",
-      "type": "group",
-      "name": "Composite Wall Assembly",
-      "appearance": { "color": "#8B9296" },
-      "references": {
-        "commandIds": [
-          "c0010000000000000000000000000001",
-          "c0010000000000000000000000000002",
-          "c0010000000000000000000000000003"
-        ]
+      "name": "Wall",
+      "appearance": {
+        "color": "#B8BDC3"
+      },
+      "values": {
+        "originX": "-Length/2",
+        "originY": "-Thickness/2",
+        "originZ": "0",
+        "length": "Length",
+        "width": "Thickness",
+        "height": "Height"
       }
     }
   ],

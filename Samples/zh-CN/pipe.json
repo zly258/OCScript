@@ -1,65 +1,63 @@
 {
   "schemaVersion": 8,
-  "id": "b0080000000000000000000000000001",
-  "name": "圆柱直管段",
-  "group": "管道构件",
+  "id": "a0080000000000000000000000000000",
+  "name": "直管段",
+  "group": "管道与设备",
   "originName": null,
   "parameters": [
-    { "name": "PipeL", "type": "double", "defaultValue": "1600", "group": "管道主体", "description": "管道总长 (mm)" },
-    { "name": "OuterR", "type": "double", "defaultValue": "80", "group": "管道截面", "description": "钢管外半径 (mm)" },
-    { "name": "InnerR", "type": "double", "defaultValue": "72", "group": "管道截面", "description": "钢管内半径 (mm)" },
-    { "name": "InsulR", "type": "double", "defaultValue": "96", "group": "保温隔热", "description": "保温套层外半径 (mm)" },
-    { "name": "InsulL", "type": "double", "defaultValue": "1100", "group": "保温隔热", "description": "保温套层覆盖长度 (mm)" },
-    { "name": "CollarR", "type": "double", "defaultValue": "88", "group": "端口构造", "description": "管口加强环外径 (mm)" },
-    { "name": "CollarL", "type": "double", "defaultValue": "40", "group": "端口构造", "description": "管口加强环长度 (mm)" }
+    {
+      "name": "Length",
+      "type": "double",
+      "defaultValue": "1600",
+      "group": "管道",
+      "description": "管段长度 (mm)"
+    },
+    {
+      "name": "OuterR",
+      "type": "double",
+      "defaultValue": "80",
+      "group": "管道",
+      "description": "外半径 (mm)"
+    },
+    {
+      "name": "InnerR",
+      "type": "double",
+      "defaultValue": "72",
+      "group": "管道",
+      "description": "内半径 (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "InsulZ", "type": "double", "expression": "(PipeL-InsulL)/2" },
-    { "name": "TopCollarZ", "type": "double", "expression": "PipeL-CollarL" }
-  ],
+  "expressions": [],
   "commands": [
     {
       "id": "c0080000000000000000000000000001",
       "type": "tube-solid",
-      "name": "钢管主体",
-      "appearance": { "color": "#4D7C9E" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "OuterR", "innerRadius": "InnerR", "height": "PipeL" }
-    },
-    {
-      "id": "c0080000000000000000000000000002",
-      "type": "tube-solid",
-      "name": "保温保护层",
-      "appearance": { "color": "#C89B60" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "InsulZ", "outerRadius": "InsulR", "innerRadius": "OuterR", "height": "InsulL" }
-    },
-    {
-      "id": "c0080000000000000000000000000003",
-      "type": "tube-solid",
-      "name": "底端加强环",
-      "appearance": { "color": "#7A868E" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "OuterR", "height": "CollarL" }
-    },
-    {
-      "id": "c0080000000000000000000000000004",
-      "type": "tube-solid",
-      "name": "顶端加强环",
-      "appearance": { "color": "#7A868E" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "TopCollarZ", "outerRadius": "CollarR", "innerRadius": "OuterR", "height": "CollarL" }
-    },
-    {
-      "id": "c0080000000000000000000000000005",
-      "type": "group",
-      "name": "直管段总成",
-      "appearance": { "color": "#4D7C9E" },
-      "references": {
-        "commandIds": [
-          "c0080000000000000000000000000001",
-          "c0080000000000000000000000000002",
-          "c0080000000000000000000000000003",
-          "c0080000000000000000000000000004"
-        ]
-      }
+      "name": "直管",
+      "appearance": {
+        "color": "#4F7F9D"
+      },
+      "values": {
+        "originX": "-Length/2",
+        "originY": "0",
+        "originZ": "0",
+        "outerRadius": "OuterR",
+        "innerRadius": "InnerR",
+        "height": "Length"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "水平放置",
+          "values": {
+            "baseX": "-Length/2",
+            "baseY": "0",
+            "baseZ": "0",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
     }
   ],
   "placementPoints": []

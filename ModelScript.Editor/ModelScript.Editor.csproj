@@ -9,6 +9,7 @@
     <EnableDefaultPageItems>false</EnableDefaultPageItems>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets\ModelScript.png" />
     <Page Include="App.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\Strings.en-US.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\Strings.zh-CN.xaml" />
@@ -18,12 +19,11 @@
     <Page Include="Presentation\Localization\Dictionaries\ExpressionHelp.zh-CN.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\HelpDetails.en-US.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\HelpDetails.zh-CN.xaml" />
-    <Page Include="Presentation\Localization\Dictionaries\FeatureExtensions.en-US.xaml" />
-    <Page Include="Presentation\Localization\Dictionaries\FeatureExtensions.zh-CN.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\Features.en-US.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\Features.zh-CN.xaml" />
     <Page Include="Presentation\Styles\Colors.xaml" />
     <Page Include="Presentation\Styles\Branding.xaml" />
     <Page Include="Presentation\Styles\CommonControls.xaml" />
-    <Page Include="Presentation\Styles\AdvancedControls.xaml" />
     <Page Include="Presentation\Styles\GridSplitter.xaml" />
     <Page Include="Presentation\Styles\TreeView.xaml" />
     <Page Include="Presentation\Ribbon\Ribbon.xaml" />

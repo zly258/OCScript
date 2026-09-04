@@ -227,7 +227,7 @@ namespace ModelScript.Occt
                 if (command == null || string.IsNullOrWhiteSpace(command.Id) || !result.Add(command.Id))
                     continue;
 
-                foreach (string referenceId in command.ReferencedCommandIds ?? Array.Empty<string>())
+                foreach (string referenceId in ScriptCommandReferenceService.GetReferencedCommandIds(command))
                 {
                     if (commands.TryGetValue(referenceId, out BaseCommand dependency) && dependency != null)
                         pending.Push(dependency);

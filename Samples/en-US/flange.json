@@ -1,43 +1,95 @@
 {
   "schemaVersion": 8,
-  "id": "6b6badedf082d6d3514ccff7bbde5d3e",
-  "name": "Weld Neck Flange",
-  "group": "Piping",
+  "id": "a00c0000000000000000000000000000",
+  "name": "Simplified Weld Neck Flange",
+  "group": "Piping & Equipment",
   "originName": null,
   "parameters": [
-    { "name": "OuterR", "type": "double", "defaultValue": "300", "group": "Flange Plate", "description": "Flange plate outer radius (mm)" },
-    { "name": "InnerR", "type": "double", "defaultValue": "140", "group": "Flange Plate", "description": "Center fluid bore radius (mm)" },
-    { "name": "PlateT", "type": "double", "defaultValue": "45", "group": "Flange Plate", "description": "Flange plate base thickness (mm)" },
-    { "name": "HubR", "type": "double", "defaultValue": "205", "group": "Neck Hub", "description": "Hub taper outer radius (mm)" },
-    { "name": "HubH", "type": "double", "defaultValue": "110", "group": "Neck Hub", "description": "Hub total height (mm)" },
-    { "name": "FaceR", "type": "double", "defaultValue": "185", "group": "Sealing Face", "description": "Raised face (RF) outer radius (mm)" },
-    { "name": "FaceH", "type": "double", "defaultValue": "20", "group": "Sealing Face", "description": "Raised face projection height (mm)" },
-    { "name": "BoltR", "type": "double", "defaultValue": "18", "group": "Bolt Holes", "description": "Bolt hole radius (mm)" },
-    { "name": "BoltCircleR", "type": "double", "defaultValue": "235", "group": "Bolt Holes", "description": "Bolt circle pitch radius (mm)" },
-    { "name": "BoltCount", "type": "integer", "defaultValue": "8", "group": "Bolt Holes", "description": "Bolt hole count around circle" }
-  ],
-  "expressions": [
-    { "name": "Zero", "expression": "0", "type": "double" },
-    { "name": "FullAngle", "expression": "360", "type": "degree" },
-    { "name": "FaceZ", "expression": "HubH", "type": "double" },
-    { "name": "BoltZ", "expression": "-2", "type": "double" },
-    { "name": "BoltH", "expression": "PlateT+4", "type": "double" }
-  ],
-  "commands": [
-    { "id": "82aac7ab94f56a264dd5eb3f51c31b7b", "type": "tube-solid", "name": "Flange Plate Base", "appearance": { "color": "#668EAA" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "OuterR", "innerRadius": "InnerR", "height": "PlateT" } },
-    { "id": "e34db44894608a79baac8af23107997b", "type": "tube-solid", "name": "Weld Neck Hub", "appearance": { "color": "#668EAA" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "HubR", "innerRadius": "InnerR", "height": "HubH" } },
-    { "id": "65a67d578f87d4facb5dfb2ac2830fa5", "type": "tube-solid", "name": "Raised Face", "appearance": { "color": "#789DB6" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "FaceZ", "outerRadius": "FaceR", "innerRadius": "InnerR", "height": "FaceH" } },
-    { "id": "8929d532b2ae3141656aa4a1196a7dfb", "type": "boolean-solid", "name": "Plate Hub Union", "appearance": { "color": "#668EAA" }, "values": { "booleanType": "union" }, "references": { "targetId": "82aac7ab94f56a264dd5eb3f51c31b7b", "toolIds": ["e34db44894608a79baac8af23107997b"] } },
-    { "id": "5238536f351abadde95cb52058d3a115", "type": "boolean-solid", "name": "Flange Blank", "appearance": { "color": "#668EAA" }, "values": { "booleanType": "union" }, "references": { "targetId": "8929d532b2ae3141656aa4a1196a7dfb", "toolIds": ["65a67d578f87d4facb5dfb2ac2830fa5"] } },
     {
-      "id": "4077176933087d0d3f68b4a5a79e96f2",
-      "type": "cylinder-solid",
-      "name": "Bolt Hole Cutters",
-      "appearance": { "color": "#C9D1D8" },
-      "values": { "originX": "BoltCircleR", "originY": "Zero", "originZ": "BoltZ", "radius": "BoltR", "height": "BoltH" },
-      "transforms": [{ "type": "circle-array", "name": "Circular Bolt Pattern", "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "axis": "z", "angle": "FullAngle", "arrayNumber": "BoltCount" } }]
+      "name": "OuterR",
+      "type": "double",
+      "defaultValue": "180",
+      "group": "Flange",
+      "description": "Flange outer radius (mm)"
     },
-    { "id": "b87ef0dae61f0be92ca1ef2018116c0f", "type": "boolean-solid", "name": "Flange Assembly", "appearance": { "color": "#668EAA" }, "values": { "booleanType": "subtract" }, "references": { "targetId": "5238536f351abadde95cb52058d3a115", "toolIds": ["4077176933087d0d3f68b4a5a79e96f2"] } }
+    {
+      "name": "BoreR",
+      "type": "double",
+      "defaultValue": "80",
+      "group": "Flange",
+      "description": "Bore radius (mm)"
+    },
+    {
+      "name": "PlateT",
+      "type": "double",
+      "defaultValue": "35",
+      "group": "Flange",
+      "description": "Plate thickness (mm)"
+    },
+    {
+      "name": "NeckR",
+      "type": "double",
+      "defaultValue": "105",
+      "group": "Flange",
+      "description": "Neck outer radius (mm)"
+    },
+    {
+      "name": "NeckL",
+      "type": "double",
+      "defaultValue": "90",
+      "group": "Flange",
+      "description": "Neck length (mm)"
+    }
+  ],
+  "expressions": [],
+  "commands": [
+    {
+      "id": "c00c0000000000000000000000000001",
+      "type": "tube-solid",
+      "name": "Flange Plate",
+      "appearance": {
+        "color": "#6E91A8"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "outerRadius": "OuterR",
+        "innerRadius": "BoreR",
+        "height": "PlateT"
+      }
+    },
+    {
+      "id": "c00c0000000000000000000000000002",
+      "type": "tube-solid",
+      "name": "Neck",
+      "appearance": {
+        "color": "#6E91A8"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "PlateT",
+        "outerRadius": "NeckR",
+        "innerRadius": "BoreR",
+        "height": "NeckL"
+      }
+    },
+    {
+      "id": "c00c0000000000000000000000000003",
+      "type": "group",
+      "name": "Weld Neck Flange",
+      "appearance": {
+        "color": "#6E91A8"
+      },
+      "values": {},
+      "references": {
+        "commandIds": [
+          "c00c0000000000000000000000000001",
+          "c00c0000000000000000000000000002"
+        ]
+      }
+    }
   ],
   "placementPoints": []
 }

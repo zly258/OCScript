@@ -4,7 +4,6 @@
         <ResourceDictionary Source="Presentation/Styles/Colors.xaml"/>
         <ResourceDictionary Source="Presentation/Styles/Branding.xaml"/>
         <ResourceDictionary Source="Presentation/Styles/CommonControls.xaml"/>
-        <ResourceDictionary Source="Presentation/Styles/AdvancedControls.xaml"/>
         <ResourceDictionary Source="Presentation/Styles/GridSplitter.xaml"/>
         <ResourceDictionary Source="Presentation/Styles/TreeView.xaml"/>
         <ResourceDictionary Source="Presentation/Ribbon/Ribbon.xaml"/>

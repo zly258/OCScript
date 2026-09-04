@@ -46,7 +46,7 @@
 
     <sys:String x:Key="Help_TreeFunctions">Functions</sys:String>
     <sys:String x:Key="Help_TreeCommands">Commands</sys:String>
-    <sys:String x:Key="Help_PropertiesBelow">Parameters are listed below. The fx icon marks values that accept expressions.</sys:String>
+    <sys:String x:Key="Help_PropertiesBelow">Parameters are listed below. Supported values accept expressions directly.</sys:String>
 
     <sys:String x:Key="Graphics_UnsupportedTransform">Unsupported transform: {0}</sys:String>
     <sys:String x:Key="Occt_OperationFillet">fillet</sys:String>

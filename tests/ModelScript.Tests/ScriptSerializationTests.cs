@@ -41,6 +41,7 @@ namespace ModelScript.Tests
             "regular-polygon-shape",
             "revolution-solid",
             "sphere-solid",
+            "spline-line",
             "sweep-solid",
             "torus-solid",
             "tube-solid",
@@ -57,7 +58,8 @@ namespace ModelScript.Tests
             "mirror",
             "move",
             "rectangle-array",
-            "rotate"
+            "rotate",
+            "scale"
         };
 
         private static readonly string[] ExpectedBoxValueFields =
@@ -69,6 +71,16 @@ namespace ModelScript.Tests
             "originZ",
             "width"
         };
+
+        [TestMethod]
+        public void PointIsNotALineCommand()
+        {
+            Assert.IsFalse(typeof(LineCommand).IsAssignableFrom(typeof(PointCommand)));
+            Assert.IsFalse(typeof(ICurveCommand).IsAssignableFrom(typeof(PointCommand)));
+            Assert.IsTrue(typeof(ICurveCommand).IsAssignableFrom(typeof(LineStringCommand)));
+            Assert.IsTrue(typeof(ICurveCommand).IsAssignableFrom(typeof(SplineLineCommand)));
+            Assert.IsTrue(typeof(ICurveCommand).IsAssignableFrom(typeof(HelixCurveCommand)));
+        }
 
         [TestMethod]
         public void SupportedCommandTypeIdsAreStable()
@@ -152,14 +164,12 @@ namespace ModelScript.Tests
             Assert.AreEqual("point", point.TypeId);
             Assert.AreEqual(CommandCategory.Curve, point.Category);
             Assert.AreEqual("Description_PointCommand", point.DisplayNameKey);
-            Assert.IsTrue(string.IsNullOrEmpty(point.IconKey));
 
             CommandDescriptor move = ScriptCommandFactory.GetTransformDescriptor(typeof(MoveCommand));
             Assert.IsNotNull(move);
             Assert.AreEqual("move", move.TypeId);
             Assert.AreEqual(CommandCategory.Transform, move.Category);
             Assert.AreEqual("Description_Move", move.DisplayNameKey);
-            Assert.AreEqual("Move", move.IconKey);
         }
 
         [TestMethod]
@@ -183,23 +193,15 @@ namespace ModelScript.Tests
 
             Assert.AreEqual(1, script.OutputCommandIds.Count);
             Assert.AreEqual(extrude.Id, script.OutputCommandIds[0]);
-            string[] references = extrude.ReferencedCommandIds.ToArray();
-            Assert.AreEqual(1, references.Length);
-            Assert.AreEqual(profile.Id, references[0]);
         }
 
         [TestMethod]
-        public void ReferencedCommandIdsMatchPersistedReferenceValues()
+        public void OutputCommandIdsIncludeOffsetDependencyFromPersistenceContract()
         {
-            PointCommand point = new()
+            BoxSolidCommand source = new()
             {
                 Id = "11111111111111111111111111111111",
-                Name = "Point"
-            };
-            BoxSolidCommand box = new()
-            {
-                Id = "22222222222222222222222222222222",
-                Name = "Box",
+                Name = "Source",
                 OriginX = "0",
                 OriginY = "0",
                 OriginZ = "0",
@@ -207,40 +209,20 @@ namespace ModelScript.Tests
                 Width = "10",
                 Height = "10"
             };
-            BaseCommand[] commands =
+            OffsetSolidCommand offset = new()
             {
-                new ExtrudeSolidCommand { Id = "30000000000000000000000000000001", Name = "Extrude", ProfileId = point.Id },
-                new RevolutionSolidCommand { Id = "30000000000000000000000000000002", Name = "Revolve", ProfileId = point.Id },
-                new SweepSolidCommand { Id = "30000000000000000000000000000003", Name = "Sweep", ProfileId = point.Id, PathId = box.Id },
-                new LoftSolidCommand { Id = "30000000000000000000000000000004", Name = "Loft", SectionIds = new() { point.Id, box.Id } },
-                new BooleanSolidCommand { Id = "30000000000000000000000000000005", Name = "Boolean", TargetId = box.Id, ToolIds = new() { point.Id } },
-                new ModelScript.Scripting.Commands.Profiles.ComboShapeCommand { Id = "30000000000000000000000000000006", Name = "Combo", LineIds = new() { point.Id } },
-                new ModelScript.Scripting.Commands.Groups.GroupCommand { Id = "30000000000000000000000000000007", Name = "Group", CommandIds = new() { point.Id, box.Id } }
+                Id = "22222222222222222222222222222222",
+                Name = "Offset",
+                TargetId = source.Id,
+                Offset = "2",
+                Tolerance = "0.001"
             };
 
-            foreach (BaseCommand command in commands)
-            {
-                ScriptInfo script = CreateScript();
-                script.InputCommands.Add(command);
+            ScriptInfo script = CreateScript();
+            script.InputCommands.Add(source);
+            script.InputCommands.Add(offset);
 
-                JsonObject root = JsonNode.Parse(ScriptJsonSerializer.Serialize(script))!.AsObject();
-                JsonObject references = root["commands"]!.AsArray()[0]!["references"]!.AsObject();
-
-                string[] persisted = references
-                    .SelectMany(x => x.Value is JsonArray array
-                        ? array.Select(item => item?.GetValue<string>() ?? string.Empty)
-                        : new[] { x.Value?.GetValue<string>() ?? string.Empty })
-                    .Where(x => !string.IsNullOrWhiteSpace(x))
-                    .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
-                    .ToArray();
-
-                string[] runtime = command.ReferencedCommandIds
-                    .Where(x => !string.IsNullOrWhiteSpace(x))
-                    .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
-                    .ToArray();
-
-                CollectionAssert.AreEqual(runtime, persisted, command.GetType().FullName);
-            }
+            CollectionAssert.AreEqual(new[] { offset.Id }, script.OutputCommandIds.ToArray());
         }
 
         [TestMethod]

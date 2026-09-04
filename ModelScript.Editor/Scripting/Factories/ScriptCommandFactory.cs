@@ -127,7 +127,6 @@ namespace ModelScript.Scripting.Factories
                 registration.TypeId,
                 registration.Category,
                 registration.DisplayNameKey,
-                registration.IconKey,
                 registration.Order);
 
         private static int CompareDescriptors(CommandDescriptor left, CommandDescriptor right)

@@ -11,8 +11,8 @@ using System.Linq;
 namespace ModelScript.Scripting.Factories
 {
     /// <summary>
-    /// Single public scripting registry. Persisted type ids, factories, categories, display keys and
-    /// icons are explicit here; Ribbon, JSON, help and validation must consume this catalog.
+    /// Single public scripting registry. Persisted type ids, factories, categories and display keys
+    /// are explicit here; Ribbon, JSON, help and validation must consume this catalog.
     /// </summary>
     public static class SupportedCommandCatalog
     {
@@ -21,6 +21,7 @@ namespace ModelScript.Scripting.Factories
             {
                 RegisterCommand<PointCommand>("point", CommandCategory.Curve, "Description_PointCommand"),
                 RegisterCommand<LineStringCommand>("line-string", CommandCategory.Curve, "Description_LineStringCommand"),
+                RegisterCommand<SplineLineCommand>("spline-line", CommandCategory.Curve, "Description_SplineLineCommand"),
                 RegisterCommand<ArcLineCommand>("arc-line", CommandCategory.Curve, "Description_ArcLineCommand"),
                 RegisterCommand<EllipseArcLineCommand>("ellipse-arc-line", CommandCategory.Curve, "Description_EllipseArcLineCommand"),
                 RegisterCommand<HelixCurveCommand>("helix-curve", CommandCategory.Curve, "Description_HelixCurveCommand"),
@@ -49,15 +50,16 @@ namespace ModelScript.Scripting.Factories
         public static IReadOnlyList<ScriptTypeRegistration<BaseTransformCommand>> TransformRegistrations { get; } =
             new ScriptTypeRegistration<BaseTransformCommand>[]
             {
-                RegisterTransform<MoveCommand>("move", "Description_Move", "Move"),
-                RegisterTransform<RotateCommand>("rotate", "Description_Rotate", "Rotate"),
-                RegisterTransform<MirrorCommand>("mirror", "Description_Mirror", "Mirror"),
-                RegisterTransform<LineArrayCommand>("line-array", "Description_LinearArray", "LineArray"),
-                RegisterTransform<RectangleArrayCommand>("rectangle-array", "Description_RectangularArray", "RectangleArray"),
-                RegisterTransform<CircleArrayCommand>("circle-array", "Description_CircularArray", "CircleArray"),
-                RegisterTransform<DiscreteArrayCommand>("discrete-array", "Description_DiscreteArray", "DiscreteArray"),
-                RegisterTransform<FilletCommand>("fillet", "Description_Fillet", "Fillet3D"),
-                RegisterTransform<ChamferCommand>("chamfer", "Description_Chamfer", "Chamfer3D")
+                RegisterTransform<MoveCommand>("move", "Description_Move"),
+                RegisterTransform<RotateCommand>("rotate", "Description_Rotate"),
+                RegisterTransform<ScaleCommand>("scale", "Description_Scale"),
+                RegisterTransform<MirrorCommand>("mirror", "Description_Mirror"),
+                RegisterTransform<LineArrayCommand>("line-array", "Description_LinearArray"),
+                RegisterTransform<RectangleArrayCommand>("rectangle-array", "Description_RectangularArray"),
+                RegisterTransform<CircleArrayCommand>("circle-array", "Description_CircularArray"),
+                RegisterTransform<DiscreteArrayCommand>("discrete-array", "Description_DiscreteArray"),
+                RegisterTransform<FilletCommand>("fillet", "Description_Fillet"),
+                RegisterTransform<ChamferCommand>("chamfer", "Description_Chamfer")
             };
 
         private static readonly IReadOnlyList<Type> CommandTypeList =
@@ -78,9 +80,8 @@ namespace ModelScript.Scripting.Factories
 
         private static ScriptTypeRegistration<BaseTransformCommand> RegisterTransform<T>(
             string typeId,
-            string displayNameKey,
-            string iconKey)
+            string displayNameKey)
             where T : BaseTransformCommand, new() =>
-            new(typeId, typeof(T), () => new T(), CommandCategory.Transform, displayNameKey, iconKey);
+            new(typeId, typeof(T), () => new T(), CommandCategory.Transform, displayNameKey);
     }
 }

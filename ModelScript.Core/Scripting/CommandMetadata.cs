@@ -25,14 +25,12 @@ namespace ModelScript.Scripting
             string typeId,
             CommandCategory category,
             string displayNameKey,
-            string iconKey,
             int order)
         {
             Type = type ?? throw new ArgumentNullException(nameof(type));
             TypeId = typeId ?? throw new ArgumentNullException(nameof(typeId));
             Category = category;
             DisplayNameKey = displayNameKey ?? throw new ArgumentNullException(nameof(displayNameKey));
-            IconKey = iconKey;
             Order = order;
         }
 
@@ -40,7 +38,6 @@ namespace ModelScript.Scripting
         public string TypeId { get; }
         public CommandCategory Category { get; }
         public string DisplayNameKey { get; }
-        public string IconKey { get; }
         public int Order { get; }
     }
 }

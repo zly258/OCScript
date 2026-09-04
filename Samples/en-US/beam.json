@@ -1,57 +1,48 @@
 {
   "schemaVersion": 8,
-  "id": "b0030000000000000000000000000001",
-  "name": "Structural Beam",
+  "id": "a0030000000000000000000000000000",
+  "name": "Rectangular Structural Beam",
   "group": "Architecture",
   "originName": null,
   "parameters": [
-    { "name": "Span", "type": "double", "defaultValue": "4500", "group": "Dimensions", "description": "Beam span length (mm)" },
-    { "name": "BeamW", "type": "double", "defaultValue": "350", "group": "Dimensions", "description": "Beam section width (mm)" },
-    { "name": "BeamH", "type": "double", "defaultValue": "650", "group": "Dimensions", "description": "Beam section height (mm)" },
-    { "name": "PierW", "type": "double", "defaultValue": "500", "group": "Supports", "description": "Support pier column width (mm)" },
-    { "name": "PierH", "type": "double", "defaultValue": "1200", "group": "Supports", "description": "Support pier column downward height (mm)" }
+    {
+      "name": "Length",
+      "type": "double",
+      "defaultValue": "5000",
+      "group": "Dimensions",
+      "description": "Beam length (mm)"
+    },
+    {
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "300",
+      "group": "Dimensions",
+      "description": "Beam width (mm)"
+    },
+    {
+      "name": "Height",
+      "type": "double",
+      "defaultValue": "600",
+      "group": "Dimensions",
+      "description": "Beam height (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Pier1X", "type": "double", "expression": "-PierW" },
-    { "name": "Pier2X", "type": "double", "expression": "Span" },
-    { "name": "PierY", "type": "double", "expression": "(BeamW-PierW)/2" },
-    { "name": "PierZ", "type": "double", "expression": "-PierH" },
-    { "name": "PierTotalH", "type": "double", "expression": "PierH+BeamH" }
-  ],
+  "expressions": [],
   "commands": [
     {
       "id": "c0030000000000000000000000000001",
       "type": "box-solid",
-      "name": "Main Frame Beam",
-      "appearance": { "color": "#8E99A2" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "Span", "width": "BeamW", "height": "BeamH" }
-    },
-    {
-      "id": "c0030000000000000000000000000002",
-      "type": "box-solid",
-      "name": "Left Support Pier",
-      "appearance": { "color": "#6F7880" },
-      "values": { "originX": "Pier1X", "originY": "PierY", "originZ": "PierZ", "length": "PierW", "width": "PierW", "height": "PierTotalH" }
-    },
-    {
-      "id": "c0030000000000000000000000000003",
-      "type": "box-solid",
-      "name": "Right Support Pier",
-      "appearance": { "color": "#6F7880" },
-      "values": { "originX": "Pier2X", "originY": "PierY", "originZ": "PierZ", "length": "PierW", "width": "PierW", "height": "PierTotalH" }
-    },
-    {
-      "id": "c0030000000000000000000000000004",
-      "type": "group",
-      "name": "Beam-Column System Assembly",
-      "appearance": { "color": "#8E99A2" },
-      "references": {
-        "commandIds": [
-          "c0030000000000000000000000000001",
-          "c0030000000000000000000000000002",
-          "c0030000000000000000000000000003"
-        ]
+      "name": "Structural Beam",
+      "appearance": {
+        "color": "#8F9AA3"
+      },
+      "values": {
+        "originX": "-Length/2",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Length",
+        "width": "Width",
+        "height": "Height"
       }
     }
   ],

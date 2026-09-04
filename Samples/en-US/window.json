@@ -1,51 +1,177 @@
 {
   "schemaVersion": 8,
-  "id": "3896d76f5da1bdb67e276f4e7efc80fd",
-  "name": "Parametric Double Window",
+  "id": "a0070000000000000000000000000000",
+  "name": "Two-Panel Fixed Window",
   "group": "Architecture",
   "originName": null,
   "parameters": [
-    { "name": "W", "type": "double", "defaultValue": "1600", "group": "Opening Dimensions", "description": "Window opening width (mm)" },
-    { "name": "H", "type": "double", "defaultValue": "1400", "group": "Opening Dimensions", "description": "Window opening height (mm)" },
-    { "name": "Frame", "type": "double", "defaultValue": "70", "group": "Frame Specifications", "description": "Frame jamb section width (mm)" },
-    { "name": "Depth", "type": "double", "defaultValue": "100", "group": "Frame Specifications", "description": "Frame section depth (mm)" },
-    { "name": "Mullion", "type": "double", "defaultValue": "55", "group": "Frame Specifications", "description": "Center mullion section width (mm)" },
-    { "name": "GlassT", "type": "double", "defaultValue": "16", "group": "Glazing", "description": "Insulated glass thickness (mm)" }
-  ],
-  "expressions": [
-    { "name": "Zero", "expression": "0", "type": "double" },
-    { "name": "RightX", "expression": "W-Frame", "type": "double" },
-    { "name": "TopZ", "expression": "H-Frame", "type": "double" },
-    { "name": "MidX", "expression": "W/2-Mullion/2", "type": "double" },
-    { "name": "GlassY", "expression": "(Depth-GlassT)/2", "type": "double" },
-    { "name": "GlassZ", "expression": "Frame", "type": "double" },
-    { "name": "GlassW", "expression": "(W-2*Frame-Mullion)/2", "type": "double" },
-    { "name": "GlassH", "expression": "H-2*Frame", "type": "double" },
-    { "name": "RightGlassX", "expression": "Frame+GlassW+Mullion", "type": "double" },
-    { "name": "FrameBeamL", "expression": "W-2*Frame", "type": "double" }
-  ],
-  "commands": [
-    { "id": "9e60445812958c2070bdb0294e44cfe9", "type": "box-solid", "name": "Left Frame Jamb", "appearance": { "color": "#727B83" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "Frame", "width": "Depth", "height": "H" } },
-    { "id": "2088acd6be8be74be33c85de9a11c193", "type": "box-solid", "name": "Right Frame Jamb", "appearance": { "color": "#727B83" }, "values": { "originX": "RightX", "originY": "Zero", "originZ": "Zero", "length": "Frame", "width": "Depth", "height": "H" } },
-    { "id": "b116d1bc9b97a2d1436bc327f969ec65", "type": "box-solid", "name": "Bottom Frame Sill", "appearance": { "color": "#727B83" }, "values": { "originX": "Frame", "originY": "Zero", "originZ": "Zero", "length": "FrameBeamL", "width": "Depth", "height": "Frame" } },
-    { "id": "1f5da0f7fe0a4ed4a64f44a2cdcbd2c1", "type": "box-solid", "name": "Top Frame Header", "appearance": { "color": "#727B83" }, "values": { "originX": "Frame", "originY": "Zero", "originZ": "TopZ", "length": "FrameBeamL", "width": "Depth", "height": "Frame" } },
-    { "id": "7e577ec80233a14dde2999e3fd29025f", "type": "box-solid", "name": "Center Mullion", "appearance": { "color": "#727B83" }, "values": { "originX": "MidX", "originY": "Zero", "originZ": "Frame", "length": "Mullion", "width": "Depth", "height": "GlassH" } },
-    { "id": "296064b932782d1ec8b2e5096c337726", "type": "box-solid", "name": "Left Glazing Pane", "appearance": { "color": "#85B8D0" }, "values": { "originX": "Frame", "originY": "GlassY", "originZ": "GlassZ", "length": "GlassW", "width": "GlassT", "height": "GlassH" } },
-    { "id": "a57eb91bde877eff79300c835ae8273d", "type": "box-solid", "name": "Right Glazing Pane", "appearance": { "color": "#85B8D0" }, "values": { "originX": "RightGlassX", "originY": "GlassY", "originZ": "GlassZ", "length": "GlassW", "width": "GlassT", "height": "GlassH" } },
     {
-      "id": "d0070000000000000000000000000001",
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "1600",
+      "group": "Dimensions",
+      "description": "Window width (mm)"
+    },
+    {
+      "name": "Height",
+      "type": "double",
+      "defaultValue": "1400",
+      "group": "Dimensions",
+      "description": "Window height (mm)"
+    },
+    {
+      "name": "Frame",
+      "type": "double",
+      "defaultValue": "65",
+      "group": "Construction",
+      "description": "Frame width (mm)"
+    },
+    {
+      "name": "Depth",
+      "type": "double",
+      "defaultValue": "90",
+      "group": "Construction",
+      "description": "Frame depth (mm)"
+    },
+    {
+      "name": "GlassT",
+      "type": "double",
+      "defaultValue": "16",
+      "group": "Construction",
+      "description": "Glass thickness (mm)"
+    }
+  ],
+  "expressions": [],
+  "commands": [
+    {
+      "id": "c0070000000000000000000000000001",
+      "type": "box-solid",
+      "name": "Left Frame",
+      "appearance": {
+        "color": "#747E86"
+      },
+      "values": {
+        "originX": "-Width/2",
+        "originY": "-Depth/2",
+        "originZ": "0",
+        "length": "Frame",
+        "width": "Depth",
+        "height": "Height"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000002",
+      "type": "box-solid",
+      "name": "Right Frame",
+      "appearance": {
+        "color": "#747E86"
+      },
+      "values": {
+        "originX": "Width/2-Frame",
+        "originY": "-Depth/2",
+        "originZ": "0",
+        "length": "Frame",
+        "width": "Depth",
+        "height": "Height"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000003",
+      "type": "box-solid",
+      "name": "Bottom Frame",
+      "appearance": {
+        "color": "#747E86"
+      },
+      "values": {
+        "originX": "-Width/2+Frame",
+        "originY": "-Depth/2",
+        "originZ": "0",
+        "length": "Width-2*Frame",
+        "width": "Depth",
+        "height": "Frame"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000004",
+      "type": "box-solid",
+      "name": "Top Frame",
+      "appearance": {
+        "color": "#747E86"
+      },
+      "values": {
+        "originX": "-Width/2+Frame",
+        "originY": "-Depth/2",
+        "originZ": "Height-Frame",
+        "length": "Width-2*Frame",
+        "width": "Depth",
+        "height": "Frame"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000005",
+      "type": "box-solid",
+      "name": "Mullion",
+      "appearance": {
+        "color": "#747E86"
+      },
+      "values": {
+        "originX": "-Frame/2",
+        "originY": "-Depth/2",
+        "originZ": "Frame",
+        "length": "Frame",
+        "width": "Depth",
+        "height": "Height-2*Frame"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000006",
+      "type": "box-solid",
+      "name": "Left Glass",
+      "appearance": {
+        "color": "#8DBCD0"
+      },
+      "values": {
+        "originX": "-Width/2+Frame",
+        "originY": "-GlassT/2",
+        "originZ": "Frame",
+        "length": "Width/2-1.5*Frame",
+        "width": "GlassT",
+        "height": "Height-2*Frame"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000007",
+      "type": "box-solid",
+      "name": "Right Glass",
+      "appearance": {
+        "color": "#8DBCD0"
+      },
+      "values": {
+        "originX": "Frame/2",
+        "originY": "-GlassT/2",
+        "originZ": "Frame",
+        "length": "Width/2-1.5*Frame",
+        "width": "GlassT",
+        "height": "Height-2*Frame"
+      }
+    },
+    {
+      "id": "c0070000000000000000000000000008",
       "type": "group",
-      "name": "Double Window Assembly",
-      "appearance": { "color": "#727B83" },
+      "name": "Fixed Window",
+      "appearance": {
+        "color": "#747E86"
+      },
+      "values": {},
       "references": {
         "commandIds": [
-          "9e60445812958c2070bdb0294e44cfe9",
-          "2088acd6be8be74be33c85de9a11c193",
-          "b116d1bc9b97a2d1436bc327f969ec65",
-          "1f5da0f7fe0a4ed4a64f44a2cdcbd2c1",
-          "7e577ec80233a14dde2999e3fd29025f",
-          "296064b932782d1ec8b2e5096c337726",
-          "a57eb91bde877eff79300c835ae8273d"
+          "c0070000000000000000000000000001",
+          "c0070000000000000000000000000002",
+          "c0070000000000000000000000000003",
+          "c0070000000000000000000000000004",
+          "c0070000000000000000000000000005",
+          "c0070000000000000000000000000006",
+          "c0070000000000000000000000000007"
         ]
       }
     }

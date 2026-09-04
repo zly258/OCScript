@@ -17,7 +17,5 @@ namespace ModelScript.Scripting.Commands.Groups
         [TypeConverter(typeof(CommandReferenceTypeConverter))]
         [PropertyGridOrder(100)]
         public List<string> CommandIds { get; set; }
-
-        public override IEnumerable<string> ReferencedCommandIds => CommandIds ?? new List<string>();
     }
 }

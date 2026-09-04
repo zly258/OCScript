@@ -8,12 +8,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace ModelScript.Application.Services
 {
     public sealed class ScriptReferenceUsage
     {
+        public object Owner { get; init; }
         public string OwnerName { get; init; }
+        public string PropertyName { get; init; }
         public string MemberName { get; init; }
         public int Count { get; init; }
 
@@ -57,7 +60,9 @@ namespace ModelScript.Application.Services
                 {
                     result.Add(new ScriptReferenceUsage
                     {
+                        Owner = expression,
                         OwnerName = OwnerName(expression),
+                        PropertyName = nameof(ScriptExpressionInfo.Expression),
                         MemberName = DisplayName(expression, nameof(ScriptExpressionInfo.Expression)),
                         Count = count
                     });
@@ -81,7 +86,9 @@ namespace ModelScript.Application.Services
                 {
                     result.Add(new ScriptReferenceUsage
                     {
+                        Owner = point,
                         OwnerName = OwnerName(point),
+                        PropertyName = nameof(ScriptPlacementPoint.Point),
                         MemberName = DisplayName(point, nameof(ScriptPlacementPoint.Point)),
                         Count = count
                     });
@@ -108,7 +115,9 @@ namespace ModelScript.Application.Services
 
                 result.Add(new ScriptReferenceUsage
                 {
+                    Owner = owner,
                     OwnerName = OwnerName(owner),
+                    PropertyName = contract.Property.Name,
                     MemberName = DisplayName(owner, contract.Property.Name),
                     Count = count
                 });
@@ -140,7 +149,9 @@ namespace ModelScript.Application.Services
                 {
                     result.Add(new ScriptReferenceUsage
                     {
+                        Owner = owner,
                         OwnerName = OwnerName(owner),
+                        PropertyName = nameof(BaseCommand.IsDraw),
                         MemberName = DisplayName(owner, nameof(BaseCommand.IsDraw)),
                         Count = visibilityCount
                     });
@@ -155,7 +166,9 @@ namespace ModelScript.Application.Services
 
                 result.Add(new ScriptReferenceUsage
                 {
+                    Owner = owner,
                     OwnerName = OwnerName(owner),
+                    PropertyName = contract.Property.Name,
                     MemberName = DisplayName(owner, contract.Property.Name),
                     Count = count
                 });
@@ -214,28 +227,34 @@ namespace ModelScript.Application.Services
         private static List<ScriptReferenceUsage> Merge(IEnumerable<ScriptReferenceUsage> values) =>
             (values ?? Enumerable.Empty<ScriptReferenceUsage>())
                 .Where(x => x != null)
-                .GroupBy(x => (x.OwnerName ?? string.Empty, x.MemberName ?? string.Empty), StringTupleComparer.Instance)
-                .Select(g => new ScriptReferenceUsage
+                .GroupBy(x => x, ReferenceUsageComparer.Instance)
+                .Select(g =>
                 {
-                    OwnerName = g.Key.Item1,
-                    MemberName = g.Key.Item2,
-                    Count = g.Sum(x => x.Count)
+                    ScriptReferenceUsage first = g.First();
+                    return new ScriptReferenceUsage
+                    {
+                        Owner = first.Owner,
+                        OwnerName = first.OwnerName,
+                        PropertyName = first.PropertyName,
+                        MemberName = first.MemberName,
+                        Count = g.Sum(x => x.Count)
+                    };
                 })
                 .OrderBy(x => x.OwnerName, StringComparer.OrdinalIgnoreCase)
                 .ThenBy(x => x.MemberName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
-        private sealed class StringTupleComparer : IEqualityComparer<(string, string)>
+        private sealed class ReferenceUsageComparer : IEqualityComparer<ScriptReferenceUsage>
         {
-            public static readonly StringTupleComparer Instance = new();
+            public static readonly ReferenceUsageComparer Instance = new();
 
-            public bool Equals((string, string) x, (string, string) y) =>
-                string.Equals(x.Item1, y.Item1, StringComparison.OrdinalIgnoreCase) &&
-                string.Equals(x.Item2, y.Item2, StringComparison.OrdinalIgnoreCase);
+            public bool Equals(ScriptReferenceUsage x, ScriptReferenceUsage y) =>
+                ReferenceEquals(x?.Owner, y?.Owner) &&
+                string.Equals(x?.PropertyName, y?.PropertyName, StringComparison.OrdinalIgnoreCase);
 
-            public int GetHashCode((string, string) obj) => HashCode.Combine(
-                StringComparer.OrdinalIgnoreCase.GetHashCode(obj.Item1 ?? string.Empty),
-                StringComparer.OrdinalIgnoreCase.GetHashCode(obj.Item2 ?? string.Empty));
+            public int GetHashCode(ScriptReferenceUsage value) => HashCode.Combine(
+                value?.Owner == null ? 0 : RuntimeHelpers.GetHashCode(value.Owner),
+                StringComparer.OrdinalIgnoreCase.GetHashCode(value?.PropertyName ?? string.Empty));
         }
     }
 }

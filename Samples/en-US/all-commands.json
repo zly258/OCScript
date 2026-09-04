@@ -1,47 +1,140 @@
-{
+﻿{
   "schemaVersion": 8,
   "id": "e0000000000000000000000000000001",
   "name": "Comprehensive Commands & References Showcase",
   "group": "Parametric Samples",
   "originName": null,
   "parameters": [
-    { "name": "BoxL", "type": "double", "defaultValue": "120", "group": "Base Geometry", "description": "Box length (mm)" },
-    { "name": "BoxW", "type": "double", "defaultValue": "80", "group": "Base Geometry", "description": "Box width (mm)" },
-    { "name": "BaseH", "type": "double", "defaultValue": "50", "group": "Base Geometry", "description": "Base height (mm)" },
-    { "name": "MainR", "type": "double", "defaultValue": "25", "group": "Circular Geometry", "description": "Primary radius (mm)" },
-    { "name": "ArrayNum", "type": "integer", "defaultValue": "3", "group": "Array Control", "description": "Array item count" },
-    { "name": "RotAngle", "type": "degree", "defaultValue": "45", "group": "Rotation Control", "description": "Rotation angle (deg)" },
-    { "name": "EnableFeature", "type": "boolean", "defaultValue": "true", "group": "Feature Switch", "description": "Feature enable flag" },
-    { "name": "ModelTag", "type": "string", "defaultValue": "Showcase-AllCommands", "group": "Metadata", "description": "Model identification tag" }
+    {
+      "name": "BoxL",
+      "type": "double",
+      "defaultValue": "120",
+      "group": "Base Geometry",
+      "description": "Box length (mm)"
+    },
+    {
+      "name": "BoxW",
+      "type": "double",
+      "defaultValue": "80",
+      "group": "Base Geometry",
+      "description": "Box width (mm)"
+    },
+    {
+      "name": "BaseH",
+      "type": "double",
+      "defaultValue": "50",
+      "group": "Base Geometry",
+      "description": "Base height (mm)"
+    },
+    {
+      "name": "MainR",
+      "type": "double",
+      "defaultValue": "25",
+      "group": "Circular Geometry",
+      "description": "Primary radius (mm)"
+    },
+    {
+      "name": "ArrayNum",
+      "type": "integer",
+      "defaultValue": "3",
+      "group": "Array Control",
+      "description": "Array item count"
+    },
+    {
+      "name": "RotAngle",
+      "type": "degree",
+      "defaultValue": "45",
+      "group": "Rotation Control",
+      "description": "Rotation angle (deg)"
+    },
+    {
+      "name": "EnableFeature",
+      "type": "boolean",
+      "defaultValue": "true",
+      "group": "Feature Switch",
+      "description": "Feature enable flag"
+    },
+    {
+      "name": "ModelTag",
+      "type": "string",
+      "defaultValue": "Showcase-AllCommands",
+      "group": "Metadata",
+      "description": "Model identification tag"
+    }
   ],
   "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "HalfL", "type": "double", "expression": "BoxL/2" },
-    { "name": "DoubleH", "type": "double", "expression": "BaseH*2" },
-    { "name": "FullAngle", "type": "degree", "expression": "360" },
-    { "name": "HoleZ", "type": "double", "expression": "-5" },
-    { "name": "HoleH", "type": "double", "expression": "BaseH+10" },
-    { "name": "LoftZ", "type": "double", "expression": "BaseH+20" }
+    {
+      "name": "Zero",
+      "type": "double",
+      "expression": "0"
+    },
+    {
+      "name": "HalfL",
+      "type": "double",
+      "expression": "BoxL/2"
+    },
+    {
+      "name": "DoubleH",
+      "type": "double",
+      "expression": "BaseH*2"
+    },
+    {
+      "name": "FullAngle",
+      "type": "degree",
+      "expression": "360"
+    },
+    {
+      "name": "HoleZ",
+      "type": "double",
+      "expression": "-5"
+    },
+    {
+      "name": "HoleH",
+      "type": "double",
+      "expression": "BaseH+10"
+    },
+    {
+      "name": "LoftZ",
+      "type": "double",
+      "expression": "BaseH+20"
+    }
   ],
   "commands": [
     {
       "id": "c0990000000000000000000000000001",
       "type": "point",
       "name": "Reference Point",
-      "appearance": { "color": "#E05D52" },
-      "values": { "plane": "XOY", "x": "Zero", "y": "Zero" }
+      "appearance": {
+        "color": "#E05D52"
+      },
+      "values": {
+        "plane": "XOY",
+        "x": "Zero",
+        "y": "Zero"
+      }
     },
     {
       "id": "c0990000000000000000000000000002",
       "type": "line-string",
       "name": "Polyline Part 1",
-      "appearance": { "color": "#5D9CEC" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
       "values": {
         "plane": "XOY",
         "points": [
-          { "x": "200", "y": "-200" },
-          { "x": "260", "y": "-200" },
-          { "x": "260", "y": "-150" }
+          {
+            "x": "200",
+            "y": "-200"
+          },
+          {
+            "x": "260",
+            "y": "-200"
+          },
+          {
+            "x": "260",
+            "y": "-150"
+          }
         ]
       }
     },
@@ -49,13 +142,24 @@
       "id": "c0990000000000000000000000000003",
       "type": "line-string",
       "name": "Polyline Part 2",
-      "appearance": { "color": "#5D9CEC" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
       "values": {
         "plane": "XOY",
         "points": [
-          { "x": "260", "y": "-150" },
-          { "x": "200", "y": "-150" },
-          { "x": "200", "y": "-200" }
+          {
+            "x": "260",
+            "y": "-150"
+          },
+          {
+            "x": "200",
+            "y": "-150"
+          },
+          {
+            "x": "200",
+            "y": "-200"
+          }
         ]
       }
     },
@@ -63,66 +167,154 @@
       "id": "c0990000000000000000000000000004",
       "type": "arc-line",
       "name": "Planar Arc",
-      "appearance": { "color": "#48CFAD" },
-      "values": { "plane": "XOY", "centerX": "200", "centerY": "0", "radius": "MainR", "startAngle": "Zero", "endAngle": "180" }
+      "appearance": {
+        "color": "#48CFAD"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "200",
+        "centerY": "0",
+        "radius": "MainR",
+        "startAngle": "Zero",
+        "endAngle": "180"
+      }
     },
     {
       "id": "c0990000000000000000000000000005",
       "type": "ellipse-arc-line",
       "name": "Planar Ellipse Arc",
-      "appearance": { "color": "#A0D468" },
-      "values": { "plane": "XOY", "centerX": "200", "centerY": "80", "majorRadius": "40", "minorRadius": "20", "startAngle": "Zero", "endAngle": "270" }
+      "appearance": {
+        "color": "#A0D468"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "200",
+        "centerY": "80",
+        "majorRadius": "40",
+        "minorRadius": "20",
+        "startAngle": "Zero",
+        "endAngle": "270"
+      }
     },
     {
       "id": "c0990000000000000000000000000006",
       "type": "rectangle-shape",
       "name": "Rectangle Profile",
-      "appearance": { "color": "#AC92EC" },
-      "values": { "plane": "XOY", "originX": "-50", "originY": "200", "length": "80", "width": "50" }
+      "appearance": {
+        "color": "#AC92EC"
+      },
+      "values": {
+        "plane": "XOY",
+        "originX": "-50",
+        "originY": "200",
+        "length": "80",
+        "width": "50"
+      }
     },
     {
       "id": "c0990000000000000000000000000007",
       "type": "circle-shape",
       "name": "Loft Base Circle Profile",
-      "appearance": { "color": "#EC87C0" },
-      "values": { "plane": "XOY", "centerX": "100", "centerY": "220", "radius": "MainR" }
+      "appearance": {
+        "color": "#EC87C0"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "100",
+        "centerY": "220",
+        "radius": "MainR"
+      }
     },
     {
       "id": "c0990000000000000000000000000008",
       "type": "ellipse-shape",
       "name": "Loft Top Ellipse Profile",
-      "appearance": { "color": "#EC87C0" },
-      "values": { "plane": "XOY", "centerX": "100", "centerY": "220", "majorRadius": "35", "minorRadius": "18" },
-      "transforms": [{ "type": "move", "name": "Elevate Top Section", "values": { "vecX": "Zero", "vecY": "Zero", "vecZ": "LoftZ" } }]
+      "appearance": {
+        "color": "#EC87C0"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "100",
+        "centerY": "220",
+        "majorRadius": "35",
+        "minorRadius": "18"
+      },
+      "transforms": [
+        {
+          "type": "move",
+          "name": "Elevate Top Section",
+          "values": {
+            "vecX": "Zero",
+            "vecY": "Zero",
+            "vecZ": "LoftZ"
+          }
+        }
+      ]
     },
     {
       "id": "c0990000000000000000000000000009",
       "type": "circle-shape",
       "name": "Revolve Circle Profile",
-      "appearance": { "color": "#FB6E52" },
-      "values": { "plane": "XOZ", "centerX": "70", "centerY": "Zero", "radius": "16" }
+      "appearance": {
+        "color": "#FB6E52"
+      },
+      "values": {
+        "plane": "XOZ",
+        "centerX": "70",
+        "centerY": "Zero",
+        "radius": "16"
+      }
     },
     {
       "id": "c0990000000000000000000000000010",
       "type": "circle-shape",
       "name": "Sweep Circle Profile",
-      "appearance": { "color": "#FFCE54" },
-      "values": { "plane": "YOZ", "centerX": "Zero", "centerY": "Zero", "radius": "12" },
-      "transforms": [{ "type": "move", "name": "Align To Arc Start", "values": { "vecX": "225", "vecY": "Zero", "vecZ": "Zero" } }]
+      "appearance": {
+        "color": "#FFCE54"
+      },
+      "values": {
+        "plane": "YOZ",
+        "centerX": "Zero",
+        "centerY": "Zero",
+        "radius": "12"
+      },
+      "transforms": [
+        {
+          "type": "move",
+          "name": "Align To Arc Start",
+          "values": {
+            "vecX": "225",
+            "vecY": "Zero",
+            "vecZ": "Zero"
+          }
+        }
+      ]
     },
     {
       "id": "c0990000000000000000000000000011",
       "type": "regular-polygon-shape",
       "name": "Hexagon Profile",
-      "appearance": { "color": "#4FC1E9" },
-      "values": { "plane": "XOY", "centerX": "-180", "centerY": "220", "radius": "35", "sideCount": "6" }
+      "appearance": {
+        "color": "#4FC1E9"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "-180",
+        "centerY": "220",
+        "radius": "35",
+        "sideCount": "6"
+      }
     },
     {
       "id": "c0990000000000000000000000000012",
       "type": "combo-shape",
       "name": "Combo Closed Profile",
-      "appearance": { "color": "#5D9CEC" },
-      "values": { "plane": "XOY" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
+      "values": {
+        "plane": "XOY"
+      },
       "references": {
         "lineIds": [
           "c0990000000000000000000000000002",
@@ -134,75 +326,199 @@
       "id": "c0990000000000000000000000000013",
       "type": "box-solid",
       "name": "Base Box Solid",
-      "appearance": { "color": "#5D9CEC" },
-      "values": { "originX": "-280", "originY": "-150", "originZ": "Zero", "length": "BoxL", "width": "BoxW", "height": "BaseH" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
+      "values": {
+        "originX": "-280",
+        "originY": "-150",
+        "originZ": "Zero",
+        "length": "BoxL",
+        "width": "BoxW",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "move", "name": "Fine Translation", "values": { "vecX": "10", "vecY": "10", "vecZ": "Zero" } },
-        { "type": "rotate", "name": "Slight Yaw Rotation", "values": { "baseX": "-270", "baseY": "-140", "baseZ": "Zero", "vecX": "Zero", "vecY": "Zero", "vecZ": "5" } }
+        {
+          "type": "move",
+          "name": "Fine Translation",
+          "values": {
+            "vecX": "10",
+            "vecY": "10",
+            "vecZ": "Zero"
+          }
+        },
+        {
+          "type": "rotate",
+          "name": "Slight Yaw Rotation",
+          "values": {
+            "baseX": "-270",
+            "baseY": "-140",
+            "baseZ": "Zero",
+            "vecX": "Zero",
+            "vecY": "Zero",
+            "vecZ": "5"
+          }
+        },
+        {
+          "type": "scale",
+          "name": "Non-uniform Scale",
+          "values": {
+            "centerX": "-270",
+            "centerY": "-140",
+            "centerZ": "Zero",
+            "factorX": "1.05",
+            "factorY": "1",
+            "factorZ": "1"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000014",
       "type": "cylinder-solid",
       "name": "Cylinder Drill Tool",
-      "appearance": { "color": "#CCD1D9" },
-      "values": { "originX": "-220", "originY": "-90", "originZ": "HoleZ", "radius": "18", "height": "HoleH" }
+      "appearance": {
+        "color": "#CCD1D9"
+      },
+      "values": {
+        "originX": "-220",
+        "originY": "-90",
+        "originZ": "HoleZ",
+        "radius": "18",
+        "height": "HoleH"
+      }
     },
     {
       "id": "c0990000000000000000000000000015",
       "type": "boolean-solid",
       "name": "Boolean Cut Body",
-      "appearance": { "color": "#5D9CEC" },
-      "values": { "booleanType": "subtract" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
+      "values": {
+        "booleanType": "subtract"
+      },
       "references": {
         "targetId": "c0990000000000000000000000000013",
-        "toolIds": ["c0990000000000000000000000000014"]
+        "toolIds": [
+          "c0990000000000000000000000000014"
+        ]
       }
     },
     {
       "id": "c0990000000000000000000000000016",
       "type": "cylinder-solid",
       "name": "Linear Array Cylinder",
-      "appearance": { "color": "#48CFAD" },
-      "values": { "originX": "-100", "originY": "-150", "originZ": "Zero", "radius": "MainR", "height": "BaseH" },
+      "appearance": {
+        "color": "#48CFAD"
+      },
+      "values": {
+        "originX": "-100",
+        "originY": "-150",
+        "originZ": "Zero",
+        "radius": "MainR",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "line-array", "name": "Y-direction Linear Array", "values": { "vecX": "Zero", "vecY": "65", "vecZ": "Zero", "arrayNumber": "ArrayNum" } }
+        {
+          "type": "line-array",
+          "name": "Y-direction Linear Array",
+          "values": {
+            "vecX": "Zero",
+            "vecY": "65",
+            "vecZ": "Zero",
+            "arrayNumber": "ArrayNum"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000017",
       "type": "tube-solid",
       "name": "Rectangular Array Tube",
-      "appearance": { "color": "#A0D468" },
-      "values": { "originX": "10", "originY": "-150", "originZ": "Zero", "outerRadius": "MainR", "innerRadius": "14", "height": "BaseH" },
+      "appearance": {
+        "color": "#A0D468"
+      },
+      "values": {
+        "originX": "10",
+        "originY": "-150",
+        "originZ": "Zero",
+        "outerRadius": "MainR",
+        "innerRadius": "14",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "rectangle-array", "name": "XY Rectangular Array", "values": { "arraySpaceX": "55", "arraySpaceY": "65", "arrayNumberX": "2", "arrayNumberY": "2" } }
+        {
+          "type": "rectangle-array",
+          "name": "XY Rectangular Array",
+          "values": {
+            "arraySpaceX": "55",
+            "arraySpaceY": "65",
+            "arrayNumberX": "2",
+            "arrayNumberY": "2"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000018",
       "type": "cone-solid",
       "name": "Circular Array Cone",
-      "appearance": { "color": "#FFCE54" },
-      "values": { "originX": "-200", "originY": "50", "originZ": "Zero", "baseRadius": "20", "topRadius": "6", "height": "BaseH" },
+      "appearance": {
+        "color": "#FFCE54"
+      },
+      "values": {
+        "originX": "-200",
+        "originY": "50",
+        "originZ": "Zero",
+        "baseRadius": "20",
+        "topRadius": "6",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "circle-array", "name": "Circular Radial Array", "values": { "originX": "-200", "originY": "50", "originZ": "Zero", "axis": "z", "angle": "FullAngle", "arrayNumber": "3" } }
+        {
+          "type": "circle-array",
+          "name": "Circular Radial Array",
+          "values": {
+            "originX": "-200",
+            "originY": "50",
+            "originZ": "Zero",
+            "axis": "z",
+            "angle": "FullAngle",
+            "arrayNumber": "3"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000019",
       "type": "sphere-solid",
       "name": "Discrete Array Sphere",
-      "appearance": { "color": "#FC6E51" },
-      "values": { "originX": "-90", "originY": "50", "originZ": "30", "radius": "22" },
+      "appearance": {
+        "color": "#FC6E51"
+      },
+      "values": {
+        "originX": "-90",
+        "originY": "50",
+        "originZ": "30",
+        "radius": "22"
+      },
       "transforms": [
         {
           "type": "discrete-array",
           "name": "Discrete Position Array",
           "values": {
             "offsets": [
-              { "x": "Zero", "y": "Zero", "z": "Zero" },
-              { "x": "Zero", "y": "55", "z": "10" }
+              {
+                "x": "Zero",
+                "y": "Zero",
+                "z": "Zero"
+              },
+              {
+                "x": "Zero",
+                "y": "55",
+                "z": "10"
+              }
             ]
           }
         },
@@ -210,8 +526,16 @@
           "type": "mirror",
           "name": "Mirror Duplicate",
           "values": {
-            "pointStr1": { "x": "-90", "y": "50", "z": "Zero" },
-            "pointStr2": { "x": "-90", "y": "150", "z": "Zero" },
+            "pointStr1": {
+              "x": "-90",
+              "y": "50",
+              "z": "Zero"
+            },
+            "pointStr2": {
+              "x": "-90",
+              "y": "150",
+              "z": "Zero"
+            },
             "isCopy": true
           }
         }
@@ -221,30 +545,60 @@
       "id": "c0990000000000000000000000000020",
       "type": "ellipsoid-solid",
       "name": "Spatial Ellipsoid",
-      "appearance": { "color": "#ED5565" },
-      "values": { "originX": "10", "originY": "50", "originZ": "30", "radiusX": "30", "radiusY": "20", "radiusZ": "15" }
+      "appearance": {
+        "color": "#ED5565"
+      },
+      "values": {
+        "originX": "10",
+        "originY": "50",
+        "originZ": "30",
+        "radiusX": "30",
+        "radiusY": "20",
+        "radiusZ": "15"
+      }
     },
     {
       "id": "c0990000000000000000000000000021",
       "type": "extrude-solid",
       "name": "Hexagon Extruded Solid",
-      "appearance": { "color": "#4FC1E9" },
-      "values": { "vecX": "Zero", "vecY": "Zero", "vecZ": "BaseH", "isSmartSolid": true },
-      "references": { "profileId": "c0990000000000000000000000000011" }
+      "appearance": {
+        "color": "#4FC1E9"
+      },
+      "values": {
+        "vecX": "Zero",
+        "vecY": "Zero",
+        "vecZ": "BaseH",
+        "isSmartSolid": true
+      },
+      "references": {
+        "profileId": "c0990000000000000000000000000011"
+      }
     },
     {
       "id": "c0990000000000000000000000000022",
       "type": "revolution-solid",
       "name": "Revolved Circular Solid",
-      "appearance": { "color": "#FB6E52" },
-      "values": { "axisX": "Zero", "axisY": "Zero", "axisZ": "1", "sweep": "270", "isSmartSolid": true },
-      "references": { "profileId": "c0990000000000000000000000000009" }
+      "appearance": {
+        "color": "#FB6E52"
+      },
+      "values": {
+        "axisX": "Zero",
+        "axisY": "Zero",
+        "axisZ": "1",
+        "sweep": "270",
+        "isSmartSolid": true
+      },
+      "references": {
+        "profileId": "c0990000000000000000000000000009"
+      }
     },
     {
       "id": "c0990000000000000000000000000023",
       "type": "sweep-solid",
       "name": "Arc Path Swept Solid",
-      "appearance": { "color": "#FFCE54" },
+      "appearance": {
+        "color": "#FFCE54"
+      },
       "references": {
         "profileId": "c0990000000000000000000000000010",
         "pathId": "c0990000000000000000000000000004"
@@ -254,7 +608,9 @@
       "id": "c0990000000000000000000000000024",
       "type": "loft-solid",
       "name": "Circle To Ellipse Loft Solid",
-      "appearance": { "color": "#EC87C0" },
+      "appearance": {
+        "color": "#EC87C0"
+      },
       "references": {
         "sectionIds": [
           "c0990000000000000000000000000007",
@@ -263,10 +619,42 @@
       }
     },
     {
+      "id": "c0990000000000000000000000000030",
+      "type": "spline-line",
+      "name": "Planar Interpolated Spline",
+      "appearance": {
+        "color": "#4A89DC"
+      },
+      "values": {
+        "plane": "xoy",
+        "points": [
+          {
+            "x": "-40",
+            "y": "20"
+          },
+          {
+            "x": "-20",
+            "y": "35"
+          },
+          {
+            "x": "0",
+            "y": "20"
+          },
+          {
+            "x": "20",
+            "y": "35"
+          }
+        ],
+        "periodic": false
+      }
+    },
+    {
       "id": "c0990000000000000000000000000025",
       "type": "group",
       "name": "All-Commands Assembly Group",
-      "appearance": { "color": "#4A89DC" },
+      "appearance": {
+        "color": "#4A89DC"
+      },
       "references": {
         "commandIds": [
           "c0990000000000000000000000000015",
@@ -282,7 +670,8 @@
           "c0990000000000000000000000000026",
           "c0990000000000000000000000000027",
           "c0990000000000000000000000000028",
-          "c0990000000000000000000000000029"
+          "c0990000000000000000000000000029",
+          "c0990000000000000000000000000030"
         ]
       }
     },
@@ -290,39 +679,95 @@
       "id": "c0990000000000000000000000000026",
       "type": "helix-curve",
       "name": "Parametric Helix Curve",
-      "appearance": { "color": "#AC92EC" },
-      "values": { "originX": "180", "originY": "180", "originZ": "Zero", "radius": "22", "pitch": "15", "turns": "3" }
+      "appearance": {
+        "color": "#AC92EC"
+      },
+      "values": {
+        "originX": "180",
+        "originY": "180",
+        "originZ": "Zero",
+        "radius": "22",
+        "pitch": "15",
+        "turns": "3"
+      }
     },
     {
       "id": "c0990000000000000000000000000027",
       "type": "torus-solid",
       "name": "Standard Torus Solid",
-      "appearance": { "color": "#37BC9B" },
-      "values": { "originX": "-160", "originY": "-160", "originZ": "Zero", "majorRadius": "40", "minorRadius": "12", "sweepAngle": "FullAngle" },
+      "appearance": {
+        "color": "#37BC9B"
+      },
+      "values": {
+        "originX": "-160",
+        "originY": "-160",
+        "originZ": "Zero",
+        "majorRadius": "40",
+        "minorRadius": "12",
+        "sweepAngle": "FullAngle"
+      },
       "transforms": [
-        { "type": "fillet", "name": "Fillet Trim", "values": { "allEdges": true, "radius": "3" } }
+        {
+          "type": "fillet",
+          "name": "Fillet Trim",
+          "values": {
+            "allEdges": true,
+            "radius": "3"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000028",
       "type": "wedge-solid",
       "name": "Right Angular Wedge Solid",
-      "appearance": { "color": "#DA4453" },
-      "values": { "originX": "-260", "originY": "160", "originZ": "Zero", "dx": "50", "dy": "40", "dz": "35", "ltx": "10" },
+      "appearance": {
+        "color": "#DA4453"
+      },
+      "values": {
+        "originX": "-260",
+        "originY": "160",
+        "originZ": "Zero",
+        "dx": "50",
+        "dy": "40",
+        "dz": "35",
+        "ltx": "10"
+      },
       "transforms": [
-        { "type": "chamfer", "name": "Chamfer Trim", "values": { "allEdges": true, "distance": "2" } }
+        {
+          "type": "chamfer",
+          "name": "Chamfer Trim",
+          "values": {
+            "allEdges": true,
+            "distance": "2"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000029",
       "type": "offset-solid",
       "name": "Base Offset Thickened Solid",
-      "appearance": { "color": "#48CFAD" },
-      "values": { "offset": "3", "tolerance": "0.01" },
-      "references": { "targetId": "c0990000000000000000000000000013" }
+      "appearance": {
+        "color": "#48CFAD"
+      },
+      "values": {
+        "offset": "3",
+        "tolerance": "0.01"
+      },
+      "references": {
+        "targetId": "c0990000000000000000000000000013"
+      }
     }
   ],
   "placementPoints": [
-    { "name": "GlobalOrigin", "point": { "x": "Zero", "y": "Zero", "z": "Zero" } }
+    {
+      "name": "GlobalOrigin",
+      "point": {
+        "x": "Zero",
+        "y": "Zero",
+        "z": "Zero"
+      }
+    }
   ]
 }

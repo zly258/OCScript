@@ -1,73 +1,190 @@
 {
   "schemaVersion": 8,
-  "id": "7db6076cb6b9e37c7ae6f661430e45a5",
-  "name": "卧式离心泵机组",
-  "group": "管道构件",
+  "id": "a0100000000000000000000000000000",
+  "name": "卧式离心泵",
+  "group": "管道与设备",
   "originName": null,
   "parameters": [
-    { "name": "BaseL", "type": "double", "defaultValue": "2200", "group": "设备底座", "description": "公共底座全长 (mm)" },
-    { "name": "BaseW", "type": "double", "defaultValue": "900", "group": "设备底座", "description": "公共底座宽度 (mm)" },
-    { "name": "BaseH", "type": "double", "defaultValue": "100", "group": "设备底座", "description": "公共底座型钢高度 (mm)" },
-    { "name": "CasingR", "type": "double", "defaultValue": "300", "group": "泵头总成", "description": "蜗壳泵体外轮廓半径 (mm)" },
-    { "name": "CasingT", "type": "double", "defaultValue": "180", "group": "泵头总成", "description": "蜗壳泵体轴向厚度 (mm)" },
-    { "name": "MotorR", "type": "double", "defaultValue": "230", "group": "驱动电机", "description": "驱动电机机体外半径 (mm)" },
-    { "name": "MotorL", "type": "double", "defaultValue": "850", "group": "驱动电机", "description": "驱动电机机身总长 (mm)" },
-    { "name": "SuctionR", "type": "double", "defaultValue": "140", "group": "进出管口", "description": "水平吸入口外半径 (mm)" },
-    { "name": "SuctionL", "type": "double", "defaultValue": "420", "group": "进出管口", "description": "水平吸入口伸出长度 (mm)" },
-    { "name": "DischargeR", "type": "double", "defaultValue": "110", "group": "进出管口", "description": "垂直排出口外半径 (mm)" },
-    { "name": "DischargeH", "type": "double", "defaultValue": "500", "group": "进出管口", "description": "垂直排出口管段高度 (mm)" },
-    { "name": "DischargeFlangeT", "type": "double", "defaultValue": "55", "group": "进出管口", "description": "排出口法兰厚度 (mm)" },
-    { "name": "CouplingR", "type": "double", "defaultValue": "80", "group": "传动联轴", "description": "联轴器护罩半径 (mm)" },
-    { "name": "CouplingL", "type": "double", "defaultValue": "240", "group": "传动联轴", "description": "联轴器护罩长度 (mm)" }
-  ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Angle90", "type": "degree", "expression": "90" },
-    { "name": "BaseX", "type": "double", "expression": "-BaseL/2" },
-    { "name": "BaseY", "type": "double", "expression": "-BaseW/2" },
-    { "name": "CasingCenterX", "type": "double", "expression": "-BaseL*0.20" },
-    { "name": "CasingStartX", "type": "double", "expression": "CasingCenterX-CasingT/2" },
-    { "name": "CasingEndX", "type": "double", "expression": "CasingCenterX+CasingT/2" },
-    { "name": "CasingZ", "type": "double", "expression": "BaseH+CasingR+80" },
-    { "name": "SuctionStartX", "type": "double", "expression": "CasingStartX-SuctionL+40" },
-    { "name": "CouplingStartX", "type": "double", "expression": "CasingEndX-20" },
-    { "name": "MotorStartX", "type": "double", "expression": "CouplingStartX+CouplingL-20" },
-    { "name": "DischargeZ", "type": "double", "expression": "CasingZ+CasingR*0.72" },
-    { "name": "DischargeFlangeZ", "type": "double", "expression": "DischargeZ+DischargeH" },
-    { "name": "MotorFootX1", "type": "double", "expression": "MotorStartX+MotorL*0.18" },
-    { "name": "MotorFootX2", "type": "double", "expression": "MotorStartX+MotorL*0.66" },
-    { "name": "FootY", "type": "double", "expression": "-MotorR*0.65" },
-    { "name": "FootZ", "type": "double", "expression": "BaseH" },
-    { "name": "FootW", "type": "double", "expression": "MotorR*1.30" }
-  ],
-  "commands": [
-    { "id": "d29736477f952c2612b25fa675de91f8", "type": "box-solid", "name": "设备公用底座", "appearance": { "color": "#6F7882" }, "values": { "originX": "BaseX", "originY": "BaseY", "originZ": "Zero", "length": "BaseL", "width": "BaseW", "height": "BaseH" } },
-    { "id": "bb1aa00e4a830a36a6498d7188d25ab4", "type": "cylinder-solid", "name": "离心泵蜗壳泵体", "appearance": { "color": "#5B8FAD" }, "values": { "originX": "CasingStartX", "originY": "Zero", "originZ": "CasingZ", "radius": "CasingR", "height": "CasingT" }, "transforms": [{ "type": "rotate", "name": "泵壳水平", "values": { "baseX": "CasingStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
-    { "id": "ce139b0473693945471cdfd170dc7e8f", "type": "cylinder-solid", "name": "驱动电机", "appearance": { "color": "#527A9B" }, "values": { "originX": "MotorStartX", "originY": "Zero", "originZ": "CasingZ", "radius": "MotorR", "height": "MotorL" }, "transforms": [{ "type": "rotate", "name": "电机水平", "values": { "baseX": "MotorStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
-    { "id": "bb6a05f71b1b669727421a608b46b2ed", "type": "cylinder-solid", "name": "传动联轴器", "appearance": { "color": "#A8ADB1" }, "values": { "originX": "CouplingStartX", "originY": "Zero", "originZ": "CasingZ", "radius": "CouplingR", "height": "CouplingL" }, "transforms": [{ "type": "rotate", "name": "联轴器水平", "values": { "baseX": "CouplingStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
-    { "id": "21dd39beb590650f302cc8578bc05b85", "type": "tube-solid", "name": "轴向吸入口", "appearance": { "color": "#7DA7BE" }, "values": { "originX": "SuctionStartX", "originY": "Zero", "originZ": "CasingZ", "outerRadius": "SuctionR", "innerRadius": "SuctionR*0.78", "height": "SuctionL" }, "transforms": [{ "type": "rotate", "name": "吸入口水平", "values": { "baseX": "SuctionStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
-    { "id": "c9cc90172849e2a38e38caf61d9c7fd5", "type": "tube-solid", "name": "垂直排出口", "appearance": { "color": "#7DA7BE" }, "values": { "originX": "CasingCenterX", "originY": "Zero", "originZ": "DischargeZ", "outerRadius": "DischargeR", "innerRadius": "DischargeR*0.76", "height": "DischargeH" } },
-    { "id": "538ecec81cd5c915d44456aed87e96b9", "type": "tube-solid", "name": "排出连接法兰", "appearance": { "color": "#A8ADB1" }, "values": { "originX": "CasingCenterX", "originY": "Zero", "originZ": "DischargeFlangeZ", "outerRadius": "DischargeR*1.45", "innerRadius": "DischargeR", "height": "DischargeFlangeT" } },
-    { "id": "b60d59b2a293cb9e8555d24950f239aa", "type": "box-solid", "name": "泵体支撑底脚", "appearance": { "color": "#59636C" }, "values": { "originX": "CasingStartX", "originY": "-CasingR*0.55", "originZ": "BaseH", "length": "CasingT", "width": "CasingR*1.10", "height": "80" } },
-    { "id": "79e4d3f8806e50a2e11999255fd3d662", "type": "box-solid", "name": "电机前支撑脚", "appearance": { "color": "#59636C" }, "values": { "originX": "MotorFootX1", "originY": "FootY", "originZ": "FootZ", "length": "160", "width": "FootW", "height": "150" } },
-    { "id": "7451c875e9cd3f39eab6ea74d97e5215", "type": "box-solid", "name": "电机后支撑脚", "appearance": { "color": "#59636C" }, "values": { "originX": "MotorFootX2", "originY": "FootY", "originZ": "FootZ", "length": "160", "width": "FootW", "height": "150" } },
     {
-      "id": "c0160000000000000000000000000001",
+      "name": "BaseL",
+      "type": "double",
+      "defaultValue": "1800",
+      "group": "设备",
+      "description": "底座长度 (mm)"
+    },
+    {
+      "name": "BaseW",
+      "type": "double",
+      "defaultValue": "700",
+      "group": "设备",
+      "description": "底座宽度 (mm)"
+    },
+    {
+      "name": "PumpR",
+      "type": "double",
+      "defaultValue": "260",
+      "group": "泵体",
+      "description": "泵体半径 (mm)"
+    },
+    {
+      "name": "MotorR",
+      "type": "double",
+      "defaultValue": "210",
+      "group": "电机",
+      "description": "电机半径 (mm)"
+    },
+    {
+      "name": "MotorL",
+      "type": "double",
+      "defaultValue": "700",
+      "group": "电机",
+      "description": "电机长度 (mm)"
+    },
+    {
+      "name": "NozzleR",
+      "type": "double",
+      "defaultValue": "90",
+      "group": "接口",
+      "description": "管口半径 (mm)"
+    }
+  ],
+  "expressions": [],
+  "commands": [
+    {
+      "id": "c0100000000000000000000000000001",
+      "type": "box-solid",
+      "name": "公共底座",
+      "appearance": {
+        "color": "#68737C"
+      },
+      "values": {
+        "originX": "-BaseL/2",
+        "originY": "-BaseW/2",
+        "originZ": "0",
+        "length": "BaseL",
+        "width": "BaseW",
+        "height": "100"
+      }
+    },
+    {
+      "id": "c0100000000000000000000000000002",
+      "type": "cylinder-solid",
+      "name": "泵体",
+      "appearance": {
+        "color": "#5789A6"
+      },
+      "values": {
+        "originX": "-BaseL*0.25",
+        "originY": "0",
+        "originZ": "100+PumpR",
+        "radius": "PumpR",
+        "height": "PumpR*0.75"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "泵体水平",
+          "values": {
+            "baseX": "-BaseL*0.25",
+            "baseY": "0",
+            "baseZ": "100+PumpR",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c0100000000000000000000000000003",
+      "type": "cylinder-solid",
+      "name": "电机",
+      "appearance": {
+        "color": "#527899"
+      },
+      "values": {
+        "originX": "150",
+        "originY": "0",
+        "originZ": "100+MotorR",
+        "radius": "MotorR",
+        "height": "MotorL"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "电机水平",
+          "values": {
+            "baseX": "150",
+            "baseY": "0",
+            "baseZ": "100+MotorR",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c0100000000000000000000000000004",
+      "type": "tube-solid",
+      "name": "吸入口",
+      "appearance": {
+        "color": "#7AA3B9"
+      },
+      "values": {
+        "originX": "-BaseL*0.25-320",
+        "originY": "0",
+        "originZ": "100+PumpR",
+        "outerRadius": "NozzleR",
+        "innerRadius": "NozzleR*0.75",
+        "height": "320"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "吸入口水平",
+          "values": {
+            "baseX": "-BaseL*0.25-320",
+            "baseY": "0",
+            "baseZ": "100+PumpR",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c0100000000000000000000000000005",
+      "type": "tube-solid",
+      "name": "排出口",
+      "appearance": {
+        "color": "#7AA3B9"
+      },
+      "values": {
+        "originX": "-BaseL*0.15",
+        "originY": "0",
+        "originZ": "100+PumpR",
+        "outerRadius": "NozzleR*0.85",
+        "innerRadius": "NozzleR*0.62",
+        "height": "350"
+      }
+    },
+    {
+      "id": "c0100000000000000000000000000006",
       "type": "group",
-      "name": "离心泵机组总成",
-      "appearance": { "color": "#5B8FAD" },
+      "name": "离心泵机组",
+      "appearance": {
+        "color": "#5789A6"
+      },
+      "values": {},
       "references": {
         "commandIds": [
-          "d29736477f952c2612b25fa675de91f8",
-          "bb1aa00e4a830a36a6498d7188d25ab4",
-          "ce139b0473693945471cdfd170dc7e8f",
-          "bb6a05f71b1b669727421a608b46b2ed",
-          "21dd39beb590650f302cc8578bc05b85",
-          "c9cc90172849e2a38e38caf61d9c7fd5",
-          "538ecec81cd5c915d44456aed87e96b9",
-          "b60d59b2a293cb9e8555d24950f239aa",
-          "79e4d3f8806e50a2e11999255fd3d662",
-          "7451c875e9cd3f39eab6ea74d97e5215"
+          "c0100000000000000000000000000001",
+          "c0100000000000000000000000000002",
+          "c0100000000000000000000000000003",
+          "c0100000000000000000000000000004",
+          "c0100000000000000000000000000005"
         ]
       }
     }

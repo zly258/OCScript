@@ -60,6 +60,7 @@ namespace ModelScript.Presentation.Windows
         {
             _runtime = runtime ?? throw new ArgumentNullException(nameof(runtime));
             InitializeComponent();
+            ApplyInitialWindowSize();
             _commandTreeBuilder = new CommandTreeBuilder(_commandTreeNodeFactory);
             _session = new ScriptEditorSession(_runtime);
             _liveRefreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(220) };
@@ -79,6 +80,15 @@ namespace ModelScript.Presentation.Windows
             Closing += ModelEditorWindow_Closing;
             Loaded += ModelEditorWindow_Loaded;
             Closed += ModelEditorWindow_Closed;
+        }
+
+        private void ApplyInitialWindowSize()
+        {
+            Rect workArea = SystemParameters.WorkArea;
+            const double screenMargin = 48;
+
+            Width = Math.Min(Width, Math.Max(MinWidth, workArea.Width - screenMargin));
+            Height = Math.Min(Height, Math.Max(MinHeight, workArea.Height - screenMargin));
         }
 
         private void ModelEditorWindow_Closed(object sender, EventArgs e)
@@ -333,7 +343,7 @@ namespace ModelScript.Presentation.Windows
             }
 
             _currentPropertyObject = value;
-            PropertyGridTypeDescriptionProvider.Prepare(value);
+            PropertyGridTypeDescriptionProvider.Prepare(value, GetSelectedScript());
             _propertyGrid.SelectedObject = value;
         }
 

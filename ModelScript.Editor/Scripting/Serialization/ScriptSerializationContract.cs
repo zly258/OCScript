@@ -83,6 +83,11 @@ namespace ModelScript.Scripting.Serialization
                     Values(
                         V<LineStringCommand>("plane", nameof(PlanarCommand.Plane)),
                         V<LineStringCommand>("points", nameof(LineStringCommand.Points)))),
+                [typeof(SplineLineCommand)] = Command<SplineLineCommand>(
+                    Values(
+                        V<SplineLineCommand>("plane", nameof(PlanarCommand.Plane)),
+                        V<SplineLineCommand>("points", nameof(SplineLineCommand.Points)),
+                        V<SplineLineCommand>("periodic", nameof(SplineLineCommand.Periodic)))),
                 [typeof(ArcLineCommand)] = Command<ArcLineCommand>(
                     Values(
                         V<ArcLineCommand>("plane", nameof(PlanarCommand.Plane)),
@@ -220,6 +225,13 @@ namespace ModelScript.Scripting.Serialization
                     V<RotateCommand>("vecX", nameof(RotateCommand.VecX)),
                     V<RotateCommand>("vecY", nameof(RotateCommand.VecY)),
                     V<RotateCommand>("vecZ", nameof(RotateCommand.VecZ))),
+                [typeof(ScaleCommand)] = Transform<ScaleCommand>(
+                    V<ScaleCommand>("centerX", nameof(ScaleCommand.CenterX)),
+                    V<ScaleCommand>("centerY", nameof(ScaleCommand.CenterY)),
+                    V<ScaleCommand>("centerZ", nameof(ScaleCommand.CenterZ)),
+                    V<ScaleCommand>("factorX", nameof(ScaleCommand.FactorX)),
+                    V<ScaleCommand>("factorY", nameof(ScaleCommand.FactorY)),
+                    V<ScaleCommand>("factorZ", nameof(ScaleCommand.FactorZ))),
                 [typeof(MirrorCommand)] = Transform<MirrorCommand>(
                     V<MirrorCommand>("pointStr1", nameof(MirrorCommand.PointStr1)),
                     V<MirrorCommand>("pointStr2", nameof(MirrorCommand.PointStr2)),
@@ -262,6 +274,30 @@ namespace ModelScript.Scripting.Serialization
             type != null && TransformContracts.TryGetValue(type, out ScriptObjectContract contract)
                 ? contract
                 : throw new InvalidOperationException($"No schema-v8 persistence contract is registered for transform '{type?.FullName ?? "<null>"}'.");
+
+        public static IEnumerable<string> GetCommandReferenceIds(BaseCommand command)
+        {
+            if (command == null)
+                yield break;
+
+            foreach (ScriptPropertyContract reference in GetCommand(command.GetType()).References)
+            {
+                object value = reference.Property.GetValue(command);
+                if (value is string id)
+                {
+                    if (!string.IsNullOrWhiteSpace(id))
+                        yield return id;
+                    continue;
+                }
+
+                if (value is IEnumerable<string> ids)
+                {
+                    foreach (string item in ids)
+                        if (!string.IsNullOrWhiteSpace(item))
+                            yield return item;
+                }
+            }
+        }
 
         private static ScriptObjectContract Primitive<T>(params ScriptPropertyContract[] own) where T : PrimitiveSolidCommand
         {

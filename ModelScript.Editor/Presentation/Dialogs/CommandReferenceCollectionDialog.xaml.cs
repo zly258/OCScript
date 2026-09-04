@@ -12,6 +12,7 @@ namespace ModelScript.Presentation.Dialogs
         private readonly IReadOnlyList<CommandReferenceOption> _allOptions;
         private readonly ObservableCollection<CommandReferenceOption> _selected = new();
         public bool Accepted { get; private set; }
+        public string NavigateId { get; private set; }
         public IReadOnlyList<string> SelectedIds => _selected.Select(x => x.Id).ToList();
 
         public CommandReferenceCollectionDialog(IReadOnlyList<CommandReferenceOption> options, IEnumerable<string> selectedIds)
@@ -29,6 +30,8 @@ namespace ModelScript.Presentation.Dialogs
             BtnRemove.Click += (_, _) => RemoveSelected();
             BtnUp.Click += (_, _) => MoveSelected(-1);
             BtnDown.Click += (_, _) => MoveSelected(1);
+            BtnLocate.Click += (_, _) => LocateSelected();
+            SelectedList.SelectionChanged += (_, _) => BtnLocate.IsEnabled = SelectedList.SelectedItems.Count == 1;
             BtnOk.Click += (_, _) => { Accepted = true; DialogResult = true; };
             BtnCancel.Click += (_, _) => { Accepted = false; DialogResult = false; };
         }
@@ -62,6 +65,16 @@ namespace ModelScript.Presentation.Dialogs
             if (oldIndex < 0 || newIndex < 0 || newIndex >= _selected.Count) return;
             _selected.Move(oldIndex, newIndex);
             SelectedList.SelectedItem = item;
+        }
+
+        private void LocateSelected()
+        {
+            if (SelectedList.SelectedItem is not CommandReferenceOption item)
+                return;
+
+            NavigateId = item.Id;
+            Accepted = true;
+            DialogResult = true;
         }
     }
 }

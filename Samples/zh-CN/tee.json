@@ -1,76 +1,99 @@
 {
   "schemaVersion": 8,
-  "id": "b0110000000000000000000000000001",
-  "name": "等径三通接头",
-  "group": "管道构件",
+  "id": "a00a0000000000000000000000000000",
+  "name": "等径三通",
+  "group": "管道与设备",
   "originName": null,
   "parameters": [
-    { "name": "MainL", "type": "double", "defaultValue": "360", "group": "几何规格", "description": "水平主管全长 (mm)" },
-    { "name": "BranchH", "type": "double", "defaultValue": "180", "group": "几何规格", "description": "垂直支管中心高度 (mm)" },
-    { "name": "PipeR", "type": "double", "defaultValue": "55", "group": "管径规格", "description": "主管与支管外半径 (mm)" },
-    { "name": "InnerR", "type": "double", "defaultValue": "48", "group": "管径规格", "description": "主管与支管内半径 (mm)" },
-    { "name": "CollarR", "type": "double", "defaultValue": "65", "group": "端口构造", "description": "端口对焊环外径 (mm)" },
-    { "name": "CollarL", "type": "double", "defaultValue": "18", "group": "端口构造", "description": "端口对焊环厚度 (mm)" }
+    {
+      "name": "RunL",
+      "type": "double",
+      "defaultValue": "420",
+      "group": "管件",
+      "description": "主管总长 (mm)"
+    },
+    {
+      "name": "BranchL",
+      "type": "double",
+      "defaultValue": "220",
+      "group": "管件",
+      "description": "支管长度 (mm)"
+    },
+    {
+      "name": "OuterR",
+      "type": "double",
+      "defaultValue": "55",
+      "group": "管件",
+      "description": "外半径 (mm)"
+    },
+    {
+      "name": "InnerR",
+      "type": "double",
+      "defaultValue": "48",
+      "group": "管件",
+      "description": "内半径 (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Angle90", "type": "degree", "expression": "90" },
-    { "name": "HalfMainL", "type": "double", "expression": "MainL/2" },
-    { "name": "NegHalfMainL", "type": "double", "expression": "-MainL/2" },
-    { "name": "CollarRightX", "type": "double", "expression": "MainL/2-CollarL" },
-    { "name": "TopCollarZ", "type": "double", "expression": "BranchH-CollarL" }
-  ],
+  "expressions": [],
   "commands": [
     {
-      "id": "c0110000000000000000000000000001",
+      "id": "c00a0000000000000000000000000001",
       "type": "tube-solid",
-      "name": "水平主管段",
-      "appearance": { "color": "#4B7A98" },
-      "values": { "originX": "NegHalfMainL", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "MainL" },
-      "transforms": [{ "type": "rotate", "name": "主管水平放置", "values": { "baseX": "NegHalfMainL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+      "name": "主管",
+      "appearance": {
+        "color": "#4C7B99"
+      },
+      "values": {
+        "originX": "-RunL/2",
+        "originY": "0",
+        "originZ": "0",
+        "outerRadius": "OuterR",
+        "innerRadius": "InnerR",
+        "height": "RunL"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "主管水平",
+          "values": {
+            "baseX": "-RunL/2",
+            "baseY": "0",
+            "baseZ": "0",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
     },
     {
-      "id": "c0110000000000000000000000000002",
+      "id": "c00a0000000000000000000000000002",
       "type": "tube-solid",
-      "name": "垂直支管段",
-      "appearance": { "color": "#4B7A98" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "BranchH" }
+      "name": "支管",
+      "appearance": {
+        "color": "#4C7B99"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "outerRadius": "OuterR",
+        "innerRadius": "InnerR",
+        "height": "BranchL"
+      }
     },
     {
-      "id": "c0110000000000000000000000000003",
-      "type": "tube-solid",
-      "name": "左端加强环",
-      "appearance": { "color": "#768692" },
-      "values": { "originX": "NegHalfMainL", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
-      "transforms": [{ "type": "rotate", "name": "左环水平放置", "values": { "baseX": "NegHalfMainL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
-    },
-    {
-      "id": "c0110000000000000000000000000004",
-      "type": "tube-solid",
-      "name": "右端加强环",
-      "appearance": { "color": "#768692" },
-      "values": { "originX": "CollarRightX", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
-      "transforms": [{ "type": "rotate", "name": "右环水平放置", "values": { "baseX": "CollarRightX", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
-    },
-    {
-      "id": "c0110000000000000000000000000005",
-      "type": "tube-solid",
-      "name": "支管加强环",
-      "appearance": { "color": "#768692" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "TopCollarZ", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" }
-    },
-    {
-      "id": "c0110000000000000000000000000006",
+      "id": "c00a0000000000000000000000000003",
       "type": "group",
-      "name": "等径三通总成",
-      "appearance": { "color": "#4B7A98" },
+      "name": "等径三通",
+      "appearance": {
+        "color": "#4C7B99"
+      },
+      "values": {},
       "references": {
         "commandIds": [
-          "c0110000000000000000000000000001",
-          "c0110000000000000000000000000002",
-          "c0110000000000000000000000000003",
-          "c0110000000000000000000000000004",
-          "c0110000000000000000000000000005"
+          "c00a0000000000000000000000000001",
+          "c00a0000000000000000000000000002"
         ]
       }
     }

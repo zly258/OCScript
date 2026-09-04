@@ -56,6 +56,7 @@ namespace ModelScript.Graphics
         IGraphicEntity CreateCurveSet(IReadOnlyList<IGraphicEntity> curves);
         IGraphicEntity Translate(IGraphicEntity entity, GraphicVector3D offset);
         IGraphicEntity Rotate(IGraphicEntity entity, GraphicPoint3D axisPoint, GraphicVector3D axisDirection, double angleDeg);
+        IGraphicEntity Scale(IGraphicEntity entity, GraphicPoint3D center, double factorX, double factorY, double factorZ);
         IGraphicEntity MirrorPlane(IGraphicEntity entity, GraphicPoint3D planePoint, GraphicVector3D planeNormal);
     }
 

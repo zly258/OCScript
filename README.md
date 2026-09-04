@@ -1,4 +1,4 @@
-﻿# ModelScript
+# ModelScript
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -13,9 +13,9 @@ ModelScript is a Windows x64 parametric CAD editor built with WPF and Open CASCA
 - Command-local move, rotate, mirror, linear/rectangular/circular arrays, and arbitrary 3D discrete arrays.
 - Fillet/chamfer supports all edges or scene-selected edges. Selected edges are stored as Bridge topology references rather than persistent runtime edge indices.
 - Scene selection highlight can be switched between red and yellow.
-- Windows Forms `PropertyGrid` hosted in WPF for standard property editing, with expression, command-reference, and color editors preserved through `UITypeEditor`.
+- Windows Forms `PropertyGrid` hosted in WPF for standard property editing, with expression, command-reference, color editors, and live "Referenced By" information for parameters, expressions, and commands.
 - Compact Ribbon, script/model trees, preview mode, live refresh, and command scene operations.
-- Help navigation is a tree split into Functions and Commands; expression-capable parameters are marked with an `fx` vector icon.
+- Help navigation is a tree split into Functions and Commands, with expression-capable parameters documented directly in the property workflow.
 - One **Export Model** entry chooses STEP (`.stp`/`.step`) or IGES (`.igs`/`.iges`) from the file extension.
 - English and Simplified Chinese UI.
 - Built-in schema-v8 samples, including discrete arrays and edge-feature examples.
@@ -24,11 +24,11 @@ ModelScript is a Windows x64 parametric CAD editor built with WPF and Open CASCA
 
 The Ribbon, JSON command factory, in-app help, and source-level command validation use the same public command catalog. A concrete command that is not in this catalog is not part of the supported ModelScript format.
 
-**Commands**: Point, Line String, Arc, Elliptical Arc, Rectangle, Circle, Ellipse, Regular Polygon, Combo Shape, Box, Cylinder, Tube, Cone, Sphere, Ellipsoid, Extrude, Revolution, Sweep, Loft, Boolean, Group.
+**Commands**: Point, Polyline, Spline, Arc, Elliptical Arc, Helix, Rectangle, Circle, Ellipse, Regular Polygon, Combo Shape, Box, Cylinder, Tube, Cone, Sphere, Ellipsoid, Torus, Wedge, Offset, Extrude, Revolution, Sweep, Loft, Boolean, Group.
 
-**Transforms**: Move, Rotate, Mirror, Linear Array, Rectangular Array, Circular Array, Discrete Array, Fillet, Chamfer.
+**Transforms**: Move, Rotate, Scale, Mirror, Linear Array, Rectangular Array, Circular Array, Discrete Array, Fillet, Chamfer.
 
-`build.ps1` defaults to compilation only. The explicit `test` target runs MSTest coverage for schema, command catalog, samples, localization, expressions, and graphics; the explicit `smoke` target runs one minimal native-backed OCCT operation.
+`build.ps1` defaults to compilation only, supporting incremental builds. The explicit `test` target runs MSTest coverage for schema, command catalog, samples, localization, expressions, and graphics.
 
 `ModelScript.Mcp` is built and validated by `build.ps1` as an integration/development companion. The desktop `publish.ps1` package contains the ModelScript desktop application only; MCP is intentionally not duplicated into the self-contained desktop release bundle.
 
@@ -58,7 +58,7 @@ Windows synchronization always builds the selected OcctCSharpBridge source branc
 
 `sync.ps1` clones the Bridge source cache when needed, fetches `origin/main` by default (or the branch passed with `-BridgeBranch`), locks the cache to the resolved commit, runs `build.ps1 dist Release`, validates the generated Binary SDK and installs it under `external/OcctCSharpBridge/win-x64`. The OCCT native runtime is synchronized separately into `external/OcctRuntime/win-x64`.
 
-`sync.ps1` does not run the Bridge full QA gate. ModelScript build, tests, and native smoke are separate explicit targets.
+`sync.ps1` does not run the Bridge full QA gate. ModelScript build and tests are separate explicit targets.
 
 Normal builds reuse the synchronized SDK/runtime:
 
@@ -92,7 +92,6 @@ ModelScript.Graphics/         Geometry build contracts and build pipeline
 ModelScript.Occt/             OCCT preview, scene selection/control, CAD export
 ModelScript.Mcp/              MCP process and editor pipe client
 tests/ModelScript.Tests/      Unit tests for schema, catalog, expressions, and graphics
-tests/ModelScript.Smoke/      Native-backed OCCT consumer smoke
 Samples/                      Built-in schema-v8 sample models
 tools/                        Validation and Bridge/OCCT synchronization scripts
 sync.ps1                      Dependency synchronization entry point
@@ -175,7 +174,7 @@ Rebuild the staged Binary SDK from the selected Bridge branch and verify the pri
 
 ### OCCT runtime cannot be loaded
 
-Run `.\sync.ps1` again and verify that `external/OcctRuntime/win-x64` contains `TKernel.dll`. Run `.\build.ps1 smoke` to verify the staged native runtime before application launch.
+Run `.\sync.ps1` again and verify that `external/OcctRuntime/win-x64` contains `TKernel.dll`. Then run `.\build.ps1` to rebuild and run the application.
 
 ## Data locations
 

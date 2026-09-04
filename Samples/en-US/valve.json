@@ -1,40 +1,169 @@
 {
   "schemaVersion": 8,
-  "id": "2dfbd3044d084d7542e3582a517bee76",
-  "name": "Industrial Ball Valve",
-  "group": "Piping",
+  "id": "a00d0000000000000000000000000000",
+  "name": "Lever Ball Valve",
+  "group": "Piping & Equipment",
   "originName": null,
   "parameters": [
-    { "name": "BodyR", "type": "double", "defaultValue": "50", "group": "Body Dimensions", "description": "Spherical body radius (mm)" },
-    { "name": "NozzleR", "type": "double", "defaultValue": "26", "group": "Connection Nozzles", "description": "Flow nozzle outer radius (mm)" },
-    { "name": "PipeL", "type": "double", "defaultValue": "50", "group": "Connection Nozzles", "description": "Left/right nozzle extension length (mm)" },
-    { "name": "PipeOffset", "type": "double", "defaultValue": "38", "group": "Connection Nozzles", "description": "Nozzle offset from center (mm)" },
-    { "name": "FlangeR", "type": "double", "defaultValue": "48", "group": "Connection Flanges", "description": "End connection flange radius (mm)" },
-    { "name": "FlangeT", "type": "double", "defaultValue": "12", "group": "Connection Flanges", "description": "End connection flange thickness (mm)" },
-    { "name": "FlangeOffset", "type": "double", "defaultValue": "88", "group": "Connection Flanges", "description": "Flange offset from center (mm)" },
-    { "name": "StemSeatR", "type": "double", "defaultValue": "18", "group": "Actuator", "description": "Bonnet stuffing box seat radius (mm)" },
-    { "name": "StemR", "type": "double", "defaultValue": "7", "group": "Actuator", "description": "Vertical stem radius (mm)" },
-    { "name": "HandleL", "type": "double", "defaultValue": "120", "group": "Actuator", "description": "Lever handle total length (mm)" },
-    { "name": "HandleW", "type": "double", "defaultValue": "14", "group": "Actuator", "description": "Lever handle width (mm)" }
+    {
+      "name": "BodyR",
+      "type": "double",
+      "defaultValue": "75",
+      "group": "Valve",
+      "description": "Body radius (mm)"
+    },
+    {
+      "name": "NozzleR",
+      "type": "double",
+      "defaultValue": "35",
+      "group": "Valve",
+      "description": "Nozzle radius (mm)"
+    },
+    {
+      "name": "NozzleL",
+      "type": "double",
+      "defaultValue": "90",
+      "group": "Valve",
+      "description": "Nozzle length per side (mm)"
+    },
+    {
+      "name": "StemH",
+      "type": "double",
+      "defaultValue": "70",
+      "group": "Valve",
+      "description": "Stem height (mm)"
+    },
+    {
+      "name": "HandleL",
+      "type": "double",
+      "defaultValue": "170",
+      "group": "Valve",
+      "description": "Handle length (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Angle90", "type": "degree", "expression": "90" },
-    { "name": "NegPipeOffset", "type": "double", "expression": "-PipeOffset" },
-    { "name": "NegFlangeOffset", "type": "double", "expression": "-FlangeOffset" },
-    { "name": "HandleX", "type": "double", "expression": "-HandleL/2" },
-    { "name": "HandleY", "type": "double", "expression": "-HandleW/2" }
-  ],
+  "expressions": [],
   "commands": [
-    { "id": "682ecbb248004337830c57363e7a031c", "type": "sphere-solid", "name": "Spherical Valve Body", "appearance": { "color": "#4D84A8" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "BodyR" } },
-    { "id": "1ba8cd4773c04c7f9729a4feb8652244", "type": "cylinder-solid", "name": "Left Inlet Nozzle", "appearance": { "color": "#66889D" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "NozzleR", "height": "PipeL" }, "transforms": [{ "type": "rotate", "name": "Rotate Left Nozzle", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "-Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "Position Left Nozzle", "values": { "vecX": "NegPipeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
-    { "id": "247c8291a6c64386b1c4260c39666603", "type": "cylinder-solid", "name": "Left Flange", "appearance": { "color": "#7E929F" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "FlangeR", "height": "FlangeT" }, "transforms": [{ "type": "rotate", "name": "Rotate Left Flange", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "-Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "Position Left Flange", "values": { "vecX": "NegFlangeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
-    { "id": "71b62173cd1a4bc5a38171ed12228c4c", "type": "cylinder-solid", "name": "Right Outlet Nozzle", "appearance": { "color": "#66889D" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "NozzleR", "height": "PipeL" }, "transforms": [{ "type": "rotate", "name": "Rotate Right Nozzle", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "Position Right Nozzle", "values": { "vecX": "PipeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
-    { "id": "c21c112e54454964b6cf6c424a54eefc", "type": "cylinder-solid", "name": "Right Flange", "appearance": { "color": "#7E929F" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "FlangeR", "height": "FlangeT" }, "transforms": [{ "type": "rotate", "name": "Rotate Right Flange", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "Position Right Flange", "values": { "vecX": "FlangeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
-    { "id": "c2519e527fb048af85323eb60972cd64", "type": "cylinder-solid", "name": "Bonnet Stuffing Box", "appearance": { "color": "#6C8FA5" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "38", "radius": "StemSeatR", "height": "22" } },
-    { "id": "a536c4d4d033460793c851461f12f265", "type": "cylinder-solid", "name": "Operating Stem", "appearance": { "color": "#AAB2B7" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "55", "radius": "StemR", "height": "35" } },
-    { "id": "7f6c8b0a62434082adaf2e43c5b0be5f", "type": "box-solid", "name": "Lever Handle", "appearance": { "color": "#C75B52" }, "values": { "originX": "HandleX", "originY": "HandleY", "originZ": "90", "length": "HandleL", "width": "HandleW", "height": "8" } },
-    { "id": "3aa95db4fbcd4e50b3e999c006f11668", "type": "group", "name": "Industrial Ball Valve Assembly", "appearance": { "color": "#4D84A8" }, "references": { "commandIds": ["682ecbb248004337830c57363e7a031c", "1ba8cd4773c04c7f9729a4feb8652244", "247c8291a6c64386b1c4260c39666603", "71b62173cd1a4bc5a38171ed12228c4c", "c21c112e54454964b6cf6c424a54eefc", "c2519e527fb048af85323eb60972cd64", "a536c4d4d033460793c851461f12f265", "7f6c8b0a62434082adaf2e43c5b0be5f"] } }
+    {
+      "id": "c00d0000000000000000000000000001",
+      "type": "sphere-solid",
+      "name": "Valve Body",
+      "appearance": {
+        "color": "#4F83A5"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "radius": "BodyR"
+      }
+    },
+    {
+      "id": "c00d0000000000000000000000000002",
+      "type": "cylinder-solid",
+      "name": "Left Nozzle",
+      "appearance": {
+        "color": "#6D8FA4"
+      },
+      "values": {
+        "originX": "-BodyR-NozzleL",
+        "originY": "0",
+        "originZ": "0",
+        "radius": "NozzleR",
+        "height": "NozzleL"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "Horizontal",
+          "values": {
+            "baseX": "-BodyR-NozzleL",
+            "baseY": "0",
+            "baseZ": "0",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c00d0000000000000000000000000003",
+      "type": "cylinder-solid",
+      "name": "Right Nozzle",
+      "appearance": {
+        "color": "#6D8FA4"
+      },
+      "values": {
+        "originX": "BodyR",
+        "originY": "0",
+        "originZ": "0",
+        "radius": "NozzleR",
+        "height": "NozzleL"
+      },
+      "transforms": [
+        {
+          "type": "rotate",
+          "name": "Horizontal",
+          "values": {
+            "baseX": "BodyR",
+            "baseY": "0",
+            "baseZ": "0",
+            "vecX": "0",
+            "vecY": "90",
+            "vecZ": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c00d0000000000000000000000000004",
+      "type": "cylinder-solid",
+      "name": "Stem",
+      "appearance": {
+        "color": "#AAB2B8"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "BodyR*0.7",
+        "radius": "8",
+        "height": "StemH"
+      }
+    },
+    {
+      "id": "c00d0000000000000000000000000005",
+      "type": "box-solid",
+      "name": "Lever",
+      "appearance": {
+        "color": "#C55A50"
+      },
+      "values": {
+        "originX": "-HandleL/2",
+        "originY": "-10",
+        "originZ": "BodyR*0.7+StemH",
+        "length": "HandleL",
+        "width": "20",
+        "height": "10"
+      }
+    },
+    {
+      "id": "c00d0000000000000000000000000006",
+      "type": "group",
+      "name": "Ball Valve Assembly",
+      "appearance": {
+        "color": "#4F83A5"
+      },
+      "values": {},
+      "references": {
+        "commandIds": [
+          "c00d0000000000000000000000000001",
+          "c00d0000000000000000000000000002",
+          "c00d0000000000000000000000000003",
+          "c00d0000000000000000000000000004",
+          "c00d0000000000000000000000000005"
+        ]
+      }
+    }
   ],
   "placementPoints": []
 }

@@ -1,4 +1,4 @@
-﻿using ModelScript.Infrastructure.Diagnostics;
+using ModelScript.Infrastructure.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,7 +18,7 @@ namespace ModelScript.Localization
         private const string SupplementalDictionaryUriFormat = "pack://application:,,,/ModelScript.Editor;component/Presentation/Localization/Dictionaries/ParameterPreview.{0}.xaml";
         private const string ExpressionHelpDictionaryUriFormat = "pack://application:,,,/ModelScript.Editor;component/Presentation/Localization/Dictionaries/ExpressionHelp.{0}.xaml";
         private const string HelpDetailsDictionaryUriFormat = "pack://application:,,,/ModelScript.Editor;component/Presentation/Localization/Dictionaries/HelpDetails.{0}.xaml";
-        private const string FeatureDictionaryUriFormat = "pack://application:,,,/ModelScript.Editor;component/Presentation/Localization/Dictionaries/FeatureExtensions.{0}.xaml";
+        private const string FeatureDictionaryUriFormat = "pack://application:,,,/ModelScript.Editor;component/Presentation/Localization/Dictionaries/Features.{0}.xaml";
 
         private static readonly Lazy<LanguageManager> LazyInstance = new(() => new LanguageManager());
         private static readonly HashSet<string> SupportedLanguageNames = new(StringComparer.OrdinalIgnoreCase)
@@ -121,9 +121,14 @@ namespace ModelScript.Localization
 
         private void ApplyLanguageDictionary(string cultureName)
         {
-            if (System.Windows.Application.Current == null) return;
             try
             {
+                _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
+                if (System.Windows.Application.ResourceAssembly == null)
+                {
+                    System.Windows.Application.ResourceAssembly = typeof(LanguageManager).Assembly;
+                }
+
                 string normalizedName = NormalizeCulture(cultureName).Name;
                 ResourceDictionary dictionary = LoadDictionary(DictionaryUriFormat, normalizedName);
                 ResourceDictionary supplementalDictionary = LoadDictionary(SupplementalDictionaryUriFormat, normalizedName);
@@ -131,17 +136,20 @@ namespace ModelScript.Localization
                 ResourceDictionary helpDetailsDictionary = LoadDictionary(HelpDetailsDictionaryUriFormat, normalizedName);
                 ResourceDictionary featureDictionary = LoadDictionary(FeatureDictionaryUriFormat, normalizedName);
 
-                RemoveDictionary(_currentFeatureDictionary);
-                RemoveDictionary(_currentHelpDetailsDictionary);
-                RemoveDictionary(_currentExpressionHelpDictionary);
-                RemoveDictionary(_currentSupplementalDictionary);
-                RemoveDictionary(_currentDictionary);
+                if (System.Windows.Application.Current != null)
+                {
+                    RemoveDictionary(_currentFeatureDictionary);
+                    RemoveDictionary(_currentHelpDetailsDictionary);
+                    RemoveDictionary(_currentExpressionHelpDictionary);
+                    RemoveDictionary(_currentSupplementalDictionary);
+                    RemoveDictionary(_currentDictionary);
 
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(dictionary);
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(supplementalDictionary);
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(expressionHelpDictionary);
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(helpDetailsDictionary);
-                System.Windows.Application.Current.Resources.MergedDictionaries.Add(featureDictionary);
+                    System.Windows.Application.Current.Resources.MergedDictionaries.Add(dictionary);
+                    System.Windows.Application.Current.Resources.MergedDictionaries.Add(supplementalDictionary);
+                    System.Windows.Application.Current.Resources.MergedDictionaries.Add(expressionHelpDictionary);
+                    System.Windows.Application.Current.Resources.MergedDictionaries.Add(helpDetailsDictionary);
+                    System.Windows.Application.Current.Resources.MergedDictionaries.Add(featureDictionary);
+                }
 
                 _currentDictionary = dictionary;
                 _currentSupplementalDictionary = supplementalDictionary;

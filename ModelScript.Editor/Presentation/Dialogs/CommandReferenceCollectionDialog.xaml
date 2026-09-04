@@ -19,6 +19,7 @@
             <Button x:Name="BtnRemove" Content="{DynamicResource Button_Remove}" MinWidth="76" Height="28" Margin="2" ToolTip="{DynamicResource Button_Remove}"/>
             <Button x:Name="BtnUp" Content="{DynamicResource Button_MoveUp}" MinWidth="76" Height="28" Margin="2,10,2,2" ToolTip="{DynamicResource Button_MoveUp}"/>
             <Button x:Name="BtnDown" Content="{DynamicResource Button_MoveDown}" MinWidth="76" Height="28" Margin="2" ToolTip="{DynamicResource Button_MoveDown}"/>
+            <Button x:Name="BtnLocate" Content="{DynamicResource Button_GoToReference}" MinWidth="76" Height="28" Margin="2,10,2,2" ToolTip="{DynamicResource Button_GoToReference}" IsEnabled="False"/>
         </StackPanel>
         <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource PanelCardStyle}">
             <ListView x:Name="SelectedList" SelectionMode="Extended" BorderThickness="0" Background="{DynamicResource BrushPanelBackground}" Margin="2"><ListView.View><GridView><GridViewColumn Header="{DynamicResource Label_Name}" Width="220" DisplayMemberBinding="{Binding Name}"/><GridViewColumn Header="ID" Width="100" DisplayMemberBinding="{Binding ShortId}"/></GridView></ListView.View></ListView>

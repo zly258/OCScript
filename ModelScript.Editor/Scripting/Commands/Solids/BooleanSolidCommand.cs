@@ -2,7 +2,6 @@
 using ModelScript.Scripting.Common;
 using ModelScript.Presentation.Converters;
 using ModelScript.Scripting.Enums;
-using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
@@ -27,18 +26,5 @@ namespace ModelScript.Scripting.Commands.Solids
         [LocalizedDisplayName("DisplayName_BooleanParameter"), LocalizedCategory("Category_BooleanSolid")]
         [PropertyGridOrder(120)]
         public List<string> ToolIds { get; set; }
-
-        public override IEnumerable<string> ReferencedCommandIds
-        {
-            get
-            {
-                if (!string.IsNullOrWhiteSpace(TargetId))
-                    yield return TargetId;
-
-                foreach (string id in ToolIds ?? new List<string>())
-                    if (!string.IsNullOrWhiteSpace(id))
-                        yield return id;
-            }
-        }
     }
 }

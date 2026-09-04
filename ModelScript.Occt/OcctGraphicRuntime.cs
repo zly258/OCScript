@@ -265,6 +265,7 @@ namespace ModelScript.Occt
 
         public IGraphicEntity Translate(IGraphicEntity entity, GraphicVector3D offset) => Transform(entity, shape => _model.Translate(shape, ToVector(offset)));
         public IGraphicEntity Rotate(IGraphicEntity entity, GraphicPoint3D axisPoint, GraphicVector3D axisDirection, double angleDeg) => Transform(entity, shape => _model.Rotate(shape, ToPoint(axisPoint), ToVector(axisDirection), angleDeg));
+        public IGraphicEntity Scale(IGraphicEntity entity, GraphicPoint3D center, double factorX, double factorY, double factorZ) => Transform(entity, shape => _model.Scale(shape, ToPoint(center), factorX, factorY, factorZ));
         public IGraphicEntity MirrorPlane(IGraphicEntity entity, GraphicPoint3D planePoint, GraphicVector3D planeNormal) => Transform(entity, shape => _model.MirrorPlane(shape, ToPoint(planePoint), ToVector(planeNormal)));
 
         private int[] ResolveEdgeIndices(OcctModelShape shape, IReadOnlyList<EdgeTopologyReference> edgeReferences, bool allEdges)

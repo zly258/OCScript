@@ -1,47 +1,140 @@
-{
+﻿{
   "schemaVersion": 8,
   "id": "e0000000000000000000000000000001",
   "name": "全命令与参考综合展示",
   "group": "参数化案例",
   "originName": null,
   "parameters": [
-    { "name": "BoxL", "type": "double", "defaultValue": "120", "group": "基础几何", "description": "矩形体长度 (mm)" },
-    { "name": "BoxW", "type": "double", "defaultValue": "80", "group": "基础几何", "description": "矩形体宽度 (mm)" },
-    { "name": "BaseH", "type": "double", "defaultValue": "50", "group": "基础几何", "description": "标准拉伸高度 (mm)" },
-    { "name": "MainR", "type": "double", "defaultValue": "25", "group": "圆形几何", "description": "标准圆主半径 (mm)" },
-    { "name": "ArrayNum", "type": "integer", "defaultValue": "3", "group": "阵列控制", "description": "标准阵列副本数量" },
-    { "name": "RotAngle", "type": "degree", "defaultValue": "45", "group": "旋转控制", "description": "空间旋转角度" },
-    { "name": "EnableFeature", "type": "boolean", "defaultValue": "true", "group": "特征开关", "description": "综合特征启用开关" },
-    { "name": "ModelTag", "type": "string", "defaultValue": "Showcase-AllCommands", "group": "标记元数据", "description": "案例标识文本" }
+    {
+      "name": "BoxL",
+      "type": "double",
+      "defaultValue": "120",
+      "group": "基础几何",
+      "description": "矩形体长度 (mm)"
+    },
+    {
+      "name": "BoxW",
+      "type": "double",
+      "defaultValue": "80",
+      "group": "基础几何",
+      "description": "矩形体宽度 (mm)"
+    },
+    {
+      "name": "BaseH",
+      "type": "double",
+      "defaultValue": "50",
+      "group": "基础几何",
+      "description": "标准拉伸高度 (mm)"
+    },
+    {
+      "name": "MainR",
+      "type": "double",
+      "defaultValue": "25",
+      "group": "圆形几何",
+      "description": "标准圆主半径 (mm)"
+    },
+    {
+      "name": "ArrayNum",
+      "type": "integer",
+      "defaultValue": "3",
+      "group": "阵列控制",
+      "description": "标准阵列副本数量"
+    },
+    {
+      "name": "RotAngle",
+      "type": "degree",
+      "defaultValue": "45",
+      "group": "旋转控制",
+      "description": "空间旋转角度"
+    },
+    {
+      "name": "EnableFeature",
+      "type": "boolean",
+      "defaultValue": "true",
+      "group": "特征开关",
+      "description": "综合特征启用开关"
+    },
+    {
+      "name": "ModelTag",
+      "type": "string",
+      "defaultValue": "Showcase-AllCommands",
+      "group": "标记元数据",
+      "description": "案例标识文本"
+    }
   ],
   "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "HalfL", "type": "double", "expression": "BoxL/2" },
-    { "name": "DoubleH", "type": "double", "expression": "BaseH*2" },
-    { "name": "FullAngle", "type": "degree", "expression": "360" },
-    { "name": "HoleZ", "type": "double", "expression": "-5" },
-    { "name": "HoleH", "type": "double", "expression": "BaseH+10" },
-    { "name": "LoftZ", "type": "double", "expression": "BaseH+20" }
+    {
+      "name": "Zero",
+      "type": "double",
+      "expression": "0"
+    },
+    {
+      "name": "HalfL",
+      "type": "double",
+      "expression": "BoxL/2"
+    },
+    {
+      "name": "DoubleH",
+      "type": "double",
+      "expression": "BaseH*2"
+    },
+    {
+      "name": "FullAngle",
+      "type": "degree",
+      "expression": "360"
+    },
+    {
+      "name": "HoleZ",
+      "type": "double",
+      "expression": "-5"
+    },
+    {
+      "name": "HoleH",
+      "type": "double",
+      "expression": "BaseH+10"
+    },
+    {
+      "name": "LoftZ",
+      "type": "double",
+      "expression": "BaseH+20"
+    }
   ],
   "commands": [
     {
       "id": "c0990000000000000000000000000001",
       "type": "point",
       "name": "参考特征点",
-      "appearance": { "color": "#E05D52" },
-      "values": { "plane": "XOY", "x": "Zero", "y": "Zero" }
+      "appearance": {
+        "color": "#E05D52"
+      },
+      "values": {
+        "plane": "XOY",
+        "x": "Zero",
+        "y": "Zero"
+      }
     },
     {
       "id": "c0990000000000000000000000000002",
       "type": "line-string",
       "name": "多段折线一",
-      "appearance": { "color": "#5D9CEC" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
       "values": {
         "plane": "XOY",
         "points": [
-          { "x": "200", "y": "-200" },
-          { "x": "260", "y": "-200" },
-          { "x": "260", "y": "-150" }
+          {
+            "x": "200",
+            "y": "-200"
+          },
+          {
+            "x": "260",
+            "y": "-200"
+          },
+          {
+            "x": "260",
+            "y": "-150"
+          }
         ]
       }
     },
@@ -49,13 +142,24 @@
       "id": "c0990000000000000000000000000003",
       "type": "line-string",
       "name": "多段折线二",
-      "appearance": { "color": "#5D9CEC" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
       "values": {
         "plane": "XOY",
         "points": [
-          { "x": "260", "y": "-150" },
-          { "x": "200", "y": "-150" },
-          { "x": "200", "y": "-200" }
+          {
+            "x": "260",
+            "y": "-150"
+          },
+          {
+            "x": "200",
+            "y": "-150"
+          },
+          {
+            "x": "200",
+            "y": "-200"
+          }
         ]
       }
     },
@@ -63,66 +167,154 @@
       "id": "c0990000000000000000000000000004",
       "type": "arc-line",
       "name": "平面圆弧线",
-      "appearance": { "color": "#48CFAD" },
-      "values": { "plane": "XOY", "centerX": "200", "centerY": "0", "radius": "MainR", "startAngle": "Zero", "endAngle": "180" }
+      "appearance": {
+        "color": "#48CFAD"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "200",
+        "centerY": "0",
+        "radius": "MainR",
+        "startAngle": "Zero",
+        "endAngle": "180"
+      }
     },
     {
       "id": "c0990000000000000000000000000005",
       "type": "ellipse-arc-line",
       "name": "平面椭圆弧线",
-      "appearance": { "color": "#A0D468" },
-      "values": { "plane": "XOY", "centerX": "200", "centerY": "80", "majorRadius": "40", "minorRadius": "20", "startAngle": "Zero", "endAngle": "270" }
+      "appearance": {
+        "color": "#A0D468"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "200",
+        "centerY": "80",
+        "majorRadius": "40",
+        "minorRadius": "20",
+        "startAngle": "Zero",
+        "endAngle": "270"
+      }
     },
     {
       "id": "c0990000000000000000000000000006",
       "type": "rectangle-shape",
       "name": "矩形截面轮廓",
-      "appearance": { "color": "#AC92EC" },
-      "values": { "plane": "XOY", "originX": "-50", "originY": "200", "length": "80", "width": "50" }
+      "appearance": {
+        "color": "#AC92EC"
+      },
+      "values": {
+        "plane": "XOY",
+        "originX": "-50",
+        "originY": "200",
+        "length": "80",
+        "width": "50"
+      }
     },
     {
       "id": "c0990000000000000000000000000007",
       "type": "circle-shape",
       "name": "放样下底圆截面",
-      "appearance": { "color": "#EC87C0" },
-      "values": { "plane": "XOY", "centerX": "100", "centerY": "220", "radius": "MainR" }
+      "appearance": {
+        "color": "#EC87C0"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "100",
+        "centerY": "220",
+        "radius": "MainR"
+      }
     },
     {
       "id": "c0990000000000000000000000000008",
       "type": "ellipse-shape",
       "name": "放样上顶椭圆截面",
-      "appearance": { "color": "#EC87C0" },
-      "values": { "plane": "XOY", "centerX": "100", "centerY": "220", "majorRadius": "35", "minorRadius": "18" },
-      "transforms": [{ "type": "move", "name": "提升上截面高度", "values": { "vecX": "Zero", "vecY": "Zero", "vecZ": "LoftZ" } }]
+      "appearance": {
+        "color": "#EC87C0"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "100",
+        "centerY": "220",
+        "majorRadius": "35",
+        "minorRadius": "18"
+      },
+      "transforms": [
+        {
+          "type": "move",
+          "name": "提升上截面高度",
+          "values": {
+            "vecX": "Zero",
+            "vecY": "Zero",
+            "vecZ": "LoftZ"
+          }
+        }
+      ]
     },
     {
       "id": "c0990000000000000000000000000009",
       "type": "circle-shape",
       "name": "旋转成型截面",
-      "appearance": { "color": "#FB6E52" },
-      "values": { "plane": "XOZ", "centerX": "70", "centerY": "Zero", "radius": "16" }
+      "appearance": {
+        "color": "#FB6E52"
+      },
+      "values": {
+        "plane": "XOZ",
+        "centerX": "70",
+        "centerY": "Zero",
+        "radius": "16"
+      }
     },
     {
       "id": "c0990000000000000000000000000010",
       "type": "circle-shape",
       "name": "扫掠截面轮廓",
-      "appearance": { "color": "#FFCE54" },
-      "values": { "plane": "YOZ", "centerX": "Zero", "centerY": "Zero", "radius": "12" },
-      "transforms": [{ "type": "move", "name": "定位至弧起点", "values": { "vecX": "225", "vecY": "Zero", "vecZ": "Zero" } }]
+      "appearance": {
+        "color": "#FFCE54"
+      },
+      "values": {
+        "plane": "YOZ",
+        "centerX": "Zero",
+        "centerY": "Zero",
+        "radius": "12"
+      },
+      "transforms": [
+        {
+          "type": "move",
+          "name": "定位至弧起点",
+          "values": {
+            "vecX": "225",
+            "vecY": "Zero",
+            "vecZ": "Zero"
+          }
+        }
+      ]
     },
     {
       "id": "c0990000000000000000000000000011",
       "type": "regular-polygon-shape",
       "name": "六边形截面轮廓",
-      "appearance": { "color": "#4FC1E9" },
-      "values": { "plane": "XOY", "centerX": "-180", "centerY": "220", "radius": "35", "sideCount": "6" }
+      "appearance": {
+        "color": "#4FC1E9"
+      },
+      "values": {
+        "plane": "XOY",
+        "centerX": "-180",
+        "centerY": "220",
+        "radius": "35",
+        "sideCount": "6"
+      }
     },
     {
       "id": "c0990000000000000000000000000012",
       "type": "combo-shape",
       "name": "复合封闭组合轮廓",
-      "appearance": { "color": "#5D9CEC" },
-      "values": { "plane": "XOY" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
+      "values": {
+        "plane": "XOY"
+      },
       "references": {
         "lineIds": [
           "c0990000000000000000000000000002",
@@ -134,75 +326,199 @@
       "id": "c0990000000000000000000000000013",
       "type": "box-solid",
       "name": "长方体基座",
-      "appearance": { "color": "#5D9CEC" },
-      "values": { "originX": "-280", "originY": "-150", "originZ": "Zero", "length": "BoxL", "width": "BoxW", "height": "BaseH" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
+      "values": {
+        "originX": "-280",
+        "originY": "-150",
+        "originZ": "Zero",
+        "length": "BoxL",
+        "width": "BoxW",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "move", "name": "平移微调", "values": { "vecX": "10", "vecY": "10", "vecZ": "Zero" } },
-        { "type": "rotate", "name": "Z轴微角偏转", "values": { "baseX": "-270", "baseY": "-140", "baseZ": "Zero", "vecX": "Zero", "vecY": "Zero", "vecZ": "5" } }
+        {
+          "type": "move",
+          "name": "平移微调",
+          "values": {
+            "vecX": "10",
+            "vecY": "10",
+            "vecZ": "Zero"
+          }
+        },
+        {
+          "type": "rotate",
+          "name": "Z轴微角偏转",
+          "values": {
+            "baseX": "-270",
+            "baseY": "-140",
+            "baseZ": "Zero",
+            "vecX": "Zero",
+            "vecY": "Zero",
+            "vecZ": "5"
+          }
+        },
+        {
+          "type": "scale",
+          "name": "非均匀缩放",
+          "values": {
+            "centerX": "-270",
+            "centerY": "-140",
+            "centerZ": "Zero",
+            "factorX": "1.05",
+            "factorY": "1",
+            "factorZ": "1"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000014",
       "type": "cylinder-solid",
       "name": "布尔切除圆柱刀具",
-      "appearance": { "color": "#CCD1D9" },
-      "values": { "originX": "-220", "originY": "-90", "originZ": "HoleZ", "radius": "18", "height": "HoleH" }
+      "appearance": {
+        "color": "#CCD1D9"
+      },
+      "values": {
+        "originX": "-220",
+        "originY": "-90",
+        "originZ": "HoleZ",
+        "radius": "18",
+        "height": "HoleH"
+      }
     },
     {
       "id": "c0990000000000000000000000000015",
       "type": "boolean-solid",
       "name": "布尔切除实体",
-      "appearance": { "color": "#5D9CEC" },
-      "values": { "booleanType": "subtract" },
+      "appearance": {
+        "color": "#5D9CEC"
+      },
+      "values": {
+        "booleanType": "subtract"
+      },
       "references": {
         "targetId": "c0990000000000000000000000000013",
-        "toolIds": ["c0990000000000000000000000000014"]
+        "toolIds": [
+          "c0990000000000000000000000000014"
+        ]
       }
     },
     {
       "id": "c0990000000000000000000000000016",
       "type": "cylinder-solid",
       "name": "线性阵列圆柱体",
-      "appearance": { "color": "#48CFAD" },
-      "values": { "originX": "-100", "originY": "-150", "originZ": "Zero", "radius": "MainR", "height": "BaseH" },
+      "appearance": {
+        "color": "#48CFAD"
+      },
+      "values": {
+        "originX": "-100",
+        "originY": "-150",
+        "originZ": "Zero",
+        "radius": "MainR",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "line-array", "name": "Y向线性阵列", "values": { "vecX": "Zero", "vecY": "65", "vecZ": "Zero", "arrayNumber": "ArrayNum" } }
+        {
+          "type": "line-array",
+          "name": "Y向线性阵列",
+          "values": {
+            "vecX": "Zero",
+            "vecY": "65",
+            "vecZ": "Zero",
+            "arrayNumber": "ArrayNum"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000017",
       "type": "tube-solid",
       "name": "矩形阵列圆管体",
-      "appearance": { "color": "#A0D468" },
-      "values": { "originX": "10", "originY": "-150", "originZ": "Zero", "outerRadius": "MainR", "innerRadius": "14", "height": "BaseH" },
+      "appearance": {
+        "color": "#A0D468"
+      },
+      "values": {
+        "originX": "10",
+        "originY": "-150",
+        "originZ": "Zero",
+        "outerRadius": "MainR",
+        "innerRadius": "14",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "rectangle-array", "name": "XY平面矩形阵列", "values": { "arraySpaceX": "55", "arraySpaceY": "65", "arrayNumberX": "2", "arrayNumberY": "2" } }
+        {
+          "type": "rectangle-array",
+          "name": "XY平面矩形阵列",
+          "values": {
+            "arraySpaceX": "55",
+            "arraySpaceY": "65",
+            "arrayNumberX": "2",
+            "arrayNumberY": "2"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000018",
       "type": "cone-solid",
       "name": "圆周阵列圆锥体",
-      "appearance": { "color": "#FFCE54" },
-      "values": { "originX": "-200", "originY": "50", "originZ": "Zero", "baseRadius": "20", "topRadius": "6", "height": "BaseH" },
+      "appearance": {
+        "color": "#FFCE54"
+      },
+      "values": {
+        "originX": "-200",
+        "originY": "50",
+        "originZ": "Zero",
+        "baseRadius": "20",
+        "topRadius": "6",
+        "height": "BaseH"
+      },
       "transforms": [
-        { "type": "circle-array", "name": "围绕中心圆周阵列", "values": { "originX": "-200", "originY": "50", "originZ": "Zero", "axis": "z", "angle": "FullAngle", "arrayNumber": "3" } }
+        {
+          "type": "circle-array",
+          "name": "围绕中心圆周阵列",
+          "values": {
+            "originX": "-200",
+            "originY": "50",
+            "originZ": "Zero",
+            "axis": "z",
+            "angle": "FullAngle",
+            "arrayNumber": "3"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000019",
       "type": "sphere-solid",
       "name": "离散阵列球体",
-      "appearance": { "color": "#FC6E51" },
-      "values": { "originX": "-90", "originY": "50", "originZ": "30", "radius": "22" },
+      "appearance": {
+        "color": "#FC6E51"
+      },
+      "values": {
+        "originX": "-90",
+        "originY": "50",
+        "originZ": "30",
+        "radius": "22"
+      },
       "transforms": [
         {
           "type": "discrete-array",
           "name": "离散坐标阵列",
           "values": {
             "offsets": [
-              { "x": "Zero", "y": "Zero", "z": "Zero" },
-              { "x": "Zero", "y": "55", "z": "10" }
+              {
+                "x": "Zero",
+                "y": "Zero",
+                "z": "Zero"
+              },
+              {
+                "x": "Zero",
+                "y": "55",
+                "z": "10"
+              }
             ]
           }
         },
@@ -210,8 +526,16 @@
           "type": "mirror",
           "name": "镜像复制",
           "values": {
-            "pointStr1": { "x": "-90", "y": "50", "z": "Zero" },
-            "pointStr2": { "x": "-90", "y": "150", "z": "Zero" },
+            "pointStr1": {
+              "x": "-90",
+              "y": "50",
+              "z": "Zero"
+            },
+            "pointStr2": {
+              "x": "-90",
+              "y": "150",
+              "z": "Zero"
+            },
             "isCopy": true
           }
         }
@@ -221,30 +545,60 @@
       "id": "c0990000000000000000000000000020",
       "type": "ellipsoid-solid",
       "name": "空间椭球体",
-      "appearance": { "color": "#ED5565" },
-      "values": { "originX": "10", "originY": "50", "originZ": "30", "radiusX": "30", "radiusY": "20", "radiusZ": "15" }
+      "appearance": {
+        "color": "#ED5565"
+      },
+      "values": {
+        "originX": "10",
+        "originY": "50",
+        "originZ": "30",
+        "radiusX": "30",
+        "radiusY": "20",
+        "radiusZ": "15"
+      }
     },
     {
       "id": "c0990000000000000000000000000021",
       "type": "extrude-solid",
       "name": "正六边形拉伸实体",
-      "appearance": { "color": "#4FC1E9" },
-      "values": { "vecX": "Zero", "vecY": "Zero", "vecZ": "BaseH", "isSmartSolid": true },
-      "references": { "profileId": "c0990000000000000000000000000011" }
+      "appearance": {
+        "color": "#4FC1E9"
+      },
+      "values": {
+        "vecX": "Zero",
+        "vecY": "Zero",
+        "vecZ": "BaseH",
+        "isSmartSolid": true
+      },
+      "references": {
+        "profileId": "c0990000000000000000000000000011"
+      }
     },
     {
       "id": "c0990000000000000000000000000022",
       "type": "revolution-solid",
       "name": "圆截面旋转实体",
-      "appearance": { "color": "#FB6E52" },
-      "values": { "axisX": "Zero", "axisY": "Zero", "axisZ": "1", "sweep": "270", "isSmartSolid": true },
-      "references": { "profileId": "c0990000000000000000000000000009" }
+      "appearance": {
+        "color": "#FB6E52"
+      },
+      "values": {
+        "axisX": "Zero",
+        "axisY": "Zero",
+        "axisZ": "1",
+        "sweep": "270",
+        "isSmartSolid": true
+      },
+      "references": {
+        "profileId": "c0990000000000000000000000000009"
+      }
     },
     {
       "id": "c0990000000000000000000000000023",
       "type": "sweep-solid",
       "name": "圆弧路径扫掠实体",
-      "appearance": { "color": "#FFCE54" },
+      "appearance": {
+        "color": "#FFCE54"
+      },
       "references": {
         "profileId": "c0990000000000000000000000000010",
         "pathId": "c0990000000000000000000000000004"
@@ -254,7 +608,9 @@
       "id": "c0990000000000000000000000000024",
       "type": "loft-solid",
       "name": "圆至椭圆过渡放样体",
-      "appearance": { "color": "#EC87C0" },
+      "appearance": {
+        "color": "#EC87C0"
+      },
       "references": {
         "sectionIds": [
           "c0990000000000000000000000000007",
@@ -263,10 +619,42 @@
       }
     },
     {
+      "id": "c0990000000000000000000000000030",
+      "type": "spline-line",
+      "name": "平面插值样条",
+      "appearance": {
+        "color": "#4A89DC"
+      },
+      "values": {
+        "plane": "xoy",
+        "points": [
+          {
+            "x": "-40",
+            "y": "20"
+          },
+          {
+            "x": "-20",
+            "y": "35"
+          },
+          {
+            "x": "0",
+            "y": "20"
+          },
+          {
+            "x": "20",
+            "y": "35"
+          }
+        ],
+        "periodic": false
+      }
+    },
+    {
       "id": "c0990000000000000000000000000025",
       "type": "group",
       "name": "全命令总成编组",
-      "appearance": { "color": "#4A89DC" },
+      "appearance": {
+        "color": "#4A89DC"
+      },
       "references": {
         "commandIds": [
           "c0990000000000000000000000000015",
@@ -282,7 +670,8 @@
           "c0990000000000000000000000000026",
           "c0990000000000000000000000000027",
           "c0990000000000000000000000000028",
-          "c0990000000000000000000000000029"
+          "c0990000000000000000000000000029",
+          "c0990000000000000000000000000030"
         ]
       }
     },
@@ -290,39 +679,95 @@
       "id": "c0990000000000000000000000000026",
       "type": "helix-curve",
       "name": "参数化螺旋线",
-      "appearance": { "color": "#AC92EC" },
-      "values": { "originX": "180", "originY": "180", "originZ": "Zero", "radius": "22", "pitch": "15", "turns": "3" }
+      "appearance": {
+        "color": "#AC92EC"
+      },
+      "values": {
+        "originX": "180",
+        "originY": "180",
+        "originZ": "Zero",
+        "radius": "22",
+        "pitch": "15",
+        "turns": "3"
+      }
     },
     {
       "id": "c0990000000000000000000000000027",
       "type": "torus-solid",
       "name": "标准圆环体",
-      "appearance": { "color": "#37BC9B" },
-      "values": { "originX": "-160", "originY": "-160", "originZ": "Zero", "majorRadius": "40", "minorRadius": "12", "sweepAngle": "FullAngle" },
+      "appearance": {
+        "color": "#37BC9B"
+      },
+      "values": {
+        "originX": "-160",
+        "originY": "-160",
+        "originZ": "Zero",
+        "majorRadius": "40",
+        "minorRadius": "12",
+        "sweepAngle": "FullAngle"
+      },
       "transforms": [
-        { "type": "fillet", "name": "圆角修饰", "values": { "allEdges": true, "radius": "3" } }
+        {
+          "type": "fillet",
+          "name": "圆角修饰",
+          "values": {
+            "allEdges": true,
+            "radius": "3"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000028",
       "type": "wedge-solid",
       "name": "直角楔形体",
-      "appearance": { "color": "#DA4453" },
-      "values": { "originX": "-260", "originY": "160", "originZ": "Zero", "dx": "50", "dy": "40", "dz": "35", "ltx": "10" },
+      "appearance": {
+        "color": "#DA4453"
+      },
+      "values": {
+        "originX": "-260",
+        "originY": "160",
+        "originZ": "Zero",
+        "dx": "50",
+        "dy": "40",
+        "dz": "35",
+        "ltx": "10"
+      },
       "transforms": [
-        { "type": "chamfer", "name": "斜角修饰", "values": { "allEdges": true, "distance": "2" } }
+        {
+          "type": "chamfer",
+          "name": "斜角修饰",
+          "values": {
+            "allEdges": true,
+            "distance": "2"
+          }
+        }
       ]
     },
     {
       "id": "c0990000000000000000000000000029",
       "type": "offset-solid",
       "name": "基座等距偏移加厚体",
-      "appearance": { "color": "#48CFAD" },
-      "values": { "offset": "3", "tolerance": "0.01" },
-      "references": { "targetId": "c0990000000000000000000000000013" }
+      "appearance": {
+        "color": "#48CFAD"
+      },
+      "values": {
+        "offset": "3",
+        "tolerance": "0.01"
+      },
+      "references": {
+        "targetId": "c0990000000000000000000000000013"
+      }
     }
   ],
   "placementPoints": [
-    { "name": "GlobalOrigin", "point": { "x": "Zero", "y": "Zero", "z": "Zero" } }
+    {
+      "name": "GlobalOrigin",
+      "point": {
+        "x": "Zero",
+        "y": "Zero",
+        "z": "Zero"
+      }
+    }
   ]
 }

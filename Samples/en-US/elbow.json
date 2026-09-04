@@ -1,82 +1,80 @@
 {
   "schemaVersion": 8,
-  "id": "b0100000000000000000000000000001",
-  "name": "90-Degree Elbow",
-  "group": "Piping",
+  "id": "a0090000000000000000000000000000",
+  "name": "90 Degree Elbow",
+  "group": "Piping & Equipment",
   "originName": null,
   "parameters": [
-    { "name": "PipeR", "type": "double", "defaultValue": "50", "group": "Pipe Dimensions", "description": "Elbow outer radius (mm)" },
-    { "name": "InnerR", "type": "double", "defaultValue": "44", "group": "Pipe Dimensions", "description": "Elbow inner radius (mm)" },
-    { "name": "BendR", "type": "double", "defaultValue": "180", "group": "Bend Specifications", "description": "Bend centerline radius (mm)" },
-    { "name": "CollarR", "type": "double", "defaultValue": "58", "group": "Ends", "description": "End weld collar outer radius (mm)" },
-    { "name": "CollarL", "type": "double", "defaultValue": "18", "group": "Ends", "description": "End weld collar thickness (mm)" }
+    {
+      "name": "BendR",
+      "type": "double",
+      "defaultValue": "180",
+      "group": "Elbow",
+      "description": "Centerline bend radius (mm)"
+    },
+    {
+      "name": "OuterR",
+      "type": "double",
+      "defaultValue": "50",
+      "group": "Elbow",
+      "description": "Outer radius (mm)"
+    },
+    {
+      "name": "InnerR",
+      "type": "double",
+      "defaultValue": "43",
+      "group": "Elbow",
+      "description": "Inner radius (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Angle45", "type": "degree", "expression": "45" },
-    { "name": "Angle90", "type": "degree", "expression": "90" },
-    { "name": "SegL", "type": "double", "expression": "BendR*0.55" },
-    { "name": "MidL", "type": "double", "expression": "BendR*0.72" },
-    { "name": "MidX", "type": "double", "expression": "BendR*0.22" },
-    { "name": "MidZ", "type": "double", "expression": "BendR*0.22" },
-    { "name": "VertZ", "type": "double", "expression": "BendR*0.45" },
-    { "name": "VertH", "type": "double", "expression": "BendR*0.55" },
-    { "name": "TopCollarZ", "type": "double", "expression": "BendR-CollarL" }
-  ],
+  "expressions": [],
   "commands": [
     {
-      "id": "c0100000000000000000000000000001",
-      "type": "tube-solid",
-      "name": "Horizontal Inlet Segment",
-      "appearance": { "color": "#5080A0" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "SegL" },
-      "transforms": [{ "type": "rotate", "name": "Rotate Horizontal Right", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+      "id": "c0090000000000000000000000000001",
+      "type": "torus-solid",
+      "name": "Outer Elbow",
+      "appearance": {
+        "color": "#4F7F9D"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "majorRadius": "BendR",
+        "minorRadius": "OuterR",
+        "sweepAngle": "90"
+      }
     },
     {
-      "id": "c0100000000000000000000000000002",
-      "type": "tube-solid",
-      "name": "45-Degree Miter Transition",
-      "appearance": { "color": "#5080A0" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "MidL" },
-      "transforms": [
-        { "type": "rotate", "name": "Rotate 45 Degrees", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle45", "vecZ": "Zero" } },
-        { "type": "move", "name": "Position Miter", "values": { "vecX": "MidX", "vecY": "Zero", "vecZ": "MidZ" } }
-      ]
+      "id": "c0090000000000000000000000000002",
+      "type": "torus-solid",
+      "name": "Inner Passage",
+      "appearance": {
+        "color": "#DCE4EA"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "majorRadius": "BendR",
+        "minorRadius": "InnerR",
+        "sweepAngle": "90"
+      }
     },
     {
-      "id": "c0100000000000000000000000000003",
-      "type": "tube-solid",
-      "name": "Vertical Outlet Segment",
-      "appearance": { "color": "#5080A0" },
-      "values": { "originX": "BendR", "originY": "Zero", "originZ": "VertZ", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "VertH" }
-    },
-    {
-      "id": "c0100000000000000000000000000004",
-      "type": "tube-solid",
-      "name": "Inlet Weld Collar",
-      "appearance": { "color": "#7A8A96" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
-      "transforms": [{ "type": "rotate", "name": "Collar Rotate Horizontal", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
-    },
-    {
-      "id": "c0100000000000000000000000000005",
-      "type": "tube-solid",
-      "name": "Outlet Weld Collar",
-      "appearance": { "color": "#7A8A96" },
-      "values": { "originX": "BendR", "originY": "Zero", "originZ": "TopCollarZ", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" }
-    },
-    {
-      "id": "c0100000000000000000000000000006",
-      "type": "group",
-      "name": "90-Degree Elbow Assembly",
-      "appearance": { "color": "#5080A0" },
+      "id": "c0090000000000000000000000000003",
+      "type": "boolean-solid",
+      "name": "90 Degree Elbow",
+      "appearance": {
+        "color": "#4F7F9D"
+      },
+      "values": {
+        "booleanType": "subtract"
+      },
       "references": {
-        "commandIds": [
-          "c0100000000000000000000000000001",
-          "c0100000000000000000000000000002",
-          "c0100000000000000000000000000003",
-          "c0100000000000000000000000000004",
-          "c0100000000000000000000000000005"
+        "targetId": "c0090000000000000000000000000001",
+        "toolIds": [
+          "c0090000000000000000000000000002"
         ]
       }
     }

@@ -15,7 +15,5 @@ namespace ModelScript.Scripting.Commands.Profiles
         [LocalizedDisplayName("DisplayName_LineCollection"), LocalizedCategory("Category_LineToSurface")]
         [PropertyGridOrder(100)]
         public List<string> LineIds { get; set; }
-
-        public override IEnumerable<string> ReferencedCommandIds => LineIds ?? new List<string>();
     }
 }

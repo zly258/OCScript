@@ -15,7 +15,5 @@ namespace ModelScript.Scripting.Commands.Solids
         [LocalizedDisplayName("DisplayName_Face"), LocalizedCategory("Category_Loft")]
         [PropertyGridOrder(100)]
         public List<string> SectionIds { get; set; }
-
-        public override IEnumerable<string> ReferencedCommandIds => SectionIds ?? new List<string>();
     }
 }

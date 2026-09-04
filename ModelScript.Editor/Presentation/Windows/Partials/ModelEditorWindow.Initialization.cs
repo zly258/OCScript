@@ -37,6 +37,7 @@ namespace ModelScript.Presentation.Windows
 
             BtnRibbonPoint.Click += (s, e) => AddCommand(ScriptCommandFactory.CreateCommand<PointCommand>());
             BtnRibbonLine.Click += (s, e) => AddCommand(ScriptCommandFactory.CreateCommand<LineStringCommand>());
+            BtnRibbonSpline.Click += (s, e) => AddCommand(ScriptCommandFactory.CreateCommand<SplineLineCommand>());
             BtnRibbonArc.Click += (s, e) => AddCommand(ScriptCommandFactory.CreateCommand<ArcLineCommand>());
             BtnRibbonEllipseArc.Click += (s, e) => AddCommand(ScriptCommandFactory.CreateCommand<EllipseArcLineCommand>());
             BtnRibbonHelix.Click += (s, e) => AddCommand(ScriptCommandFactory.CreateCommand<HelixCurveCommand>());
@@ -65,6 +66,7 @@ namespace ModelScript.Presentation.Windows
 
             BtnRibbonMove.Click += (s, e) => AddTransform(ScriptCommandFactory.CreateTransform<MoveCommand>());
             BtnRibbonRotate.Click += (s, e) => AddTransform(ScriptCommandFactory.CreateTransform<RotateCommand>());
+            BtnRibbonScale.Click += (s, e) => AddTransform(ScriptCommandFactory.CreateTransform<ScaleCommand>());
             BtnRibbonMirror.Click += (s, e) => AddTransform(ScriptCommandFactory.CreateTransform<MirrorCommand>());
             BtnRibbonLineArray.Click += (s, e) => AddTransform(ScriptCommandFactory.CreateTransform<LineArrayCommand>());
             BtnRibbonRectArray.Click += (s, e) => AddTransform(ScriptCommandFactory.CreateTransform<RectangleArrayCommand>());
@@ -189,6 +191,8 @@ namespace ModelScript.Presentation.Windows
         {
             InitializeAgentEndpoint();
             InitializePropertyGrid();
+            InitializeFeatureUi();
+            InitializeInteraction();
             LoadScripts();
             UpdateUIStrings();
             LanguageManager.Instance.LanguageChanged += LanguageManager_LanguageChanged;
@@ -211,6 +215,8 @@ namespace ModelScript.Presentation.Windows
                 Font = new System.Drawing.Font("Segoe UI", 9f)
             };
 
+            _propertyGrid.MouseDoubleClick += PropertyGrid_MouseDoubleClick;
+            _propertyGrid.KeyDown += PropertyGrid_KeyDown;
             _propertyGrid.PropertyValueChanged += (sender, args) =>
             {
                 if (_isPreviewMode)

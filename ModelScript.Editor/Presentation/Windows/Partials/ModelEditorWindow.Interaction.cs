@@ -19,8 +19,8 @@ namespace ModelScript.Presentation.Windows
 {
     public partial class ModelEditorWindow
     {
-        private bool _interactionEnhancementsQueued;
-        private bool _interactionEnhancementsInitialized;
+        private bool _interactionQueued;
+        private bool _interactionInitialized;
         private bool _restoringScriptSelection;
         private bool _syncingSceneTree;
         private bool _historyApplying;
@@ -28,25 +28,20 @@ namespace ModelScript.Presentation.Windows
         private ICommandSceneSelectionController _sceneSelectionController;
         private DispatcherTimer _historyTimer;
         private DispatcherTimer _scriptSwitchDebounceTimer;
-        private readonly Stack<string> _undoHistory = new();
-        private readonly Stack<string> _redoHistory = new();
-        private string _historyBaselineJson;
-        private string _savedHistoryJson;
-        private string _historyScriptId;
 
-        private void InitializeInteractionEnhancements()
+        private void InitializeInteraction()
         {
-            if (_interactionEnhancementsQueued)
+            if (_interactionQueued)
                 return;
-            _interactionEnhancementsQueued = true;
-            Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(InitializeInteractionEnhancementsCore));
+            _interactionQueued = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(InitializeInteractionCore));
         }
 
-        private void InitializeInteractionEnhancementsCore()
+        private void InitializeInteractionCore()
         {
-            if (_interactionEnhancementsInitialized)
+            if (_interactionInitialized)
                 return;
-            _interactionEnhancementsInitialized = true;
+            _interactionInitialized = true;
 
             _scriptSwitchDebounceTimer = new DispatcherTimer
             {
@@ -60,10 +55,6 @@ namespace ModelScript.Presentation.Windows
 
 
 
-            RemovePanelHeaderIcon(TxtPanelProject);
-            RemovePanelHeaderIcon(TxtPanelModelTree);
-            RemovePanelHeaderIcon(TxtPanelProperties);
-            RemovePanelHeaderIcon(TxtPanelLog);
 
             _sceneSelectionController = PreviewHost.Content as ICommandSceneSelectionController;
             if (_sceneSelectionController != null)
@@ -126,17 +117,6 @@ namespace ModelScript.Presentation.Windows
             };
         }
 
-        private static void RemovePanelHeaderIcon(TextBlock textBlock)
-        {
-            if (textBlock?.Parent is not Panel panel)
-                return;
-
-            UIElement[] decorations = panel.Children.Cast<UIElement>()
-                .Where(child => !ReferenceEquals(child, textBlock))
-                .ToArray();
-            foreach (UIElement decoration in decorations)
-                panel.Children.Remove(decoration);
-        }
 
         private void AttachDirtyBlockedAction(UIElement element)
         {
@@ -366,14 +346,7 @@ namespace ModelScript.Presentation.Windows
             item.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(item.BringIntoView));
         }
 
-        private void ResetHistoryBaseline(ScriptInfo script)
-        {
-            _undoHistory.Clear();
-            _redoHistory.Clear();
-            _historyScriptId = script?.Id;
-            _historyBaselineJson = SerializeScriptSafe(script);
-            _savedHistoryJson = _historyBaselineJson;
-        }
+        private void ResetHistoryBaseline(ScriptInfo script) => _session.History.Reset(script);
 
         private void CaptureHistoryState()
         {
@@ -384,83 +357,37 @@ namespace ModelScript.Presentation.Windows
             if (script == null)
                 return;
 
-            string current = SerializeScriptSafe(script);
-            if (current == null)
-                return;
-
-            if (!string.Equals(_historyScriptId, script.Id, StringComparison.OrdinalIgnoreCase))
-            {
-                ResetHistoryBaseline(script);
-                return;
-            }
-
-            if (_historyBaselineJson == null)
-                _historyBaselineJson = current;
-            else if (!string.Equals(current, _historyBaselineJson, StringComparison.Ordinal))
-            {
-                _undoHistory.Push(_historyBaselineJson);
-                _historyBaselineJson = current;
-                _redoHistory.Clear();
-            }
-
-            if (!_isDirty)
-                _savedHistoryJson = current;
-        }
-
-        private static string SerializeScriptSafe(ScriptInfo script)
-        {
-            if (script == null)
-                return null;
-            try { return ScriptJsonSerializer.Serialize(script); }
-            catch { return null; }
+            _session.History.Capture(script, _isDirty);
         }
 
         private void UndoEditorChange()
         {
             CaptureHistoryState();
-            if (_undoHistory.Count == 0)
-                return;
-
             ScriptInfo current = GetSelectedScript();
-            string currentJson = SerializeScriptSafe(current);
-            if (currentJson == null)
-                return;
-
-            string target = _undoHistory.Pop();
-            _redoHistory.Push(currentJson);
-            ApplyHistoryState(target);
+            if (_session.History.TryUndo(current, out ScriptInfo restored, out string restoredJson, out bool isDirty))
+            {
+                ApplyHistoryState(restored, restoredJson, isDirty);
+            }
         }
 
         private void RedoEditorChange()
         {
-            if (_redoHistory.Count == 0)
-                return;
-
             ScriptInfo current = GetSelectedScript();
-            string currentJson = SerializeScriptSafe(current);
-            if (currentJson == null)
-                return;
-
-            string target = _redoHistory.Pop();
-            _undoHistory.Push(currentJson);
-            ApplyHistoryState(target);
+            if (_session.History.TryRedo(current, out ScriptInfo restored, out string restoredJson, out bool isDirty))
+            {
+                ApplyHistoryState(restored, restoredJson, isDirty);
+            }
         }
 
-        private void ApplyHistoryState(string json)
+        private void ApplyHistoryState(ScriptInfo restored, string json, bool isDirty)
         {
-            if (string.IsNullOrWhiteSpace(json) || TvScripts.SelectedItem is not TreeViewItem scriptItem)
+            if (restored == null || TvScripts.SelectedItem is not TreeViewItem scriptItem)
                 return;
-
-            ScriptInfo restored;
-            try { restored = ScriptJsonSerializer.Deserialize(json); }
-            catch { return; }
 
             _historyApplying = true;
             scriptItem.Tag = restored;
             _acceptedScriptItem = scriptItem;
-            _historyScriptId = restored.Id;
-            _historyBaselineJson = json;
-            _isDirty = !string.Equals(json, _savedHistoryJson, StringComparison.Ordinal);
+            _isDirty = isDirty;
             TreeNodeHeaderService.SetHeader(scriptItem, restored.Name);
             BuildCommandTree();
             ApplyWindowTitle();

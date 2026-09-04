@@ -1,50 +1,161 @@
 {
   "schemaVersion": 8,
-  "id": "b0050000000000000000000000000001",
-  "name": "参数化直跑楼梯",
+  "id": "a0050000000000000000000000000000",
+  "name": "直跑楼梯",
   "group": "建筑构件",
   "originName": null,
   "parameters": [
-    { "name": "StairW", "type": "double", "defaultValue": "1200", "group": "楼梯规格", "description": "梯段净宽 (mm)" },
-    { "name": "TreadL", "type": "double", "defaultValue": "280", "group": "踏步参数", "description": "踏步进深/踏面宽 (mm)" },
-    { "name": "RiserH", "type": "double", "defaultValue": "160", "group": "踏步参数", "description": "踏步踢面高度 (mm)" },
-    { "name": "LandingL", "type": "double", "defaultValue": "1000", "group": "平台构造", "description": "顶部休息平台长度 (mm)" }
-  ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "X1", "type": "double", "expression": "0" },
-    { "name": "H1", "type": "double", "expression": "RiserH" },
-    { "name": "X2", "type": "double", "expression": "TreadL" },
-    { "name": "H2", "type": "double", "expression": "2*RiserH" },
-    { "name": "X3", "type": "double", "expression": "2*TreadL" },
-    { "name": "H3", "type": "double", "expression": "3*RiserH" },
-    { "name": "X4", "type": "double", "expression": "3*TreadL" },
-    { "name": "H4", "type": "double", "expression": "4*RiserH" },
-    { "name": "X5", "type": "double", "expression": "4*TreadL" },
-    { "name": "H5", "type": "double", "expression": "5*RiserH" },
-    { "name": "X6", "type": "double", "expression": "5*TreadL" },
-    { "name": "H6", "type": "double", "expression": "6*RiserH" },
-    { "name": "X7", "type": "double", "expression": "6*TreadL" },
-    { "name": "H7", "type": "double", "expression": "7*RiserH" },
-    { "name": "X8", "type": "double", "expression": "7*TreadL" },
-    { "name": "H8", "type": "double", "expression": "8*RiserH" },
-    { "name": "XLanding", "type": "double", "expression": "8*TreadL" }
-  ],
-  "commands": [
-    { "id": "c0050000000000000000000000000001", "type": "box-solid", "name": "第1级踏步", "appearance": { "color": "#7E8C96" }, "values": { "originX": "X1", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H1" } },
-    { "id": "c0050000000000000000000000000002", "type": "box-solid", "name": "第2级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X2", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H2" } },
-    { "id": "c0050000000000000000000000000003", "type": "box-solid", "name": "第3级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X3", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H3" } },
-    { "id": "c0050000000000000000000000000004", "type": "box-solid", "name": "第4级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X4", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H4" } },
-    { "id": "c0050000000000000000000000000005", "type": "box-solid", "name": "第5级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X5", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H5" } },
-    { "id": "c0050000000000000000000000000006", "type": "box-solid", "name": "第6级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X6", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H6" } },
-    { "id": "c0050000000000000000000000000007", "type": "box-solid", "name": "第7级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X7", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H7" } },
-    { "id": "c0050000000000000000000000000008", "type": "box-solid", "name": "第8级踏步", "appearance": { "color": "#88959F" }, "values": { "originX": "X8", "originY": "Zero", "originZ": "Zero", "length": "TreadL", "width": "StairW", "height": "H8" } },
-    { "id": "c0050000000000000000000000000009", "type": "box-solid", "name": "顶部休息平台", "appearance": { "color": "#A4AEB6" }, "values": { "originX": "XLanding", "originY": "Zero", "originZ": "Zero", "length": "LandingL", "width": "StairW", "height": "H8" } },
     {
-      "id": "c0050000000000000000000000000010",
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "1200",
+      "group": "尺寸",
+      "description": "梯段宽度 (mm)"
+    },
+    {
+      "name": "Tread",
+      "type": "double",
+      "defaultValue": "280",
+      "group": "尺寸",
+      "description": "踏步进深 (mm)"
+    },
+    {
+      "name": "Riser",
+      "type": "double",
+      "defaultValue": "160",
+      "group": "尺寸",
+      "description": "踏步高度 (mm)"
+    },
+    {
+      "name": "Landing",
+      "type": "double",
+      "defaultValue": "1000",
+      "group": "尺寸",
+      "description": "顶部平台长度 (mm)"
+    }
+  ],
+  "expressions": [],
+  "commands": [
+    {
+      "id": "c0050000000000000000000000000001",
+      "type": "box-solid",
+      "name": "第1级踏步",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {
+        "originX": "0*Tread",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Tread",
+        "width": "Width",
+        "height": "1*Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000002",
+      "type": "box-solid",
+      "name": "第2级踏步",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {
+        "originX": "1*Tread",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Tread",
+        "width": "Width",
+        "height": "2*Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000003",
+      "type": "box-solid",
+      "name": "第3级踏步",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {
+        "originX": "2*Tread",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Tread",
+        "width": "Width",
+        "height": "3*Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000004",
+      "type": "box-solid",
+      "name": "第4级踏步",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {
+        "originX": "3*Tread",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Tread",
+        "width": "Width",
+        "height": "4*Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000005",
+      "type": "box-solid",
+      "name": "第5级踏步",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {
+        "originX": "4*Tread",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Tread",
+        "width": "Width",
+        "height": "5*Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000006",
+      "type": "box-solid",
+      "name": "第6级踏步",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {
+        "originX": "5*Tread",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Tread",
+        "width": "Width",
+        "height": "6*Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000007",
+      "type": "box-solid",
+      "name": "顶部平台",
+      "appearance": {
+        "color": "#BBC2C8"
+      },
+      "values": {
+        "originX": "6*Tread",
+        "originY": "-Width/2",
+        "originZ": "5*Riser",
+        "length": "Landing",
+        "width": "Width",
+        "height": "Riser"
+      }
+    },
+    {
+      "id": "c0050000000000000000000000000008",
       "type": "group",
-      "name": "直跑楼梯组合",
-      "appearance": { "color": "#88959F" },
+      "name": "直跑楼梯",
+      "appearance": {
+        "color": "#A7AFB6"
+      },
+      "values": {},
       "references": {
         "commandIds": [
           "c0050000000000000000000000000001",
@@ -53,9 +164,7 @@
           "c0050000000000000000000000000004",
           "c0050000000000000000000000000005",
           "c0050000000000000000000000000006",
-          "c0050000000000000000000000000007",
-          "c0050000000000000000000000000008",
-          "c0050000000000000000000000000009"
+          "c0050000000000000000000000000007"
         ]
       }
     }

@@ -6,6 +6,7 @@ using ModelScript.Localization;
 using ModelScript.Scripting.Models;
 using ModelScript.Scripting.Serialization;
 using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace ModelScript.Presentation.Windows
@@ -51,36 +52,13 @@ namespace ModelScript.Presentation.Windows
         {
             try
             {
-                culture ??= LanguageManager.Instance.CurrentLanguage == "en-US" ? "en-US" : "zh-CN";
-                string path = Path.Combine(AppContext.BaseDirectory, "Samples", culture, fileName);
-                if (!File.Exists(path))
-                {
-                    string directPath = Path.Combine(AppContext.BaseDirectory, "Samples", fileName);
-                    if (File.Exists(directPath))
-                        path = directPath;
-                    else
-                    {
-                        string fallback = Path.Combine(AppContext.BaseDirectory, "Samples", "zh-CN", fileName);
-                        if (File.Exists(fallback))
-                            path = fallback;
-                        else
-                        {
-                            LogWarning(T("Log_SampleMissing", path));
-                            return;
-                        }
-                    }
-                }
-
-                ScriptInfo sample = ScriptJsonSerializer.Deserialize(File.ReadAllText(path));
-                sample.Id = Guid.NewGuid().ToString("N");
-                sample.Location = ScriptStoragePaths.GetScriptLibraryPath();
-                ScriptModelContextService.Normalize(sample);
-                var validation = _session.ValidateForSave(sample);
-                if (!validation.Success)
-                    throw new InvalidDataException(validation.GetMessage());
-                ScriptHelper.SaveToJson(sample);
+                ScriptInfo sample = _session.Samples.InstallSample(AppContext.BaseDirectory, fileName, _session.Validator, culture);
                 _scriptTreeEditService.AddOrSelectScript(TvScripts, sample);
                 AppendLog("INFO", T("Log_SampleAdded", sample.Name));
+            }
+            catch (FileNotFoundException)
+            {
+                LogWarning(T("Log_SampleMissing", fileName));
             }
             catch (Exception ex)
             {
@@ -92,41 +70,15 @@ namespace ModelScript.Presentation.Windows
         {
             try
             {
-                string targetDir = Path.Combine(AppContext.BaseDirectory, "Samples", culture);
-                if (!Directory.Exists(targetDir))
-                    targetDir = Path.Combine(AppContext.BaseDirectory, "Samples");
-
-                if (!Directory.Exists(targetDir))
+                IReadOnlyList<ScriptInfo> installed = _session.Samples.InstallAllSamples(AppContext.BaseDirectory, culture, _session.Validator);
+                foreach (ScriptInfo sample in installed)
                 {
-                    LogWarning(T("Log_SampleMissing", targetDir));
-                    return;
-                }
-
-                string[] files = Directory.GetFiles(targetDir, "*.json", SearchOption.TopDirectoryOnly);
-                int count = 0;
-                foreach (string file in files)
-                {
-                    try
-                    {
-                        ScriptInfo sample = ScriptJsonSerializer.Deserialize(File.ReadAllText(file));
-                        sample.Id = Guid.NewGuid().ToString("N");
-                        sample.Location = ScriptStoragePaths.GetScriptLibraryPath();
-                        ScriptModelContextService.Normalize(sample);
-                        var validation = _session.ValidateForSave(sample);
-                        if (!validation.Success) continue;
-                        ScriptHelper.SaveToJson(sample);
-                        _scriptTreeEditService.AddOrSelectScript(TvScripts, sample);
-                        count++;
-                    }
-                    catch
-                    {
-                        // Continue importing remaining files
-                    }
+                    _scriptTreeEditService.AddOrSelectScript(TvScripts, sample);
                 }
 
                 string msg = culture == "en-US"
-                    ? $"Successfully loaded {count} English samples."
-                    : $"成功载入 {count} 个中文案例。";
+                    ? $"Successfully loaded {installed.Count} English samples."
+                    : $"成功载入 {installed.Count} 个中文案例。";
                 AppendLog("INFO", msg);
             }
             catch (Exception ex)

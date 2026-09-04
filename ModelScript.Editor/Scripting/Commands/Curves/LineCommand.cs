@@ -1,9 +1,9 @@
 ﻿namespace ModelScript.Scripting.Commands.Curves
 {
     /// <summary>
-    /// Base class for 2D line-based commands.
+    /// Base class for planar curve commands that can participate in path/profile references.
     /// </summary>
-    public abstract class LineCommand : PlanarCommand
+    public abstract class LineCommand : PlanarCommand, ICurveCommand
     {
     }
 }

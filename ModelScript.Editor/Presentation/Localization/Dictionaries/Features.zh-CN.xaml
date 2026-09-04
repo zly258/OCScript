@@ -46,7 +46,7 @@
 
     <sys:String x:Key="Help_TreeFunctions">函数</sys:String>
     <sys:String x:Key="Help_TreeCommands">命令</sys:String>
-    <sys:String x:Key="Help_PropertiesBelow">具体参数见下方；带 fx 图标的参数支持直接输入表达式。</sys:String>
+    <sys:String x:Key="Help_PropertiesBelow">具体参数见下方；支持表达式的参数可直接输入表达式。</sys:String>
 
     <sys:String x:Key="Graphics_UnsupportedTransform">不支持的变换：{0}</sys:String>
     <sys:String x:Key="Occt_OperationFillet">圆角</sys:String>

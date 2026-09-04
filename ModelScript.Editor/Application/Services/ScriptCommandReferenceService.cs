@@ -3,6 +3,7 @@ using ModelScript.Scripting.Commands.Curves;
 using ModelScript.Scripting.Commands.Groups;
 using ModelScript.Scripting.Commands.Profiles;
 using ModelScript.Scripting.Commands.Solids;
+using ModelScript.Scripting.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,8 @@ namespace ModelScript.Application.Services
     }
 
     /// <summary>
-    /// Provides command reference candidates in a unified way. The model stores Ids internally; the UI always shows name and short Id.
+    /// Provides command reference candidates and compatibility rules in one place.
+    /// The model stores stable command Ids; presentation only formats names and short Ids.
     /// </summary>
     public static class ScriptCommandReferenceService
     {
@@ -32,42 +34,11 @@ namespace ModelScript.Application.Services
                 _ => new List<BaseCommand>()
             };
 
-            IEnumerable<BaseCommand> filtered = commands.Where(x => x != null && !string.IsNullOrWhiteSpace(x.Id));
             BaseCommand current = owner as BaseCommand;
-            if (current != null)
-                filtered = filtered.Where(x => !string.Equals(x.Id, current.Id, StringComparison.OrdinalIgnoreCase));
-
-            propertyName ??= string.Empty;
-            if (owner is BooleanSolidCommand)
-            {
-                filtered = filtered.Where(x => x is SolidCommand);
-            }
-            else if (owner is LoftSolidCommand)
-            {
-                filtered = filtered.Where(x => x is ShapeCommand || x is LineCommand);
-            }
-            else if (owner is SweepSolidCommand && propertyName == nameof(SweepSolidCommand.PathId))
-            {
-                filtered = filtered.Where(x => x is LineCommand);
-            }
-            else if (owner is SweepSolidCommand && propertyName == nameof(SweepSolidCommand.ProfileId))
-            {
-                filtered = filtered.Where(x => x is ShapeCommand || x is LineCommand);
-            }
-            else if (owner is ExtrudeSolidCommand || owner is RevolutionSolidCommand)
-            {
-                filtered = filtered.Where(x => x is ShapeCommand || x is LineCommand);
-            }
-            else if (owner is ComboShapeCommand)
-            {
-                filtered = filtered.Where(x => x is LineCommand);
-            }
-            else if (owner is GroupCommand)
-            {
-                // all commands except self
-            }
-
-            return filtered
+            return commands
+                .Where(x => x != null && !string.IsNullOrWhiteSpace(x.Id))
+                .Where(x => current == null || !string.Equals(x.Id, current.Id, StringComparison.OrdinalIgnoreCase))
+                .Where(x => IsCompatible(owner, propertyName, x))
                 .OrderBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ThenBy(x => x.Id, StringComparer.OrdinalIgnoreCase)
                 .Select(x => new CommandReferenceOption
@@ -77,6 +48,39 @@ namespace ModelScript.Application.Services
                     TypeName = x.GetType().Name.EndsWith("Command", StringComparison.Ordinal) ? x.GetType().Name[..^"Command".Length] : x.GetType().Name
                 })
                 .ToList();
+        }
+
+        public static bool IsCompatible(object owner, string propertyName, BaseCommand candidate)
+        {
+            if (owner == null || candidate == null)
+                return false;
+
+            propertyName ??= string.Empty;
+            return owner switch
+            {
+                BooleanSolidCommand => candidate is SolidCommand,
+                OffsetSolidCommand when propertyName == nameof(OffsetSolidCommand.TargetId) => candidate is SolidCommand,
+                LoftSolidCommand => candidate is ShapeCommand || candidate is LineCommand,
+                SweepSolidCommand when propertyName == nameof(SweepSolidCommand.PathId) => candidate is ICurveCommand,
+                SweepSolidCommand when propertyName == nameof(SweepSolidCommand.ProfileId) => candidate is ShapeCommand || candidate is LineCommand,
+                ExtrudeSolidCommand => candidate is ShapeCommand || candidate is LineCommand,
+                RevolutionSolidCommand => candidate is ShapeCommand || candidate is LineCommand,
+                ComboShapeCommand => candidate is LineCommand,
+                GroupCommand => true,
+                _ => true
+            };
+        }
+
+        public static IReadOnlyList<string> GetReferencedCommandIds(BaseCommand command) =>
+            ScriptSerializationContract.GetCommandReferenceIds(command).ToList();
+
+        public static BaseCommand FindReferencedCommand(object owner, string id)
+        {
+            if (owner is not BaseCommand command || string.IsNullOrWhiteSpace(id))
+                return null;
+
+            return (command.InputCommands ?? new List<BaseCommand>())
+                .FirstOrDefault(x => x != null && string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
         public static string GetDisplayText(object owner, string propertyName, string id)

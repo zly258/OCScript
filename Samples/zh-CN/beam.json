@@ -1,57 +1,48 @@
 {
   "schemaVersion": 8,
-  "id": "b0030000000000000000000000000001",
-  "name": "框架结构梁",
+  "id": "a0030000000000000000000000000000",
+  "name": "矩形结构梁",
   "group": "建筑构件",
   "originName": null,
   "parameters": [
-    { "name": "Span", "type": "double", "defaultValue": "4500", "group": "梁身尺寸", "description": "框架梁净跨度 (mm)" },
-    { "name": "BeamW", "type": "double", "defaultValue": "350", "group": "梁身尺寸", "description": "梁截面宽度 (mm)" },
-    { "name": "BeamH", "type": "double", "defaultValue": "650", "group": "梁身尺寸", "description": "梁截面高度 (mm)" },
-    { "name": "PierW", "type": "double", "defaultValue": "500", "group": "支座尺寸", "description": "支座立柱截面边长 (mm)" },
-    { "name": "PierH", "type": "double", "defaultValue": "1200", "group": "支座尺寸", "description": "支座立柱下延高度 (mm)" }
+    {
+      "name": "Length",
+      "type": "double",
+      "defaultValue": "5000",
+      "group": "尺寸",
+      "description": "梁长度 (mm)"
+    },
+    {
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "300",
+      "group": "尺寸",
+      "description": "梁宽度 (mm)"
+    },
+    {
+      "name": "Height",
+      "type": "double",
+      "defaultValue": "600",
+      "group": "尺寸",
+      "description": "梁高度 (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Pier1X", "type": "double", "expression": "-PierW" },
-    { "name": "Pier2X", "type": "double", "expression": "Span" },
-    { "name": "PierY", "type": "double", "expression": "(BeamW-PierW)/2" },
-    { "name": "PierZ", "type": "double", "expression": "-PierH" },
-    { "name": "PierTotalH", "type": "double", "expression": "PierH+BeamH" }
-  ],
+  "expressions": [],
   "commands": [
     {
       "id": "c0030000000000000000000000000001",
       "type": "box-solid",
-      "name": "主框架梁",
-      "appearance": { "color": "#8E99A2" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "Span", "width": "BeamW", "height": "BeamH" }
-    },
-    {
-      "id": "c0030000000000000000000000000002",
-      "type": "box-solid",
-      "name": "左端支座柱段",
-      "appearance": { "color": "#6F7880" },
-      "values": { "originX": "Pier1X", "originY": "PierY", "originZ": "PierZ", "length": "PierW", "width": "PierW", "height": "PierTotalH" }
-    },
-    {
-      "id": "c0030000000000000000000000000003",
-      "type": "box-solid",
-      "name": "右端支座柱段",
-      "appearance": { "color": "#6F7880" },
-      "values": { "originX": "Pier2X", "originY": "PierY", "originZ": "PierZ", "length": "PierW", "width": "PierW", "height": "PierTotalH" }
-    },
-    {
-      "id": "c0030000000000000000000000000004",
-      "type": "group",
-      "name": "梁柱体系组合",
-      "appearance": { "color": "#8E99A2" },
-      "references": {
-        "commandIds": [
-          "c0030000000000000000000000000001",
-          "c0030000000000000000000000000002",
-          "c0030000000000000000000000000003"
-        ]
+      "name": "结构梁",
+      "appearance": {
+        "color": "#8F9AA3"
+      },
+      "values": {
+        "originX": "-Length/2",
+        "originY": "-Width/2",
+        "originZ": "0",
+        "length": "Length",
+        "width": "Width",
+        "height": "Height"
       }
     }
   ],

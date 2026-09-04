@@ -1,75 +1,127 @@
 {
   "schemaVersion": 8,
-  "id": "b0140000000000000000000000000001",
+  "id": "a00e0000000000000000000000000000",
   "name": "Pressure Gauge",
-  "group": "Piping",
+  "group": "Piping & Equipment",
   "originName": null,
   "parameters": [
-    { "name": "DialR", "type": "double", "defaultValue": "50", "group": "Dial Dimensions", "description": "Gauge dial outer radius (mm)" },
-    { "name": "DialT", "type": "double", "defaultValue": "30", "group": "Dial Dimensions", "description": "Gauge casing depth/thickness (mm)" },
-    { "name": "StemR", "type": "double", "defaultValue": "8", "group": "Connection", "description": "Threaded stem outer radius (mm)" },
-    { "name": "StemL", "type": "double", "defaultValue": "35", "group": "Connection", "description": "Threaded stem length (mm)" },
-    { "name": "NutR", "type": "double", "defaultValue": "15", "group": "Connection", "description": "Hex wrench nut boss radius (mm)" },
-    { "name": "NutH", "type": "double", "defaultValue": "16", "group": "Connection", "description": "Hex wrench nut boss height (mm)" },
-    { "name": "BezelT", "type": "double", "defaultValue": "6", "group": "Face Details", "description": "Front bezel rim thickness (mm)" },
-    { "name": "FaceR", "type": "double", "defaultValue": "44", "group": "Face Details", "description": "Dial scale window radius (mm)" }
+    {
+      "name": "DialR",
+      "type": "double",
+      "defaultValue": "60",
+      "group": "Gauge",
+      "description": "Dial radius (mm)"
+    },
+    {
+      "name": "DialT",
+      "type": "double",
+      "defaultValue": "28",
+      "group": "Gauge",
+      "description": "Case thickness (mm)"
+    },
+    {
+      "name": "StemR",
+      "type": "double",
+      "defaultValue": "8",
+      "group": "Connection",
+      "description": "Process connection radius (mm)"
+    },
+    {
+      "name": "StemL",
+      "type": "double",
+      "defaultValue": "55",
+      "group": "Connection",
+      "description": "Process connection length (mm)"
+    }
   ],
-  "expressions": [
-    { "name": "Zero", "type": "double", "expression": "0" },
-    { "name": "Angle90", "type": "degree", "expression": "90" },
-    { "name": "NutZ", "type": "double", "expression": "StemL" },
-    { "name": "StemTopZ", "type": "double", "expression": "StemL+NutH" },
-    { "name": "DialCenterZ", "type": "double", "expression": "StemTopZ+DialR" },
-    { "name": "FaceY", "type": "double", "expression": "DialT-BezelT" }
-  ],
+  "expressions": [],
   "commands": [
     {
-      "id": "c0140000000000000000000000000001",
+      "id": "c00e0000000000000000000000000001",
       "type": "cylinder-solid",
-      "name": "Bottom Threaded Stem",
-      "appearance": { "color": "#C49A45" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "StemR", "height": "StemL" }
+      "name": "Process Connection",
+      "appearance": {
+        "color": "#B79A55"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "radius": "StemR",
+        "height": "StemL"
+      }
     },
     {
-      "id": "c0140000000000000000000000000002",
+      "id": "c00e0000000000000000000000000002",
       "type": "cylinder-solid",
-      "name": "Hex Wrench Nut Boss",
-      "appearance": { "color": "#C49A45" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "NutZ", "radius": "NutR", "height": "NutH" }
-    },
-    {
-      "id": "c0140000000000000000000000000003",
-      "type": "cylinder-solid",
-      "name": "Dial Casing Body",
-      "appearance": { "color": "#2C343D" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "DialR", "height": "DialT" },
+      "name": "Gauge Case",
+      "appearance": {
+        "color": "#3F4B54"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "StemL+DialR",
+        "radius": "DialR",
+        "height": "DialT"
+      },
       "transforms": [
-        { "type": "rotate", "name": "Face Forward", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "-Angle90", "vecY": "Zero", "vecZ": "Zero" } },
-        { "type": "move", "name": "Move to Dial Center", "values": { "vecX": "Zero", "vecY": "Zero", "vecZ": "DialCenterZ" } }
+        {
+          "type": "rotate",
+          "name": "Face Vertical",
+          "values": {
+            "baseX": "0",
+            "baseY": "0",
+            "baseZ": "StemL+DialR",
+            "vecX": "-90",
+            "vecY": "0",
+            "vecZ": "0"
+          }
+        }
       ]
     },
     {
-      "id": "c0140000000000000000000000000004",
+      "id": "c00e0000000000000000000000000003",
       "type": "cylinder-solid",
-      "name": "Dial Scale Face",
-      "appearance": { "color": "#F0F2F5" },
-      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "FaceR", "height": "BezelT" },
+      "name": "Dial Face",
+      "appearance": {
+        "color": "#E8ECEF"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "DialT",
+        "originZ": "StemL+DialR",
+        "radius": "DialR*0.88",
+        "height": "4"
+      },
       "transforms": [
-        { "type": "rotate", "name": "Face Forward", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "-Angle90", "vecY": "Zero", "vecZ": "Zero" } },
-        { "type": "move", "name": "Position Face", "values": { "vecX": "Zero", "vecY": "FaceY", "vecZ": "DialCenterZ" } }
+        {
+          "type": "rotate",
+          "name": "Face Vertical",
+          "values": {
+            "baseX": "0",
+            "baseY": "DialT",
+            "baseZ": "StemL+DialR",
+            "vecX": "-90",
+            "vecY": "0",
+            "vecZ": "0"
+          }
+        }
       ]
     },
     {
-      "id": "c0140000000000000000000000000005",
+      "id": "c00e0000000000000000000000000004",
       "type": "group",
       "name": "Pressure Gauge Assembly",
-      "appearance": { "color": "#2C343D" },
+      "appearance": {
+        "color": "#3F4B54"
+      },
+      "values": {},
       "references": {
         "commandIds": [
-          "c0140000000000000000000000000001",
-          "c0140000000000000000000000000002",
-          "c0140000000000000000000000000003",
-          "c0140000000000000000000000000004"
+          "c00e0000000000000000000000000001",
+          "c00e0000000000000000000000000002",
+          "c00e0000000000000000000000000003"
         ]
       }
     }

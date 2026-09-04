@@ -6,6 +6,7 @@
     <AssemblyName>ModelScript</AssemblyName>
     <RootNamespace>ModelScript.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\ModelScript.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\ModelScript.Editor\ModelScript.Editor.csproj" />

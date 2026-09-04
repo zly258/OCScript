@@ -1,4 +1,4 @@
-﻿using ModelScript.Application.Runtime;
+using ModelScript.Application.Runtime;
 using ModelScript.Models.Results;
 using ModelScript.Scripting.Models;
 using System;
@@ -17,6 +17,10 @@ namespace ModelScript.Application.Services
         private readonly ScriptSaveService _save;
         private readonly ScriptRunService _run;
         private readonly ScriptValueRuntimeService _values;
+
+        public ScriptValidator Validator => _validator;
+        public ScriptHistoryService History { get; } = new();
+        public ScriptSampleService Samples { get; } = new();
 
         public ScriptEditorSession(IScriptExecutionRuntime runtime)
         {

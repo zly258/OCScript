@@ -5,7 +5,7 @@ using System.ComponentModel;
 namespace ModelScript.Scripting.Commands.Curves
 {
     [LocalizedDescription("Description_HelixCurveCommand")]
-    public sealed class HelixCurveCommand : BaseCommand
+    public sealed class HelixCurveCommand : BaseCommand, ICurveCommand
     {
         [TypeConverter(typeof(ValueReferenceTypeConverter))]
         [LocalizedDisplayName("DisplayName_OriginX"), LocalizedCategory("Category_Placement")]

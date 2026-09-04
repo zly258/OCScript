@@ -16,7 +16,6 @@ namespace ModelScript.Scripting.Factories
             Func<TBase> factory,
             CommandCategory category,
             string displayNameKey,
-            string iconKey = null,
             int order = 0)
         {
             if (string.IsNullOrWhiteSpace(typeId))
@@ -32,7 +31,6 @@ namespace ModelScript.Scripting.Factories
             TypeId = typeId;
             Category = category;
             DisplayNameKey = displayNameKey;
-            IconKey = iconKey;
             Order = order;
         }
 
@@ -40,7 +38,6 @@ namespace ModelScript.Scripting.Factories
         public Type Type { get; }
         public CommandCategory Category { get; }
         public string DisplayNameKey { get; }
-        public string IconKey { get; }
         public int Order { get; }
 
         public TBase Create() => _factory();

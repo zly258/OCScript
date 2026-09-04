@@ -5,7 +5,7 @@ using System.ComponentModel;
 namespace ModelScript.Scripting.Commands.Curves
 {
     [LocalizedDescription("Description_PointCommand")]
-    public sealed class PointCommand : LineCommand
+    public sealed class PointCommand : PlanarCommand
     {
         [TypeConverter(typeof(ValueReferenceTypeConverter))]
         [LocalizedDisplayName("DisplayName_CoordinateX"), LocalizedCategory("Category_Point")]

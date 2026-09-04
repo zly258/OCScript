@@ -70,11 +70,6 @@ namespace ModelScript.Scripting.Commands
         [TypeConverter(typeof(ValueReferenceTypeConverter))]
         [PropertyGridOrder(40)]
         public string IsDraw { get; set; }
-
-
-        [Browsable(false)]
-        public virtual IEnumerable<string> ReferencedCommandIds => Array.Empty<string>();
-
         [Browsable(false)]
         public List<BaseTransformCommand> Transforms { get; set; }
 

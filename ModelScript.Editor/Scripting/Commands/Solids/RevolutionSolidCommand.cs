@@ -1,8 +1,6 @@
 ﻿using ModelScript.Localization;
 using ModelScript.Scripting.Common;
 using ModelScript.Presentation.Converters;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace ModelScript.Scripting.Commands.Solids
@@ -14,16 +12,6 @@ namespace ModelScript.Scripting.Commands.Solids
         [LocalizedDisplayName("DisplayName_Face"), LocalizedCategory("Category_Revolution")]
         [PropertyGridOrder(100)]
         public string ProfileId { get; set; }
-
-        public override IEnumerable<string> ReferencedCommandIds
-        {
-            get
-            {
-                if (!string.IsNullOrWhiteSpace(ProfileId))
-                    yield return ProfileId;
-            }
-        }
-
         [TypeConverter(typeof(ValueReferenceTypeConverter))]
         [LocalizedDisplayName("DisplayName_RotationAxisX"), LocalizedCategory("Category_Revolution")]
         [PropertyGridOrder(110)]

@@ -1,51 +1,142 @@
 {
   "schemaVersion": 8,
-  "id": "438ab914ed7c0b74b24d96a662a50475",
+  "id": "a0110000000000000000000000000000",
   "name": "Spur Gear",
   "group": "Mechanical",
   "originName": null,
   "parameters": [
-    { "name": "RootR", "type": "double", "defaultValue": "180", "group": "Gear Rim", "description": "Root circle radius (mm)" },
-    { "name": "OuterR", "type": "double", "defaultValue": "235", "group": "Gear Rim", "description": "Tip/addendum circle radius (mm)" },
-    { "name": "Width", "type": "double", "defaultValue": "60", "group": "Gear Rim", "description": "Gear face width (mm)" },
-    { "name": "ToothCount", "type": "integer", "defaultValue": "20", "group": "Gear Rim", "description": "Number of gear teeth" },
-    { "name": "ToothW", "type": "double", "defaultValue": "36", "group": "Gear Rim", "description": "Tooth crest width (mm)" },
-    { "name": "HubR", "type": "double", "defaultValue": "90", "group": "Hub & Bore", "description": "Center hub outer radius (mm)" },
-    { "name": "HubExtra", "type": "double", "defaultValue": "35", "group": "Hub & Bore", "description": "Hub axial extension width (mm)" },
-    { "name": "HoleR", "type": "double", "defaultValue": "48", "group": "Hub & Bore", "description": "Shaft bore radius (mm)" },
-    { "name": "KeyW", "type": "double", "defaultValue": "22", "group": "Hub & Bore", "description": "Keyway slot width (mm)" },
-    { "name": "KeyH", "type": "double", "defaultValue": "18", "group": "Hub & Bore", "description": "Keyway slot depth (mm)" }
-  ],
-  "expressions": [
-    { "name": "Zero", "expression": "0", "type": "double" },
-    { "name": "FullAngle", "expression": "360", "type": "degree" },
-    { "name": "ToothL", "expression": "OuterR-RootR+8", "type": "double" },
-    { "name": "ToothX", "expression": "RootR-4", "type": "double" },
-    { "name": "ToothY", "expression": "-ToothW/2", "type": "double" },
-    { "name": "HubZ", "expression": "-HubExtra/2", "type": "double" },
-    { "name": "HubH", "expression": "Width+HubExtra", "type": "double" },
-    { "name": "HoleZ", "expression": "HubZ-2", "type": "double" },
-    { "name": "HoleH", "expression": "HubH+4", "type": "double" },
-    { "name": "KeyX", "expression": "HoleR-KeyH/2", "type": "double" },
-    { "name": "KeyY", "expression": "-KeyW/2", "type": "double" }
-  ],
-  "commands": [
-    { "id": "ef31062fb1298344b770587d05945c2a", "type": "cylinder-solid", "name": "Root Circle Blank", "appearance": { "color": "#9B7C55" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "RootR", "height": "Width" } },
     {
-      "id": "2c33d4d1f6889acfe21559d67d2c99cd",
-      "type": "box-solid",
-      "name": "Single Tooth Blank",
-      "appearance": { "color": "#B68C56" },
-      "values": { "originX": "ToothX", "originY": "ToothY", "originZ": "Zero", "length": "ToothL", "width": "ToothW", "height": "Width" },
-      "transforms": [{ "type": "circle-array", "name": "Circular Tooth Array", "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "axis": "z", "angle": "FullAngle", "arrayNumber": "ToothCount" } }]
+      "name": "RootR",
+      "type": "double",
+      "defaultValue": "180",
+      "group": "Gear",
+      "description": "Root radius (mm)"
     },
-    { "id": "2d24ac22769253800179da64305bde6e", "type": "boolean-solid", "name": "Outer Rim Union", "appearance": { "color": "#A98356" }, "values": { "booleanType": "union" }, "references": { "targetId": "ef31062fb1298344b770587d05945c2a", "toolIds": ["2c33d4d1f6889acfe21559d67d2c99cd"] } },
-    { "id": "89370a039166be315c5a3c6ab67826da", "type": "cylinder-solid", "name": "Hub Boss", "appearance": { "color": "#A98356" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "HubZ", "radius": "HubR", "height": "HubH" } },
-    { "id": "1c75dedf1f32315d0c32be8beba2e530", "type": "boolean-solid", "name": "Gear Blank Assembly", "appearance": { "color": "#A98356" }, "values": { "booleanType": "union" }, "references": { "targetId": "2d24ac22769253800179da64305bde6e", "toolIds": ["89370a039166be315c5a3c6ab67826da"] } },
-    { "id": "ec9a7fb3675d9f5306b2f26fe6aa7082", "type": "cylinder-solid", "name": "Shaft Hole Cutter", "appearance": { "color": "#CDD2D6" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "HoleZ", "radius": "HoleR", "height": "HoleH" } },
-    { "id": "f50ded949fab248fc250c75273c38f40", "type": "box-solid", "name": "Keyway Cutter", "appearance": { "color": "#CDD2D6" }, "values": { "originX": "KeyX", "originY": "KeyY", "originZ": "HoleZ", "length": "KeyH", "width": "KeyW", "height": "HoleH" } },
-    { "id": "ce41706ec3c158f1fc38385aaaa520bf", "type": "boolean-solid", "name": "Bore Hole Cut", "appearance": { "color": "#A98356" }, "values": { "booleanType": "subtract" }, "references": { "targetId": "1c75dedf1f32315d0c32be8beba2e530", "toolIds": ["ec9a7fb3675d9f5306b2f26fe6aa7082"] } },
-    { "id": "4d5bc9f56c7b0357a15ef1fcb91eb04e", "type": "boolean-solid", "name": "Final Spur Gear", "appearance": { "color": "#A98356" }, "values": { "booleanType": "subtract" }, "references": { "targetId": "ce41706ec3c158f1fc38385aaaa520bf", "toolIds": ["f50ded949fab248fc250c75273c38f40"] } }
+    {
+      "name": "OuterR",
+      "type": "double",
+      "defaultValue": "220",
+      "group": "Gear",
+      "description": "Outside radius (mm)"
+    },
+    {
+      "name": "Width",
+      "type": "double",
+      "defaultValue": "60",
+      "group": "Gear",
+      "description": "Face width (mm)"
+    },
+    {
+      "name": "Teeth",
+      "type": "integer",
+      "defaultValue": "20",
+      "group": "Gear",
+      "description": "Tooth count"
+    },
+    {
+      "name": "HoleR",
+      "type": "double",
+      "defaultValue": "50",
+      "group": "Gear",
+      "description": "Bore radius (mm)"
+    }
+  ],
+  "expressions": [],
+  "commands": [
+    {
+      "id": "c0110000000000000000000000000001",
+      "type": "cylinder-solid",
+      "name": "Root Disc",
+      "appearance": {
+        "color": "#A58457"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "0",
+        "radius": "RootR",
+        "height": "Width"
+      }
+    },
+    {
+      "id": "c0110000000000000000000000000002",
+      "type": "box-solid",
+      "name": "Single Tooth",
+      "appearance": {
+        "color": "#B58E58"
+      },
+      "values": {
+        "originX": "RootR-4",
+        "originY": "-18",
+        "originZ": "0",
+        "length": "OuterR-RootR+4",
+        "width": "36",
+        "height": "Width"
+      },
+      "transforms": [
+        {
+          "type": "circle-array",
+          "name": "Circular Tooth Array",
+          "values": {
+            "originX": "0",
+            "originY": "0",
+            "originZ": "0",
+            "axis": "z",
+            "angle": "360",
+            "arrayNumber": "Teeth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c0110000000000000000000000000003",
+      "type": "boolean-solid",
+      "name": "Gear Blank",
+      "appearance": {
+        "color": "#A58457"
+      },
+      "values": {
+        "booleanType": "union"
+      },
+      "references": {
+        "targetId": "c0110000000000000000000000000001",
+        "toolIds": [
+          "c0110000000000000000000000000002"
+        ]
+      }
+    },
+    {
+      "id": "c0110000000000000000000000000004",
+      "type": "cylinder-solid",
+      "name": "Bore",
+      "appearance": {
+        "color": "#D5D9DC"
+      },
+      "values": {
+        "originX": "0",
+        "originY": "0",
+        "originZ": "-2",
+        "radius": "HoleR",
+        "height": "Width+4"
+      }
+    },
+    {
+      "id": "c0110000000000000000000000000005",
+      "type": "boolean-solid",
+      "name": "Spur Gear",
+      "appearance": {
+        "color": "#A58457"
+      },
+      "values": {
+        "booleanType": "subtract"
+      },
+      "references": {
+        "targetId": "c0110000000000000000000000000003",
+        "toolIds": [
+          "c0110000000000000000000000000004"
+        ]
+      }
+    }
   ],
   "placementPoints": []
 }
