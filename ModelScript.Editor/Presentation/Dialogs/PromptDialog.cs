@@ -20,8 +20,11 @@ namespace ModelScript.Presentation.Dialogs
             ResizeMode = ResizeMode.NoResize;
             Owner = owner;
             SnapsToDevicePixels = true;
+            SetResourceReference(BackgroundProperty, "BrushWindowBackground");
+            SetResourceReference(FontFamilyProperty, "AppFontFamily");
+            FontSize = 13;
 
-            Grid grid = new Grid { Margin = new Thickness(14) };
+            Grid grid = new Grid { Margin = new Thickness(18, 16, 18, 16) };
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -42,13 +45,12 @@ namespace ModelScript.Presentation.Dialogs
             StackPanel buttons = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                Margin = new Thickness(0, 16, 0, 0)
+                HorizontalAlignment = HorizontalAlignment.Right
             };
             Button ok = new Button
             {
                 Content = string.IsNullOrWhiteSpace(okText) ? "OK" : okText,
-                MinWidth = 76,
+                MinWidth = 80,
                 Height = 28,
                 Margin = new Thickness(8, 0, 0, 0),
                 IsDefault = true
@@ -56,7 +58,7 @@ namespace ModelScript.Presentation.Dialogs
             Button cancel = new Button
             {
                 Content = string.IsNullOrWhiteSpace(cancelText) ? "Cancel" : cancelText,
-                MinWidth = 76,
+                MinWidth = 80,
                 Height = 28,
                 Margin = new Thickness(8, 0, 0, 0),
                 IsCancel = true
@@ -66,11 +68,20 @@ namespace ModelScript.Presentation.Dialogs
             buttons.Children.Add(ok);
             buttons.Children.Add(cancel);
 
+            Border buttonBar = new Border
+            {
+                Margin = new Thickness(0, 16, 0, 0),
+                Padding = new Thickness(0, 12, 0, 0),
+                BorderThickness = new Thickness(0, 1, 0, 0)
+            };
+            buttonBar.SetResourceReference(Border.BorderBrushProperty, "BrushDivider");
+            buttonBar.Child = buttons;
+
             Grid.SetRow(_inputBox, 1);
-            Grid.SetRow(buttons, 2);
+            Grid.SetRow(buttonBar, 2);
             grid.Children.Add(label);
             grid.Children.Add(_inputBox);
-            grid.Children.Add(buttons);
+            grid.Children.Add(buttonBar);
             Content = grid;
 
             Loaded += delegate { _inputBox.Focus(); _inputBox.SelectAll(); };

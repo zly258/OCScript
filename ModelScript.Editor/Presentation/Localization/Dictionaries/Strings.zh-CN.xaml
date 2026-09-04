@@ -308,8 +308,11 @@
     <sys:String x:Key="Log_CopyAll">复制全部</sys:String>
     <sys:String x:Key="Log_Clear">清空日志</sys:String>
     <sys:String x:Key="Ribbon_Group_Run">运行</sys:String>
+    <sys:String x:Key="Ribbon_Group_History">撤销重做</sys:String>
     <sys:String x:Key="Button_OpenScript">打开脚本</sys:String>
     <sys:String x:Key="Button_LiveRefresh">实时预览</sys:String>
+    <sys:String x:Key="Button_Undo">撤销</sys:String>
+    <sys:String x:Key="Button_Redo">重做</sys:String>
     <sys:String x:Key="Button_Examples">示例</sys:String>
     <sys:String x:Key="Dialog_NewParameter">新建参数</sys:String>
     <sys:String x:Key="Message_OcctNotLoaded">OCCT 建模内核未加载。</sys:String>

@@ -31,6 +31,8 @@ namespace ModelScript.Presentation.Windows
             BtnOpenScriptMenu.Click += (s, e) => OpenSelectedScript();
             BtnLiveRefresh.Checked += (s, e) => QueueLiveRefresh();
             BtnLiveRefresh.Unchecked += (s, e) => _liveRefreshTimer.Stop();
+            BtnUndo.Click += (s, e) => UndoEditorChange();
+            BtnRedo.Click += (s, e) => RedoEditorChange();
             InitializePreviewMode();
             BtnRibbonParameter.Click += (s, e) => AddParameter();
             BtnRibbonExpression.Click += (s, e) => AddExpression();

@@ -53,66 +53,20 @@
                 </ribbon:RibbonApplicationButton>
             </ribbon:Ribbon.ApplicationButton>
 
-            <ribbon:RibbonTab x:Name="RibbonTabHome" Header="{DynamicResource Ribbon_Tab_Home}">
+            <ribbon:RibbonTab x:Name="RibbonTabModeling" Header="{DynamicResource Ribbon_Tab_Modeling}">
                 <ribbon:RibbonGroupHost>
                     <ribbon:RibbonGroup x:Name="RibbonGroupRun" Header="{DynamicResource Ribbon_Group_Run}">
                         <ribbon:RibbonButton x:Name="BtnRun" Header="{DynamicResource Button_Run}"/>
                         <ribbon:RibbonToggleButton x:Name="BtnLiveRefresh" Header="{DynamicResource Button_LiveRefresh}"/>
                     </ribbon:RibbonGroup>
+                    <ribbon:RibbonGroup x:Name="RibbonGroupHistory" Header="{DynamicResource Ribbon_Group_History}">
+                        <ribbon:RibbonButton x:Name="BtnUndo" Header="{DynamicResource Button_Undo}"/>
+                        <ribbon:RibbonButton x:Name="BtnRedo" Header="{DynamicResource Button_Redo}"/>
+                    </ribbon:RibbonGroup>
                     <ribbon:RibbonGroup x:Name="RibbonGroupParametric" Header="{DynamicResource Ribbon_Group_Parameters}">
                         <ribbon:RibbonButton x:Name="BtnRibbonParameter" Header="{DynamicResource Menu_Parameter}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonExpression" Header="{DynamicResource Menu_Expression}"/>
                     </ribbon:RibbonGroup>
-                    <ribbon:RibbonGroup x:Name="RibbonGroupExamples" Header="{DynamicResource Ribbon_Group_Examples}">
-                        <ribbon:RibbonButton x:Name="BtnSamples" Header="{DynamicResource Button_Examples}">
-                            <ribbon:RibbonButton.ContextMenu>
-                                <ContextMenu x:Name="SamplesMenu">
-                                    <MenuItem x:Name="MenuCategoryArch" Header="{DynamicResource Category_Architecture}">
-                                        <MenuItem x:Name="MenuSampleWall" Header="{DynamicResource Sample_Wall}"/>
-                                        <MenuItem x:Name="MenuSampleColumn" Header="{DynamicResource Sample_Column}"/>
-                                        <MenuItem x:Name="MenuSampleBeam" Header="{DynamicResource Sample_Beam}"/>
-                                        <MenuItem x:Name="MenuSampleSlab" Header="{DynamicResource Sample_Slab}"/>
-                                        <MenuItem x:Name="MenuSampleStaircase" Header="{DynamicResource Sample_Staircase}"/>
-                                        <MenuItem x:Name="MenuSampleDoor" Header="{DynamicResource Sample_Door}"/>
-                                        <MenuItem x:Name="MenuSampleWindow" Header="{DynamicResource Sample_Window}"/>
-                                    </MenuItem>
-                                    <MenuItem x:Name="MenuCategoryPiping" Header="{DynamicResource Category_Piping}">
-                                        <MenuItem x:Name="MenuSamplePipe" Header="{DynamicResource Sample_Pipe}"/>
-                                        <MenuItem x:Name="MenuSampleFlange" Header="{DynamicResource Sample_Flange}"/>
-                                        <MenuItem x:Name="MenuSampleElbow" Header="{DynamicResource Sample_Elbow}"/>
-                                        <MenuItem x:Name="MenuSampleTee" Header="{DynamicResource Sample_Tee}"/>
-                                        <MenuItem x:Name="MenuSampleCross" Header="{DynamicResource Sample_Cross}"/>
-                                        <MenuItem x:Name="MenuSampleValve" Header="{DynamicResource Sample_Valve}"/>
-                                        <MenuItem x:Name="MenuSampleInstrument" Header="{DynamicResource Sample_Instrument}"/>
-                                        <MenuItem x:Name="MenuSampleVessel" Header="{DynamicResource Sample_Vessel}"/>
-                                        <MenuItem x:Name="MenuSamplePump" Header="{DynamicResource Sample_Pump}"/>
-                                    </MenuItem>
-                                    <MenuItem x:Name="MenuCategoryMechanical" Header="{DynamicResource Category_Mechanical}">
-                                        <MenuItem x:Name="MenuSampleGear" Header="{DynamicResource Sample_Gear}"/>
-                                    </MenuItem>
-                                    <MenuItem x:Name="MenuCategoryShowcase" Header="{DynamicResource Category_Showcase}">
-                                        <MenuItem x:Name="MenuSampleAllCommands" Header="{DynamicResource Sample_AllCommands}"/>
-                                    </MenuItem>
-                                    <Separator/>
-                                    <MenuItem x:Name="MenuSamplesZh" Header="{DynamicResource Menu_SamplesChinese}">
-                                        <MenuItem x:Name="MenuInstallAllZh" Header="{DynamicResource Menu_InstallAllChinese}"/>
-                                    </MenuItem>
-                                    <MenuItem x:Name="MenuSamplesEn" Header="{DynamicResource Menu_SamplesEnglish}">
-                                        <MenuItem x:Name="MenuInstallAllEn" Header="{DynamicResource Menu_InstallAllEnglish}"/>
-                                    </MenuItem>
-                                </ContextMenu>
-                            </ribbon:RibbonButton.ContextMenu>
-                        </ribbon:RibbonButton>
-                    </ribbon:RibbonGroup>
-                    <ribbon:RibbonGroup x:Name="RibbonGroupSettings" Header="{DynamicResource Ribbon_Group_Settings}">
-                        <ribbon:RibbonButton x:Name="BtnLanguageZhCn" Header="{DynamicResource Language_Chinese}"/>
-                        <ribbon:RibbonButton x:Name="BtnLanguageEnUs" Header="{DynamicResource Language_English}"/>
-                    </ribbon:RibbonGroup>
-                </ribbon:RibbonGroupHost>
-            </ribbon:RibbonTab>
-
-            <ribbon:RibbonTab x:Name="RibbonTabModeling" Header="{DynamicResource Ribbon_Tab_Modeling}">
-                <ribbon:RibbonGroupHost>
                     <ribbon:RibbonGroup x:Name="RibbonGroupGeometry" Header="{DynamicResource Ribbon_Group_Geometry}">
                         <ribbon:RibbonButton x:Name="BtnRibbonPoint" Header="{DynamicResource Menu_Point}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonLine" Header="{DynamicResource Menu_LineString}"/>
@@ -158,6 +112,51 @@
                         <ribbon:RibbonButton x:Name="BtnRibbonRectArray" Header="{DynamicResource Menu_RectangleArray}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonCircleArray" Header="{DynamicResource Menu_CircleArray}"/>
                         <ribbon:RibbonButton x:Name="BtnRibbonDiscreteArray" Header="{DynamicResource Menu_DiscreteArray}"/>
+                    </ribbon:RibbonGroup>
+                    <ribbon:RibbonGroup x:Name="RibbonGroupExamples" Header="{DynamicResource Ribbon_Group_Examples}">
+                        <ribbon:RibbonButton x:Name="BtnSamples" Header="{DynamicResource Button_Examples}">
+                            <ribbon:RibbonButton.ContextMenu>
+                                <ContextMenu x:Name="SamplesMenu">
+                                    <MenuItem x:Name="MenuCategoryArch" Header="{DynamicResource Category_Architecture}">
+                                        <MenuItem x:Name="MenuSampleWall" Header="{DynamicResource Sample_Wall}"/>
+                                        <MenuItem x:Name="MenuSampleColumn" Header="{DynamicResource Sample_Column}"/>
+                                        <MenuItem x:Name="MenuSampleBeam" Header="{DynamicResource Sample_Beam}"/>
+                                        <MenuItem x:Name="MenuSampleSlab" Header="{DynamicResource Sample_Slab}"/>
+                                        <MenuItem x:Name="MenuSampleStaircase" Header="{DynamicResource Sample_Staircase}"/>
+                                        <MenuItem x:Name="MenuSampleDoor" Header="{DynamicResource Sample_Door}"/>
+                                        <MenuItem x:Name="MenuSampleWindow" Header="{DynamicResource Sample_Window}"/>
+                                    </MenuItem>
+                                    <MenuItem x:Name="MenuCategoryPiping" Header="{DynamicResource Category_Piping}">
+                                        <MenuItem x:Name="MenuSamplePipe" Header="{DynamicResource Sample_Pipe}"/>
+                                        <MenuItem x:Name="MenuSampleFlange" Header="{DynamicResource Sample_Flange}"/>
+                                        <MenuItem x:Name="MenuSampleElbow" Header="{DynamicResource Sample_Elbow}"/>
+                                        <MenuItem x:Name="MenuSampleTee" Header="{DynamicResource Sample_Tee}"/>
+                                        <MenuItem x:Name="MenuSampleCross" Header="{DynamicResource Sample_Cross}"/>
+                                        <MenuItem x:Name="MenuSampleValve" Header="{DynamicResource Sample_Valve}"/>
+                                        <MenuItem x:Name="MenuSampleInstrument" Header="{DynamicResource Sample_Instrument}"/>
+                                        <MenuItem x:Name="MenuSampleVessel" Header="{DynamicResource Sample_Vessel}"/>
+                                        <MenuItem x:Name="MenuSamplePump" Header="{DynamicResource Sample_Pump}"/>
+                                    </MenuItem>
+                                    <MenuItem x:Name="MenuCategoryMechanical" Header="{DynamicResource Category_Mechanical}">
+                                        <MenuItem x:Name="MenuSampleGear" Header="{DynamicResource Sample_Gear}"/>
+                                    </MenuItem>
+                                    <MenuItem x:Name="MenuCategoryShowcase" Header="{DynamicResource Category_Showcase}">
+                                        <MenuItem x:Name="MenuSampleAllCommands" Header="{DynamicResource Sample_AllCommands}"/>
+                                    </MenuItem>
+                                    <Separator/>
+                                    <MenuItem x:Name="MenuSamplesZh" Header="{DynamicResource Menu_SamplesChinese}">
+                                        <MenuItem x:Name="MenuInstallAllZh" Header="{DynamicResource Menu_InstallAllChinese}"/>
+                                    </MenuItem>
+                                    <MenuItem x:Name="MenuSamplesEn" Header="{DynamicResource Menu_SamplesEnglish}">
+                                        <MenuItem x:Name="MenuInstallAllEn" Header="{DynamicResource Menu_InstallAllEnglish}"/>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </ribbon:RibbonButton.ContextMenu>
+                        </ribbon:RibbonButton>
+                    </ribbon:RibbonGroup>
+                    <ribbon:RibbonGroup x:Name="RibbonGroupSettings" Header="{DynamicResource Ribbon_Group_Settings}">
+                        <ribbon:RibbonButton x:Name="BtnLanguageZhCn" Header="{DynamicResource Language_Chinese}"/>
+                        <ribbon:RibbonButton x:Name="BtnLanguageEnUs" Header="{DynamicResource Language_English}"/>
                     </ribbon:RibbonGroup>
                 </ribbon:RibbonGroupHost>
             </ribbon:RibbonTab>

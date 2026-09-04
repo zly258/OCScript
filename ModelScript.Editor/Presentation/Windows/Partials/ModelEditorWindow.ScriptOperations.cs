@@ -18,6 +18,9 @@ namespace ModelScript.Presentation.Windows
     {
         private void ImportScript()
         {
+            if (!ConfirmSaveIfDirty())
+                return;
+
             OpenFileDialog dialog = new OpenFileDialog
             {
                 Title = T("Dialog_ImportScript"),
@@ -115,6 +118,9 @@ namespace ModelScript.Presentation.Windows
 
         private void CreateNewScript()
         {
+            if (!ConfirmSaveIfDirty())
+                return;
+
             string defaultName = GenerateNewScriptName();
             string input = Prompt(T("Dialog_NewScript"), T("Prompt_ScriptName"), defaultName);
             if (string.IsNullOrWhiteSpace(input))

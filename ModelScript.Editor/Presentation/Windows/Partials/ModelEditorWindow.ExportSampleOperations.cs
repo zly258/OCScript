@@ -50,6 +50,9 @@ namespace ModelScript.Presentation.Windows
 
         private void InstallSample(string fileName, string culture = null)
         {
+            if (!ConfirmSaveIfDirty())
+                return;
+
             try
             {
                 ScriptInfo sample = _session.Samples.InstallSample(AppContext.BaseDirectory, fileName, _session.Validator, culture);
@@ -68,6 +71,9 @@ namespace ModelScript.Presentation.Windows
 
         private void InstallAllSamples(string culture)
         {
+            if (!ConfirmSaveIfDirty())
+                return;
+
             try
             {
                 IReadOnlyList<ScriptInfo> installed = _session.Samples.InstallAllSamples(AppContext.BaseDirectory, culture, _session.Validator);

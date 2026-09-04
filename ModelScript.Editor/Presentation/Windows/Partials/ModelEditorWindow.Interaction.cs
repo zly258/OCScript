@@ -60,47 +60,15 @@ namespace ModelScript.Presentation.Windows
             if (_sceneSelectionController != null)
                 _sceneSelectionController.CommandSelectionChanged += OnSceneCommandSelectionChanged;
 
-            TvScripts.PreviewMouseLeftButtonDown += TvScripts_PreviewMouseLeftButtonDown_SafeSwitch;
-            TvScripts.PreviewKeyDown += TvScripts_PreviewKeyDown_SafeSwitch;
             TvScripts.SelectedItemChanged += TvScripts_SelectedItemChanged_SafeSwitch;
             TvCommands.SelectedItemChanged += TvCommands_SelectedItemChanged_LinkScene;
             PreviewKeyDown += ModelEditorWindow_PreviewKeyDown_Shortcuts;
 
-            AttachDirtyBlockedAction(BtnReload);
-            AttachDirtyBlockedAction(BtnRibbonNewScript);
-            AttachDirtyBlockedAction(BtnImportScript);
-            AttachDirtyBlockedAction(MenuReloadLib);
-            AttachDirtyBlockedAction(MenuNewScript);
-            // 建筑构件
-            AttachDirtyBlockedAction(MenuSampleWall);
-            AttachDirtyBlockedAction(MenuSampleColumn);
-            AttachDirtyBlockedAction(MenuSampleBeam);
-            AttachDirtyBlockedAction(MenuSampleSlab);
-            AttachDirtyBlockedAction(MenuSampleStaircase);
-            AttachDirtyBlockedAction(MenuSampleDoor);
-            AttachDirtyBlockedAction(MenuSampleWindow);
-
-            // 管道与设备
-            AttachDirtyBlockedAction(MenuSamplePipe);
-            AttachDirtyBlockedAction(MenuSampleFlange);
-            AttachDirtyBlockedAction(MenuSampleElbow);
-            AttachDirtyBlockedAction(MenuSampleTee);
-            AttachDirtyBlockedAction(MenuSampleCross);
-            AttachDirtyBlockedAction(MenuSampleValve);
-            AttachDirtyBlockedAction(MenuSampleInstrument);
-            AttachDirtyBlockedAction(MenuSampleVessel);
-            AttachDirtyBlockedAction(MenuSamplePump);
-
-            // 机械构件
-            AttachDirtyBlockedAction(MenuSampleGear);
-
-            // 批量载入
-            AttachDirtyBlockedAction(MenuInstallAllZh);
-            AttachDirtyBlockedAction(MenuInstallAllEn);
-
             _historyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
             _historyTimer.Tick += (sender, args) => CaptureHistoryState();
             _historyTimer.Start();
+
+            UpdateUndoRedoButtons();
 
             if (TvScripts.SelectedItem is TreeViewItem selected && selected.Tag is ScriptInfo script)
             {
@@ -117,46 +85,6 @@ namespace ModelScript.Presentation.Windows
             };
         }
 
-
-        private void AttachDirtyBlockedAction(UIElement element)
-        {
-            if (element != null)
-                element.PreviewMouseLeftButtonDown += BlockActionWhenDirty;
-        }
-
-        private void BlockActionWhenDirty(object sender, MouseButtonEventArgs e)
-        {
-            if (!_isDirty)
-                return;
-            e.Handled = true;
-            ReportSaveBeforeSwitch();
-        }
-
-        private void TvScripts_PreviewMouseLeftButtonDown_SafeSwitch(object sender, MouseButtonEventArgs e)
-        {
-            if (!_isDirty || _acceptedScriptItem == null)
-                return;
-
-            TreeViewItem target = _treeDragDropService.FindTreeViewItem(e.OriginalSource as DependencyObject);
-            if (target == null || ReferenceEquals(target, _acceptedScriptItem))
-                return;
-
-            e.Handled = true;
-            ReportSaveBeforeSwitch();
-        }
-
-        private void TvScripts_PreviewKeyDown_SafeSwitch(object sender, KeyEventArgs e)
-        {
-            if (!_isDirty)
-                return;
-
-            if (e.Key is Key.Up or Key.Down or Key.Home or Key.End or Key.PageUp or Key.PageDown)
-            {
-                e.Handled = true;
-                ReportSaveBeforeSwitch();
-            }
-        }
-
         private void TvScripts_SelectedItemChanged_SafeSwitch(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
             if (_restoringScriptSelection)
@@ -165,15 +93,17 @@ namespace ModelScript.Presentation.Windows
             TreeViewItem next = e.NewValue as TreeViewItem;
             if (_isDirty && _acceptedScriptItem != null && !ReferenceEquals(next, _acceptedScriptItem))
             {
-                ReportSaveBeforeSwitch();
-                _restoringScriptSelection = true;
-                Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+                if (!ConfirmSaveIfDirty())
                 {
-                    _acceptedScriptItem.IsSelected = true;
-                    _acceptedScriptItem.BringIntoView();
-                    _restoringScriptSelection = false;
-                }));
-                return;
+                    _restoringScriptSelection = true;
+                    Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+                    {
+                        _acceptedScriptItem.IsSelected = true;
+                        _acceptedScriptItem.BringIntoView();
+                        _restoringScriptSelection = false;
+                    }));
+                    return;
+                }
             }
 
             _acceptedScriptItem = next?.Tag is ScriptInfo ? next : null;
@@ -196,11 +126,6 @@ namespace ModelScript.Presentation.Windows
                 _sceneSelectionController?.ClearCommandSelection();
                 GetViewportController()?.ClearScene();
             }
-        }
-
-        private void ReportSaveBeforeSwitch()
-        {
-            StatusText.Text = T("Status_SaveBeforeSwitch");
         }
 
         private void RefreshSelectedScriptSceneOnSwitch()
@@ -346,7 +271,11 @@ namespace ModelScript.Presentation.Windows
             item.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(item.BringIntoView));
         }
 
-        private void ResetHistoryBaseline(ScriptInfo script) => _session.History.Reset(script);
+        private void ResetHistoryBaseline(ScriptInfo script)
+        {
+            _session.History.Reset(script);
+            UpdateUndoRedoButtons();
+        }
 
         private void CaptureHistoryState()
         {
@@ -358,6 +287,7 @@ namespace ModelScript.Presentation.Windows
                 return;
 
             _session.History.Capture(script, _isDirty);
+            UpdateUndoRedoButtons();
         }
 
         private void UndoEditorChange()
@@ -368,6 +298,7 @@ namespace ModelScript.Presentation.Windows
             {
                 ApplyHistoryState(restored, restoredJson, isDirty);
             }
+            UpdateUndoRedoButtons();
         }
 
         private void RedoEditorChange()
@@ -377,6 +308,7 @@ namespace ModelScript.Presentation.Windows
             {
                 ApplyHistoryState(restored, restoredJson, isDirty);
             }
+            UpdateUndoRedoButtons();
         }
 
         private void ApplyHistoryState(ScriptInfo restored, string json, bool isDirty)
@@ -393,6 +325,15 @@ namespace ModelScript.Presentation.Windows
             ApplyWindowTitle();
             RefreshSelectedScriptSceneOnSwitch();
             _historyApplying = false;
+            UpdateUndoRedoButtons();
+        }
+
+        private void UpdateUndoRedoButtons()
+        {
+            if (BtnUndo != null)
+                BtnUndo.IsEnabled = _session.History.CanUndo;
+            if (BtnRedo != null)
+                BtnRedo.IsEnabled = _session.History.CanRedo;
         }
 
         private void ModelEditorWindow_PreviewKeyDown_Shortcuts(object sender, KeyEventArgs e)
@@ -434,7 +375,7 @@ namespace ModelScript.Presentation.Windows
             }
             if (control && e.Key == Key.N)
             {
-                if (_isDirty) ReportSaveBeforeSwitch(); else CreateNewScript();
+                CreateNewScript();
                 e.Handled = true;
                 return;
             }

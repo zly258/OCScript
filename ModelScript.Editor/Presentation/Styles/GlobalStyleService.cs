@@ -9,7 +9,7 @@ namespace ModelScript.Presentation.Styles
     /// </summary>
     public static class GlobalStyleService
     {
-        private const string AppResourceUri = "/ModelScript.Editor;component/App.xaml";
+        private const string EditorResourceUri = "/ModelScript.Editor;component/Presentation/Styles/EditorResources.xaml";
 
         public static void EnsureLoaded()
         {
@@ -19,13 +19,13 @@ namespace ModelScript.Presentation.Styles
 
             foreach (ResourceDictionary dictionary in app.Resources.MergedDictionaries)
             {
-                if (dictionary.Source != null && string.Equals(dictionary.Source.OriginalString, AppResourceUri, StringComparison.OrdinalIgnoreCase))
+                if (dictionary.Source != null && string.Equals(dictionary.Source.OriginalString, EditorResourceUri, StringComparison.OrdinalIgnoreCase))
                     return;
             }
 
-            System.Windows.ResourceDictionary resources = new System.Windows.ResourceDictionary
+            ResourceDictionary resources = new ResourceDictionary
             {
-                Source = new Uri(AppResourceUri, UriKind.Relative)
+                Source = new Uri(EditorResourceUri, UriKind.Relative)
             };
             app.Resources.MergedDictionaries.Insert(0, resources);
         }

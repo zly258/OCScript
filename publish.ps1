@@ -5,10 +5,6 @@ param(
     [string]$RuntimeIdentifier = 'win-x64',
     [string]$OutputPath = '',
     [switch]$FrameworkDependent,
-    [string]$BridgeBranch = 'main',
-    [string]$OcctRoot = '',
-    [string]$OcctBin = '',
-    [switch]$Sync,
     [switch]$NoArchive
 )
 
@@ -68,13 +64,10 @@ Assert-SafeOutputPath $output
 $selfContainedValue = if ($FrameworkDependent) { 'false' } else { 'true' }
 
 Write-Host '[publish] Building projects...' -ForegroundColor Cyan
-$buildParameters = @{ Target = 'build'; Configuration = $Configuration }
-$buildParameters.BridgeBranch = $BridgeBranch
-if (-not [string]::IsNullOrWhiteSpace($OcctRoot)) { $buildParameters.OcctRoot = $OcctRoot }
-if (-not [string]::IsNullOrWhiteSpace($OcctBin)) { $buildParameters.OcctBin = $OcctBin }
-if ($Sync) { $buildParameters.Sync = $true }
-& $buildScript @buildParameters
-if (-not $?) { throw 'Project build failed.' }
+& $buildScript -Configuration $Configuration
+if (-not $?) {
+    throw 'Project build failed.'
+}
 
 if (Test-Path -LiteralPath $output) {
     Remove-Item -LiteralPath $output -Recurse -Force
@@ -139,7 +132,6 @@ $runtimeDllCount = @(Get-ChildItem -LiteralPath $runtimeOutput -Filter '*.dll' -
 if ($runtimeDllCount -lt 10) {
     throw "Publish runtime directory contains unexpectedly few native DLLs: $runtimeDllCount"
 }
-
 
 if (-not $NoArchive) {
     if (Test-Path -LiteralPath $archive) {

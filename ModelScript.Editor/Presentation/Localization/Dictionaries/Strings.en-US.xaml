@@ -308,8 +308,11 @@
     <sys:String x:Key="Log_CopyAll">Copy All</sys:String>
     <sys:String x:Key="Log_Clear">Clear Log</sys:String>
     <sys:String x:Key="Ribbon_Group_Run">Run</sys:String>
+    <sys:String x:Key="Ribbon_Group_History">Undo / Redo</sys:String>
     <sys:String x:Key="Button_OpenScript">Open Script</sys:String>
     <sys:String x:Key="Button_LiveRefresh">Live Preview</sys:String>
+    <sys:String x:Key="Button_Undo">Undo</sys:String>
+    <sys:String x:Key="Button_Redo">Redo</sys:String>
     <sys:String x:Key="Button_Examples">Samples</sys:String>
     <sys:String x:Key="Dialog_NewParameter">New Parameter</sys:String>
     <sys:String x:Key="Message_OcctNotLoaded">OCCT runtime is not loaded.</sys:String>

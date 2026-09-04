@@ -159,6 +159,9 @@ namespace ModelScript.Presentation.Windows
 
         private void LoadScripts()
         {
+            if (!ConfirmSaveIfDirty())
+                return;
+
             SetBusy(true, T("Status_LoadingLibrary"));
             try
             {
@@ -236,6 +239,34 @@ namespace ModelScript.Presentation.Windows
         private string GetDefaultNameForTransform(BaseTransformCommand transform)
         {
             return _scriptNameService.GenerateTransformName(GetSelectedScript(), transform);
+        }
+
+        private bool ConfirmSaveIfDirty()
+        {
+            if (!_isDirty)
+                return true;
+
+            ScriptInfo script = GetSelectedScript();
+            MessageBoxResult result = MessageBox.Show(
+                this,
+                T("Prompt_UnsavedChanges"),
+                T("Prompt_SaveConfirmation"),
+                MessageBoxButton.YesNoCancel,
+                MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Cancel)
+                return false;
+
+            if (result == MessageBoxResult.Yes)
+            {
+                return TrySaveSelectedScript(true);
+            }
+
+            // User clicked No: discard unsaved changes and continue
+            ClearDirty();
+            if (script != null)
+                _session.History.Reset(script);
+            return true;
         }
 
         private void SaveSelectedScript()
@@ -600,27 +631,8 @@ namespace ModelScript.Presentation.Windows
 
         private void ModelEditorWindow_Closing(object sender, CancelEventArgs e)
         {
-            if (!_isDirty)
-                return;
-
-            MessageBoxResult result = MessageBox.Show(
-                this,
-                T("Prompt_UnsavedChanges"),
-                T("Prompt_SaveConfirmation"),
-                MessageBoxButton.YesNoCancel,
-                MessageBoxImage.Question);
-            if (result == MessageBoxResult.Cancel)
-            {
+            if (!ConfirmSaveIfDirty())
                 e.Cancel = true;
-                return;
-            }
-
-            if (result == MessageBoxResult.Yes)
-            {
-                bool saved = TrySaveSelectedScript(true);
-                if (!saved)
-                    e.Cancel = true;
-            }
         }
 
         public void Dispose()

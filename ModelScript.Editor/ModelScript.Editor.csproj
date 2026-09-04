@@ -5,12 +5,11 @@
     <OutputType>Library</OutputType>
     <AssemblyName>ModelScript.Editor</AssemblyName>
     <RootNamespace>ModelScript</RootNamespace>
-    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <EnableDefaultPageItems>false</EnableDefaultPageItems>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\ModelScript.png" />
-    <Page Include="App.xaml" />
+    <Page Include="Presentation\Styles\EditorResources.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\Strings.en-US.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\Strings.zh-CN.xaml" />
     <Page Include="Presentation\Localization\Dictionaries\ParameterPreview.en-US.xaml" />
@@ -33,7 +32,7 @@
     <Page Include="Presentation\Dialogs\ExpressionEditorDialog.xaml" />
     <Page Include="Presentation\Dialogs\CommandReferenceCollectionDialog.xaml" />
   </ItemGroup>
-<ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ModelScript.Core\ModelScript.Core.csproj" />
     <ProjectReference Include="..\ModelScript.ExpressionEngine\ModelScript.ExpressionEngine.csproj" />
   </ItemGroup>
