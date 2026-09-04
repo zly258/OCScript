@@ -1,6 +1,7 @@
 using ModelScript.Expressions;
 using ModelScript.Expressions.Evaluation;
 using ModelScript.Expressions.Parameters;
+using ModelScript.Infrastructure.Helpers;
 using ModelScript.Localization;
 using ModelScript.Presentation.Converters;
 using ModelScript.Presentation.Help;
@@ -24,6 +25,7 @@ namespace ModelScript.Presentation.Dialogs
         private readonly string _currentExpressionName;
         private readonly List<ScriptParameterInfo> _parameters;
         private readonly List<ScriptExpressionInfo> _expressions;
+        private readonly ParameterTypeEnum? _targetType;
         private bool _valid;
         private bool _accepting;
 
@@ -33,7 +35,8 @@ namespace ModelScript.Presentation.Dialogs
             string currentExpressionName,
             IEnumerable<ScriptParameterInfo> parameters,
             IEnumerable<ScriptExpressionInfo> expressions,
-            Dictionary<string, object> values)
+            Dictionary<string, object> values,
+            ParameterTypeEnum? targetType = null)
         {
             InitializeComponent();
 
@@ -41,6 +44,7 @@ namespace ModelScript.Presentation.Dialogs
             _currentExpressionName = currentExpressionName ?? string.Empty;
             _parameters = (parameters ?? Enumerable.Empty<ScriptParameterInfo>()).Where(x => x != null).ToList();
             _expressions = (expressions ?? Enumerable.Empty<ScriptExpressionInfo>()).Where(x => x != null).ToList();
+            _targetType = targetType;
 
             HeaderText.Text = string.IsNullOrWhiteSpace(title)
                 ? LanguageManager.Instance.GetString("Label_Expression")
@@ -209,22 +213,33 @@ namespace ModelScript.Presentation.Dialogs
             }
 
             ExpressionEvaluationResult result = ExpressionEngine.Evaluate(expression, _values);
-            _valid = result.Success;
-            if (_valid)
-            {
-                StateTextBlock.Foreground = FindBrush("BrushSuccess");
-                ResultCaptionTextBlock.Foreground = FindBrush("BrushTextSecondary");
-                ResultTextBlock.Foreground = FindBrush("BrushTextSecondary");
-                StateTextBlock.Text = T("Status_Valid");
-                ResultCaptionTextBlock.Text = T("ExpressionEditor_CurrentValue") + ":";
-                ResultTextBlock.Text = Convert.ToString(result.RawValue, CultureInfo.CurrentCulture);
-            }
-            else
+            if (!result.Success)
             {
                 ShowValidationError(result.ErrorMessage);
                 return;
             }
 
+            object displayValue = result.RawValue;
+            if (_targetType.HasValue)
+            {
+                try
+                {
+                    displayValue = ParameterHelper.ConvertExpressionValue(result.RawValue, _targetType.Value);
+                }
+                catch (Exception ex)
+                {
+                    ShowValidationError(ex.Message);
+                    return;
+                }
+            }
+
+            _valid = true;
+            StateTextBlock.Foreground = FindBrush("BrushSuccess");
+            ResultCaptionTextBlock.Foreground = FindBrush("BrushTextSecondary");
+            ResultTextBlock.Foreground = FindBrush("BrushTextSecondary");
+            StateTextBlock.Text = T("Status_Valid");
+            ResultCaptionTextBlock.Text = T("ExpressionEditor_CurrentValue") + ":";
+            ResultTextBlock.Text = Convert.ToString(displayValue, CultureInfo.CurrentCulture);
             UpdateAcceptState();
         }
 

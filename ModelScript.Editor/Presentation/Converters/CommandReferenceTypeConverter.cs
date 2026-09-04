@@ -15,9 +15,9 @@ namespace ModelScript.Presentation.Converters
 
         public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context)
         {
-            List<string> ids = ScriptCommandReferenceService.GetOptions(context?.Instance, context?.PropertyDescriptor?.Name)
-                .Select(x => x.Id)
-                .ToList();
+            List<string> ids = new() { string.Empty };
+            ids.AddRange(ScriptCommandReferenceService.GetOptions(context?.Instance, context?.PropertyDescriptor?.Name)
+                .Select(x => x.Id));
             return new StandardValuesCollection(ids);
         }
 

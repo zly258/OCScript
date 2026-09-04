@@ -28,11 +28,9 @@ namespace ModelScript.Application.Services
     {
         public static IReadOnlyList<CommandReferenceOption> GetOptions(object owner, string propertyName)
         {
-            List<BaseCommand> commands = owner switch
-            {
-                BaseCommand command => command.InputCommands ?? new List<BaseCommand>(),
-                _ => new List<BaseCommand>()
-            };
+            IEnumerable<BaseCommand> commands = owner is BaseCommand command
+                ? command.InputCommands ?? Enumerable.Empty<BaseCommand>()
+                : Enumerable.Empty<BaseCommand>();
 
             BaseCommand current = owner as BaseCommand;
             return commands
@@ -58,6 +56,10 @@ namespace ModelScript.Application.Services
             propertyName ??= string.Empty;
             return owner switch
             {
+                BooleanSolidCommand boolean when propertyName == nameof(BooleanSolidCommand.TargetId) =>
+                    candidate is SolidCommand && !(boolean.ToolIds ?? Enumerable.Empty<string>()).Contains(candidate.Id, StringComparer.OrdinalIgnoreCase),
+                BooleanSolidCommand boolean when propertyName == nameof(BooleanSolidCommand.ToolIds) =>
+                    candidate is SolidCommand && !string.Equals(boolean.TargetId, candidate.Id, StringComparison.OrdinalIgnoreCase),
                 BooleanSolidCommand => candidate is SolidCommand,
                 OffsetSolidCommand when propertyName == nameof(OffsetSolidCommand.TargetId) => candidate is SolidCommand,
                 LoftSolidCommand => candidate is ShapeCommand || candidate is LineCommand,
@@ -79,7 +81,7 @@ namespace ModelScript.Application.Services
             if (owner is not BaseCommand command || string.IsNullOrWhiteSpace(id))
                 return null;
 
-            return (command.InputCommands ?? new List<BaseCommand>())
+            return (command.InputCommands ?? Enumerable.Empty<BaseCommand>())
                 .FirstOrDefault(x => x != null && string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 

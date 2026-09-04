@@ -23,7 +23,7 @@ namespace ModelScript.Presentation.PropertyGrid.Editors
             if (owner != null && !ReferenceEquals(owner, dialog))
                 dialog.Owner = owner;
             dialog.ShowDialog();
-            if (dialog.Accepted && !string.IsNullOrWhiteSpace(dialog.NavigateId) && owner is ModelEditorWindow editorWindow)
+            if (!string.IsNullOrWhiteSpace(dialog.NavigateId) && owner is ModelEditorWindow editorWindow)
             {
                 object referenceOwner = context.Instance;
                 string referenceId = dialog.NavigateId;

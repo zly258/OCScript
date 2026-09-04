@@ -439,6 +439,25 @@ namespace ModelScript.Presentation.Windows
             if (newCommand == null)
                 return;
 
+            HashSet<string> availableIds = new HashSet<string>(
+                (script.InputCommands ?? new List<BaseCommand>())
+                    .Where(x => x != null && !string.IsNullOrWhiteSpace(x.Id))
+                    .Select(x => x.Id),
+                System.StringComparer.OrdinalIgnoreCase);
+            List<string> missingIds = ScriptCommandReferenceService.GetReferencedCommandIds(newCommand)
+                .Where(id => !availableIds.Contains(id))
+                .Distinct(System.StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            if (missingIds.Count > 0)
+            {
+                string ownerName = string.IsNullOrWhiteSpace(newCommand.Name) ? newCommand.GetType().Name : newCommand.Name;
+                string message = string.Join(System.Environment.NewLine,
+                    missingIds.Select(id => T("Validation_ReferenceNotFound", ownerName, id)));
+                StatusText.Text = message;
+                LogWarning(message);
+                return;
+            }
+
             newCommand.Id = System.Guid.NewGuid().ToString("N");
             newCommand.Name = GetDefaultNameForCommand(newCommand);
             newCommand.ScriptId = script.Id;

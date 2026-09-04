@@ -198,11 +198,15 @@ namespace ModelScript.Presentation.Windows
                 foreach (string id in ids)
                     _pendingCommandRefreshIds.Remove(id);
 
-                // Direct command/transform edits do not change the parameter/expression value set.
-                // Normalize lightweight runtime scopes, then let the transactional OCCT branch refresh
-                // rebuild only affected dependency roots. Avoid a second whole-script ValidateForRun +
-                // Attach/value rebuild before every local geometry update.
                 ScriptModelContextService.Normalize(script);
+                ScriptValidationResult validation = ScriptValidator.ValidateForRun(script);
+                if (!validation.Success)
+                {
+                    StatusText.Text = validation.GetMessage();
+                    LogWarning(StatusText.Text);
+                    return;
+                }
+
                 ScriptRunResult result = controller.RefreshCommands(
                     script,
                     _session.GetValues(),

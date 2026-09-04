@@ -113,7 +113,7 @@ namespace ModelScript.Infrastructure.Helpers
         }
 
 
-        private static object ConvertExpressionValue(object value, ParameterTypeEnum type)
+        internal static object ConvertExpressionValue(object value, ParameterTypeEnum type)
         {
             switch (type)
             {

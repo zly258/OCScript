@@ -3,6 +3,7 @@ using ModelScript.Localization;
 using ModelScript.Presentation.Converters;
 using ModelScript.Presentation.PropertyGrid.Editors;
 using ModelScript.Scripting.Commands;
+using ModelScript.Scripting.Common;
 using ModelScript.Scripting.Models;
 using System;
 using System.Collections.Generic;
@@ -32,7 +33,13 @@ namespace ModelScript.Presentation.PropertyGrid
             if (script != null)
                 ScriptContexts.Add(instance, script);
 
-            Type type = instance.GetType();
+            RegisterType(instance.GetType());
+            RegisterType(typeof(PointString));
+            RegisterType(typeof(Point2String));
+        }
+
+        private static void RegisterType(Type type)
+        {
             if (RegisteredTypes.Contains(type))
                 return;
 

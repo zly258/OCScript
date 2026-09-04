@@ -197,6 +197,7 @@ namespace ModelScript.Presentation.Windows
                     return;
                 }
 
+                _session.History.MarkSaved(script);
                 ClearDirty();
                 _previewParameterModel = new ScriptParameterPreviewModel(script);
                 BindPropertyObject(_previewParameterModel);

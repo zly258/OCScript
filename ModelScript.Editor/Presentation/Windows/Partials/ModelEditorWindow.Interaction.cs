@@ -53,9 +53,6 @@ namespace ModelScript.Presentation.Windows
                 RefreshSelectedScriptSceneOnSwitch();
             };
 
-
-
-
             _sceneSelectionController = PreviewHost.Content as ICommandSceneSelectionController;
             if (_sceneSelectionController != null)
                 _sceneSelectionController.CommandSelectionChanged += OnSceneCommandSelectionChanged;
@@ -80,6 +77,10 @@ namespace ModelScript.Presentation.Windows
             Closed += (sender, args) =>
             {
                 _historyTimer?.Stop();
+                _scriptSwitchDebounceTimer?.Stop();
+                TvScripts.SelectedItemChanged -= TvScripts_SelectedItemChanged_SafeSwitch;
+                TvCommands.SelectedItemChanged -= TvCommands_SelectedItemChanged_LinkScene;
+                PreviewKeyDown -= ModelEditorWindow_PreviewKeyDown_Shortcuts;
                 if (_sceneSelectionController != null)
                     _sceneSelectionController.CommandSelectionChanged -= OnSceneCommandSelectionChanged;
             };

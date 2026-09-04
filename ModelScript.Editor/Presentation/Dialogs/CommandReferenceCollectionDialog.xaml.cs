@@ -73,8 +73,8 @@ namespace ModelScript.Presentation.Dialogs
                 return;
 
             NavigateId = item.Id;
-            Accepted = true;
-            DialogResult = true;
+            Accepted = false;
+            DialogResult = false;
         }
     }
 }

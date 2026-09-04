@@ -1,5 +1,6 @@
 using ModelScript.Infrastructure.Helpers;
 using ModelScript.Presentation.Dialogs;
+using ModelScript.Scripting.Enums;
 using ModelScript.Scripting.Models;
 using ModelScript.Scripting.Runtime;
 using System;
@@ -16,14 +17,28 @@ namespace ModelScript.Presentation.PropertyGrid.Editors
         public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
         {
             if (context?.Instance == null) return value;
+
             ExpressionScope scope = ResolveScope(context.Instance);
-            string currentExpressionName = context.Instance is ScriptExpressionInfo expressionInfo ? expressionInfo.Name ?? string.Empty : string.Empty;
-            string title = !string.IsNullOrWhiteSpace(currentExpressionName) ? currentExpressionName : context.PropertyDescriptor?.DisplayName ?? context.PropertyDescriptor?.Name ?? string.Empty;
+            ScriptExpressionInfo expressionInfo = context.Instance as ScriptExpressionInfo;
+            string currentExpressionName = expressionInfo?.Name ?? string.Empty;
+            ParameterTypeEnum? targetType = expressionInfo?.ExpressionType;
+            string title = !string.IsNullOrWhiteSpace(currentExpressionName)
+                ? currentExpressionName
+                : context.PropertyDescriptor?.DisplayName ?? context.PropertyDescriptor?.Name ?? string.Empty;
+
             List<ScriptExpressionInfo> evaluationExpressions = scope.Expressions
                 .Where(x => x != null && (string.IsNullOrWhiteSpace(currentExpressionName) || !string.Equals(x.Name, currentExpressionName, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
             Dictionary<string, object> values = ParameterHelper.GetScriptValues(scope.Parameters, evaluationExpressions);
-            ExpressionEditorDialog dialog = new(value?.ToString() ?? string.Empty, title, currentExpressionName, scope.Parameters, scope.Expressions, values);
+            ExpressionEditorDialog dialog = new(
+                value?.ToString() ?? string.Empty,
+                title,
+                currentExpressionName,
+                scope.Parameters,
+                scope.Expressions,
+                values,
+                targetType);
+
             Window owner = System.Windows.Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive)
                 ?? System.Windows.Application.Current?.MainWindow;
             if (owner != null && !ReferenceEquals(owner, dialog))
@@ -51,6 +66,7 @@ namespace ModelScript.Presentation.PropertyGrid.Editors
                 Parameters = (parameters ?? Enumerable.Empty<ScriptParameterInfo>()).Where(x => x != null).ToList();
                 Expressions = (expressions ?? Enumerable.Empty<ScriptExpressionInfo>()).Where(x => x != null).ToList();
             }
+
             public List<ScriptParameterInfo> Parameters { get; }
             public List<ScriptExpressionInfo> Expressions { get; }
         }

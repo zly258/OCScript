@@ -297,6 +297,7 @@ namespace ModelScript.Presentation.Windows
                     return false;
                 }
 
+                _session.History.MarkSaved(scriptInfo);
                 ClearDirty();
                 StatusText.Text = T("Status_ScriptSaved", scriptInfo.Name);
                 if (showMessage)

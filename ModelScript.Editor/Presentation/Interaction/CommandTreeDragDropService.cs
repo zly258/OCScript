@@ -42,8 +42,16 @@ namespace ModelScript.Presentation.Interaction
             if (scriptInfo == null || editService == null) return CommandDragDropResult.Fail(T("Drag_ContextUnavailable"));
             if (sourceItem.Tag is ScriptParameterInfo sourceParameter)
             {
-                if (targetItem.Tag is ScriptParameterInfo targetParameter) editService.MoveParameter(scriptInfo, sourceParameter, targetParameter);
-                else { scriptInfo.ScriptParameterInfos.Remove(sourceParameter); scriptInfo.ScriptParameterInfos.Add(sourceParameter); }
+                if (targetItem.Tag is ScriptParameterInfo targetParameter)
+                {
+                    editService.MoveParameter(scriptInfo, sourceParameter, targetParameter);
+                }
+                else
+                {
+                    scriptInfo.ScriptParameterInfos.Remove(sourceParameter);
+                    scriptInfo.ScriptParameterInfos.Add(sourceParameter);
+                    ScriptModelContextService.Normalize(scriptInfo);
+                }
                 return CommandDragDropResult.Ok(T("Drag_ParameterMoved"));
             }
             if (sourceItem.Tag is BaseCommand sourceCommand && targetItem.Tag is BaseCommand targetCommand)
