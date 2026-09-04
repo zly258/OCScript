@@ -1,0 +1,29 @@
+root = true
+
+[*]
+charset = utf-8-bom
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.cs]
+indent_size = 4
+
+# Keep correctness/security/globalization diagnostics visible. Only low-value
+# naming or micro-optimization rules that would force broad API churn are disabled.
+dotnet_diagnostic.CA1510.severity = none
+dotnet_diagnostic.CA1711.severity = none
+dotnet_diagnostic.CA1720.severity = none
+dotnet_diagnostic.CA1725.severity = none
+dotnet_diagnostic.CA1865.severity = none
+dotnet_diagnostic.CA2249.severity = none
+
+[*.{csproj,props,targets,xaml,xml}]
+indent_size = 2
+
+[*.{json,md}]
+indent_size = 2
+
+[*.ps1]
+indent_size = 4

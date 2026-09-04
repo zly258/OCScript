@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <sys:String x:Key="Label_ParameterType">类型</sys:String>
+    <sys:String x:Key="DisplayName_ParameterType">类型</sys:String>
+    <sys:String x:Key="DisplayName_Description">描述</sys:String>
+    <sys:String x:Key="Label_ParameterGroup">分组</sys:String>
+    <sys:String x:Key="Label_ParameterDescription">描述</sys:String>
+    <sys:String x:Key="Parameter_DefaultGroup">常规</sys:String>
+    <sys:String x:Key="Validation_ParameterGroupEmpty">参数分组不能为空。</sys:String>
+    <sys:String x:Key="Button_PreviewMode">预览模式</sys:String>
+    <sys:String x:Key="Button_SavePreviewChanges">保存修改</sys:String>
+    <sys:String x:Key="Status_PreviewModeEnabled">预览模式：参数修改仅用于临时预览，点击“刷新”更新外形，点击“保存修改”写回脚本。</sys:String>
+    <sys:String x:Key="Status_PreviewModeDisabled">已退出预览模式。</sys:String>
+    <sys:String x:Key="Status_PreviewChangesSaved">预览参数修改已保存，正在刷新外形。</sys:String>
+    <sys:String x:Key="Status_PreviewNoChanges">预览参数没有需要保存的修改。</sys:String>
+    <sys:String x:Key="Menu_HideCommand">隐藏</sys:String>
+    <sys:String x:Key="Menu_ShowCommand">显示</sys:String>
+    <sys:String x:Key="Menu_IsolateCommand">隔离</sys:String>
+    <sys:String x:Key="Menu_ShowAllCommands">全部显示</sys:String>
+    <sys:String x:Key="Menu_RefreshCommand">刷新选中</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 8,
+  "id": "b0140000000000000000000000000001",
+  "name": "Pressure Gauge",
+  "group": "Piping",
+  "originName": null,
+  "parameters": [
+    { "name": "DialR", "type": "double", "defaultValue": "50", "group": "Dial Dimensions", "description": "Gauge dial outer radius (mm)" },
+    { "name": "DialT", "type": "double", "defaultValue": "30", "group": "Dial Dimensions", "description": "Gauge casing depth/thickness (mm)" },
+    { "name": "StemR", "type": "double", "defaultValue": "8", "group": "Connection", "description": "Threaded stem outer radius (mm)" },
+    { "name": "StemL", "type": "double", "defaultValue": "35", "group": "Connection", "description": "Threaded stem length (mm)" },
+    { "name": "NutR", "type": "double", "defaultValue": "15", "group": "Connection", "description": "Hex wrench nut boss radius (mm)" },
+    { "name": "NutH", "type": "double", "defaultValue": "16", "group": "Connection", "description": "Hex wrench nut boss height (mm)" },
+    { "name": "BezelT", "type": "double", "defaultValue": "6", "group": "Face Details", "description": "Front bezel rim thickness (mm)" },
+    { "name": "FaceR", "type": "double", "defaultValue": "44", "group": "Face Details", "description": "Dial scale window radius (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "Angle90", "type": "degree", "expression": "90" },
+    { "name": "NutZ", "type": "double", "expression": "StemL" },
+    { "name": "StemTopZ", "type": "double", "expression": "StemL+NutH" },
+    { "name": "DialCenterZ", "type": "double", "expression": "StemTopZ+DialR" },
+    { "name": "FaceY", "type": "double", "expression": "DialT-BezelT" }
+  ],
+  "commands": [
+    {
+      "id": "c0140000000000000000000000000001",
+      "type": "cylinder-solid",
+      "name": "Bottom Threaded Stem",
+      "appearance": { "color": "#C49A45" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "StemR", "height": "StemL" }
+    },
+    {
+      "id": "c0140000000000000000000000000002",
+      "type": "cylinder-solid",
+      "name": "Hex Wrench Nut Boss",
+      "appearance": { "color": "#C49A45" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "NutZ", "radius": "NutR", "height": "NutH" }
+    },
+    {
+      "id": "c0140000000000000000000000000003",
+      "type": "cylinder-solid",
+      "name": "Dial Casing Body",
+      "appearance": { "color": "#2C343D" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "DialR", "height": "DialT" },
+      "transforms": [
+        { "type": "rotate", "name": "Face Forward", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "-Angle90", "vecY": "Zero", "vecZ": "Zero" } },
+        { "type": "move", "name": "Move to Dial Center", "values": { "vecX": "Zero", "vecY": "Zero", "vecZ": "DialCenterZ" } }
+      ]
+    },
+    {
+      "id": "c0140000000000000000000000000004",
+      "type": "cylinder-solid",
+      "name": "Dial Scale Face",
+      "appearance": { "color": "#F0F2F5" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "FaceR", "height": "BezelT" },
+      "transforms": [
+        { "type": "rotate", "name": "Face Forward", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "-Angle90", "vecY": "Zero", "vecZ": "Zero" } },
+        { "type": "move", "name": "Position Face", "values": { "vecX": "Zero", "vecY": "FaceY", "vecZ": "DialCenterZ" } }
+      ]
+    },
+    {
+      "id": "c0140000000000000000000000000005",
+      "type": "group",
+      "name": "Pressure Gauge Assembly",
+      "appearance": { "color": "#2C343D" },
+      "references": {
+        "commandIds": [
+          "c0140000000000000000000000000001",
+          "c0140000000000000000000000000002",
+          "c0140000000000000000000000000003",
+          "c0140000000000000000000000000004"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

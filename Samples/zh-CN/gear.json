@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 8,
+  "id": "438ab914ed7c0b74b24d96a662a50475",
+  "name": "直齿圆柱齿轮",
+  "group": "机械零件",
+  "originName": null,
+  "parameters": [
+    { "name": "RootR", "type": "double", "defaultValue": "180", "group": "齿圈参数", "description": "齿根圆半径 (mm)" },
+    { "name": "OuterR", "type": "double", "defaultValue": "235", "group": "齿圈参数", "description": "齿顶圆半径 (mm)" },
+    { "name": "Width", "type": "double", "defaultValue": "60", "group": "齿圈参数", "description": "齿轮基体齿宽 (mm)" },
+    { "name": "ToothCount", "type": "integer", "defaultValue": "20", "group": "齿圈参数", "description": "齿轮总齿数" },
+    { "name": "ToothW", "type": "double", "defaultValue": "36", "group": "齿圈参数", "description": "单齿齿顶宽度 (mm)" },
+    { "name": "HubR", "type": "double", "defaultValue": "90", "group": "轮毂与轴孔", "description": "中心轮毂外半径 (mm)" },
+    { "name": "HubExtra", "type": "double", "defaultValue": "35", "group": "轮毂与轴孔", "description": "轮毂轴向加宽量 (mm)" },
+    { "name": "HoleR", "type": "double", "defaultValue": "48", "group": "轮毂与轴孔", "description": "配合传动轴孔半径 (mm)" },
+    { "name": "KeyW", "type": "double", "defaultValue": "22", "group": "轮毂与轴孔", "description": "平键键槽宽度 (mm)" },
+    { "name": "KeyH", "type": "double", "defaultValue": "18", "group": "轮毂与轴孔", "description": "平键键槽深度 (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "expression": "0", "type": "double" },
+    { "name": "FullAngle", "expression": "360", "type": "degree" },
+    { "name": "ToothL", "expression": "OuterR-RootR+8", "type": "double" },
+    { "name": "ToothX", "expression": "RootR-4", "type": "double" },
+    { "name": "ToothY", "expression": "-ToothW/2", "type": "double" },
+    { "name": "HubZ", "expression": "-HubExtra/2", "type": "double" },
+    { "name": "HubH", "expression": "Width+HubExtra", "type": "double" },
+    { "name": "HoleZ", "expression": "HubZ-2", "type": "double" },
+    { "name": "HoleH", "expression": "HubH+4", "type": "double" },
+    { "name": "KeyX", "expression": "HoleR-KeyH/2", "type": "double" },
+    { "name": "KeyY", "expression": "-KeyW/2", "type": "double" }
+  ],
+  "commands": [
+    { "id": "ef31062fb1298344b770587d05945c2a", "type": "cylinder-solid", "name": "齿根圆基体", "appearance": { "color": "#9B7C55" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "RootR", "height": "Width" } },
+    {
+      "id": "2c33d4d1f6889acfe21559d67d2c99cd",
+      "type": "box-solid",
+      "name": "单个轮齿实体",
+      "appearance": { "color": "#B68C56" },
+      "values": { "originX": "ToothX", "originY": "ToothY", "originZ": "Zero", "length": "ToothL", "width": "ToothW", "height": "Width" },
+      "transforms": [{ "type": "circle-array", "name": "圆周分齿阵列", "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "axis": "z", "angle": "FullAngle", "arrayNumber": "ToothCount" } }]
+    },
+    { "id": "2d24ac22769253800179da64305bde6e", "type": "boolean-solid", "name": "外齿圈成型", "appearance": { "color": "#A98356" }, "values": { "booleanType": "union" }, "references": { "targetId": "ef31062fb1298344b770587d05945c2a", "toolIds": ["2c33d4d1f6889acfe21559d67d2c99cd"] } },
+    { "id": "89370a039166be315c5a3c6ab67826da", "type": "cylinder-solid", "name": "加厚轮毂台", "appearance": { "color": "#A98356" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "HubZ", "radius": "HubR", "height": "HubH" } },
+    { "id": "1c75dedf1f32315d0c32be8beba2e530", "type": "boolean-solid", "name": "齿轮毛坯总成", "appearance": { "color": "#A98356" }, "values": { "booleanType": "union" }, "references": { "targetId": "2d24ac22769253800179da64305bde6e", "toolIds": ["89370a039166be315c5a3c6ab67826da"] } },
+    { "id": "ec9a7fb3675d9f5306b2f26fe6aa7082", "type": "cylinder-solid", "name": "中心轴孔切除", "appearance": { "color": "#CDD2D6" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "HoleZ", "radius": "HoleR", "height": "HoleH" } },
+    { "id": "f50ded949fab248fc250c75273c38f40", "type": "box-solid", "name": "定位键槽切除", "appearance": { "color": "#CDD2D6" }, "values": { "originX": "KeyX", "originY": "KeyY", "originZ": "HoleZ", "length": "KeyH", "width": "KeyW", "height": "HoleH" } },
+    { "id": "ce41706ec3c158f1fc38385aaaa520bf", "type": "boolean-solid", "name": "钻削轴孔", "appearance": { "color": "#A98356" }, "values": { "booleanType": "subtract" }, "references": { "targetId": "1c75dedf1f32315d0c32be8beba2e530", "toolIds": ["ec9a7fb3675d9f5306b2f26fe6aa7082"] } },
+    { "id": "4d5bc9f56c7b0357a15ef1fcb91eb04e", "type": "boolean-solid", "name": "最终齿轮构件", "appearance": { "color": "#A98356" }, "values": { "booleanType": "subtract" }, "references": { "targetId": "ce41706ec3c158f1fc38385aaaa520bf", "toolIds": ["f50ded949fab248fc250c75273c38f40"] } }
+  ],
+  "placementPoints": []
+}

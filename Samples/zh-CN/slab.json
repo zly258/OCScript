@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 8,
+  "id": "b0040000000000000000000000000001",
+  "name": "现浇结构楼板",
+  "group": "建筑构件",
+  "originName": null,
+  "parameters": [
+    { "name": "SlabL", "type": "double", "defaultValue": "4500", "group": "板面尺寸", "description": "楼板总长 (mm)" },
+    { "name": "SlabW", "type": "double", "defaultValue": "3600", "group": "板面尺寸", "description": "楼板总宽 (mm)" },
+    { "name": "SlabT", "type": "double", "defaultValue": "160", "group": "板面尺寸", "description": "现浇楼板厚度 (mm)" },
+    { "name": "BeamDrop", "type": "double", "defaultValue": "350", "group": "边梁构造", "description": "四周支承梁下翻高度 (mm)" },
+    { "name": "BeamW", "type": "double", "defaultValue": "250", "group": "边梁构造", "description": "四周支承梁截面宽度 (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "BeamZ", "type": "double", "expression": "-BeamDrop" },
+    { "name": "BeamFarX", "type": "double", "expression": "SlabL-BeamW" },
+    { "name": "BeamFarY", "type": "double", "expression": "SlabW-BeamW" },
+    { "name": "SideBeamL", "type": "double", "expression": "SlabW-2*BeamW" }
+  ],
+  "commands": [
+    {
+      "id": "c0040000000000000000000000000001",
+      "type": "box-solid",
+      "name": "楼面板",
+      "appearance": { "color": "#C3CAD0" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "SlabL", "width": "SlabW", "height": "SlabT" }
+    },
+    {
+      "id": "c0040000000000000000000000000002",
+      "type": "box-solid",
+      "name": "前侧下翻梁",
+      "appearance": { "color": "#8F979E" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "BeamZ", "length": "SlabL", "width": "BeamW", "height": "BeamDrop" }
+    },
+    {
+      "id": "c0040000000000000000000000000003",
+      "type": "box-solid",
+      "name": "后侧下翻梁",
+      "appearance": { "color": "#8F979E" },
+      "values": { "originX": "Zero", "originY": "BeamFarY", "originZ": "BeamZ", "length": "SlabL", "width": "BeamW", "height": "BeamDrop" }
+    },
+    {
+      "id": "c0040000000000000000000000000004",
+      "type": "box-solid",
+      "name": "左侧下翻梁",
+      "appearance": { "color": "#858D94" },
+      "values": { "originX": "Zero", "originY": "BeamW", "originZ": "BeamZ", "length": "BeamW", "width": "SideBeamL", "height": "BeamDrop" }
+    },
+    {
+      "id": "c0040000000000000000000000000005",
+      "type": "box-solid",
+      "name": "右侧下翻梁",
+      "appearance": { "color": "#858D94" },
+      "values": { "originX": "BeamFarX", "originY": "BeamW", "originZ": "BeamZ", "length": "BeamW", "width": "SideBeamL", "height": "BeamDrop" }
+    },
+    {
+      "id": "c0040000000000000000000000000006",
+      "type": "group",
+      "name": "现浇楼板组合",
+      "appearance": { "color": "#C3CAD0" },
+      "references": {
+        "commandIds": [
+          "c0040000000000000000000000000001",
+          "c0040000000000000000000000000002",
+          "c0040000000000000000000000000003",
+          "c0040000000000000000000000000004",
+          "c0040000000000000000000000000005"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

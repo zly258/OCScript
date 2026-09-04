@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ModelScript.ExpressionEngine</AssemblyName>
+    <RootNamespace>ModelScript.Expressions</RootNamespace>
+  </PropertyGroup>
+</Project>

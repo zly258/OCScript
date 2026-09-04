@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 8,
+  "id": "b0120000000000000000000000000001",
+  "name": "Cross Pipe Fitting",
+  "group": "Piping",
+  "originName": null,
+  "parameters": [
+    { "name": "TotalL", "type": "double", "defaultValue": "360", "group": "Overall Dimensions", "description": "Horizontal run total length (mm)" },
+    { "name": "TotalH", "type": "double", "defaultValue": "360", "group": "Overall Dimensions", "description": "Vertical branch total length (mm)" },
+    { "name": "PipeR", "type": "double", "defaultValue": "55", "group": "Pipe Sizing", "description": "Fitting outer radius (mm)" },
+    { "name": "InnerR", "type": "double", "defaultValue": "48", "group": "Pipe Sizing", "description": "Fitting inner radius (mm)" },
+    { "name": "CollarR", "type": "double", "defaultValue": "65", "group": "Ends", "description": "End weld collar outer radius (mm)" },
+    { "name": "CollarL", "type": "double", "defaultValue": "18", "group": "Ends", "description": "End weld collar thickness (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "Angle90", "type": "degree", "expression": "90" },
+    { "name": "NegHalfL", "type": "double", "expression": "-TotalL/2" },
+    { "name": "NegHalfH", "type": "double", "expression": "-TotalH/2" },
+    { "name": "RightCollarX", "type": "double", "expression": "TotalL/2-CollarL" },
+    { "name": "TopCollarZ", "type": "double", "expression": "TotalH/2-CollarL" }
+  ],
+  "commands": [
+    {
+      "id": "c0120000000000000000000000000001",
+      "type": "tube-solid",
+      "name": "Horizontal Pipe Run",
+      "appearance": { "color": "#487898" },
+      "values": { "originX": "NegHalfL", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "TotalL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Horizontal", "values": { "baseX": "NegHalfL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0120000000000000000000000000002",
+      "type": "tube-solid",
+      "name": "Vertical Pipe Run",
+      "appearance": { "color": "#487898" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "NegHalfH", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "TotalH" }
+    },
+    {
+      "id": "c0120000000000000000000000000003",
+      "type": "tube-solid",
+      "name": "Left Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "NegHalfL", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Left Collar", "values": { "baseX": "NegHalfL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0120000000000000000000000000004",
+      "type": "tube-solid",
+      "name": "Right Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "RightCollarX", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Right Collar", "values": { "baseX": "RightCollarX", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0120000000000000000000000000005",
+      "type": "tube-solid",
+      "name": "Bottom Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "NegHalfH", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" }
+    },
+    {
+      "id": "c0120000000000000000000000000006",
+      "type": "tube-solid",
+      "name": "Top Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "TopCollarZ", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" }
+    },
+    {
+      "id": "c0120000000000000000000000000007",
+      "type": "group",
+      "name": "Cross Pipe Assembly",
+      "appearance": { "color": "#487898" },
+      "references": {
+        "commandIds": [
+          "c0120000000000000000000000000001",
+          "c0120000000000000000000000000002",
+          "c0120000000000000000000000000003",
+          "c0120000000000000000000000000004",
+          "c0120000000000000000000000000005",
+          "c0120000000000000000000000000006"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

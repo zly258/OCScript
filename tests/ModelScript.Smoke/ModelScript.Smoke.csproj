@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ModelScript.Smoke</AssemblyName>
+    <RootNamespace>ModelScript.Smoke</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ModelScript.Occt\ModelScript.Occt.csproj" />
+    <Reference Include="OcctNet">
+      <HintPath>..\..\external\OcctCSharpBridge\win-x64\OcctNet.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\external\OcctCSharpBridge\win-x64\OcctNative.dll"
+          Link="runtime\OcctNative.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\..\external\OcctCSharpBridge\win-x64\OcctNative.dll')" />
+    <None Include="..\..\external\OcctRuntime\win-x64\*.dll"
+          Link="runtime\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('..\..\external\OcctRuntime\win-x64')" />
+</ItemGroup>
+</Project>

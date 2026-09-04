@@ -1,0 +1,35 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="Help_ExampleLabel">示例</sys:String>
+    <sys:String x:Key="ColorDialog_Title">颜色</sys:String>
+    <sys:String x:Key="ColorDialog_Preview">预览</sys:String>
+    <sys:String x:Key="ColorDialog_Hex">十六进制</sys:String>
+    <sys:String x:Key="ColorDialog_Red">红</sys:String>
+    <sys:String x:Key="ColorDialog_Green">绿</sys:String>
+    <sys:String x:Key="ColorDialog_Blue">蓝</sys:String>
+    <sys:String x:Key="Error_UIErrorTitle">界面错误</sys:String>
+    <sys:String x:Key="Error_FatalErrorTitle">严重错误</sys:String>
+    <sys:String x:Key="Help_CommonSolidNote">实体命令用于创建或派生三维实体。标记为表达式输入的尺寸和放置字段既可直接输入数值，也可输入参数名、命名表达式或组合表达式。</sys:String>
+    <sys:String x:Key="Help_CommonProfileNote">轮廓命令在所选草图平面上创建闭合或开放几何。尺寸字段可由参数和表达式驱动，并可被后续实体特征引用。</sys:String>
+    <sys:String x:Key="Help_CommonCurveNote">曲线命令用于创建路径或参考几何。坐标和尺寸字段可由参数和表达式驱动，兼容曲线可被扫掠或组合命令引用。</sys:String>
+    <sys:String x:Key="Help_CommonGroupNote">分组命令用于组织对现有命令的引用；分组不会替换被引用的几何对象。</sys:String>
+
+    <sys:String x:Key="HelpCmd_ExtrudeSolidCommand">通过拉伸已引用的轮廓或曲线创建实体。ProfileId 必须引用已经存在的轮廓/线命令。拉伸距离或方向输入本身也可以使用参数或表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_RevolutionSolidCommand">将已引用轮廓绕配置的轴旋转生成实体。ProfileId 必须引用已经存在的轮廓/线命令，旋转角度用于控制旋转范围。</sys:String>
+    <sys:String x:Key="HelpCmd_SweepSolidCommand">沿 PathId 扫掠 ProfileId 创建实体。轮廓与路径必须先存在；普通线命令和 Helix 均可作为路径，因此可使用螺旋线生成弹簧、螺纹类扫掠几何。</sys:String>
+    <sys:String x:Key="HelpCmd_LoftSolidCommand">按照 SectionIds 的顺序通过多个截面创建过渡实体。截面顺序会影响结果，每个截面都必须引用已经存在的轮廓或曲线。</sys:String>
+    <sys:String x:Key="HelpCmd_BooleanSolidCommand">按照配置的布尔运算组合实体。TargetId 指定基础实体，ToolIds 指定一个或多个工具实体，引用必须指向已经存在的实体命令。</sys:String>
+    <sys:String x:Key="HelpCmd_RoundedRectangleShapeCommand">根据原点、长度、宽度和圆角半径创建闭合平面圆角矩形轮廓。圆角半径不能超过短边的一半，所有数值输入也可以使用参数名或表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_SlotShapeCommand">根据原点、长度和宽度创建闭合平面槽形/胶囊形轮廓。长度必须大于等于宽度，生成的轮廓可被拉伸等实体特征引用。</sys:String>
+    <sys:String x:Key="HelpCmd_HelixLineCommand">根据原点、半径、螺距、圈数和采样精度创建三维螺旋路径。当前以折线路径表示，可直接作为 Sweep 的路径引用。</sys:String>
+    <sys:String x:Key="HelpCmd_PrismSolidCommand">根据边数、半径、高度和放置参数创建正多边形棱柱。边数是整数约束表达式；尺寸输入均可直接填写数值、参数或表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_TorusSolidCommand">根据主半径、副半径及放置参数创建圆环实体。半径和放置字段均支持直接数值或表达式。</sys:String>
+
+    <sys:String x:Key="HelpCmd_MoveCommand">按照配置的 X/Y/Z 向量平移所属命令。向量分量可以直接输入数值或表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_RotateCommand">围绕配置的基点和轴分量旋转所属命令。旋转相关输入可引用参数和表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_MirrorCommand">依据配置点形成的镜像平面对所属命令执行镜像。启用复制时会保留原对象并增加镜像结果。</sys:String>
+    <sys:String x:Key="HelpCmd_LineArrayCommand">沿指定平移向量创建线性阵列。数量为整数约束表达式，间距/向量字段支持表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_RectangleArrayCommand">按照 X/Y 数量和间距创建矩形阵列。阵列数量为整数约束表达式。</sys:String>
+    <sys:String x:Key="HelpCmd_CircleArrayCommand">围绕配置的原点/轴，在指定角度范围内创建圆周阵列。数量和角度均可引用参数或表达式。</sys:String>
+</ResourceDictionary>

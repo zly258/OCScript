@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 8,
+  "id": "b0020000000000000000000000000001",
+  "name": "结构框架柱",
+  "group": "建筑构件",
+  "originName": null,
+  "parameters": [
+    { "name": "ColW", "type": "double", "defaultValue": "500", "group": "柱身尺寸", "description": "结构柱截面宽度 (mm)" },
+    { "name": "ColD", "type": "double", "defaultValue": "500", "group": "柱身尺寸", "description": "结构柱截面深度 (mm)" },
+    { "name": "ColH", "type": "double", "defaultValue": "3000", "group": "柱身尺寸", "description": "结构柱净高 (mm)" },
+    { "name": "CapW", "type": "double", "defaultValue": "750", "group": "节点构造", "description": "柱顶托台宽度 (mm)" },
+    { "name": "CapH", "type": "double", "defaultValue": "180", "group": "节点构造", "description": "柱顶托台厚度 (mm)" },
+    { "name": "BaseW", "type": "double", "defaultValue": "950", "group": "节点构造", "description": "独立基础底板宽度 (mm)" },
+    { "name": "BaseH", "type": "double", "defaultValue": "300", "group": "节点构造", "description": "独立基础底板厚度 (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "BaseX", "type": "double", "expression": "(ColW-BaseW)/2" },
+    { "name": "BaseY", "type": "double", "expression": "(ColD-BaseW)/2" },
+    { "name": "BaseZ", "type": "double", "expression": "-BaseH" },
+    { "name": "CapX", "type": "double", "expression": "(ColW-CapW)/2" },
+    { "name": "CapY", "type": "double", "expression": "(ColD-CapW)/2" },
+    { "name": "CapZ", "type": "double", "expression": "ColH" }
+  ],
+  "commands": [
+    {
+      "id": "c0020000000000000000000000000001",
+      "type": "box-solid",
+      "name": "基础底座",
+      "appearance": { "color": "#757E86" },
+      "values": { "originX": "BaseX", "originY": "BaseY", "originZ": "BaseZ", "length": "BaseW", "width": "BaseW", "height": "BaseH" }
+    },
+    {
+      "id": "c0020000000000000000000000000002",
+      "type": "box-solid",
+      "name": "框架柱身",
+      "appearance": { "color": "#9DA6AD" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "ColW", "width": "ColD", "height": "ColH" }
+    },
+    {
+      "id": "c0020000000000000000000000000003",
+      "type": "box-solid",
+      "name": "柱顶托台",
+      "appearance": { "color": "#88929A" },
+      "values": { "originX": "CapX", "originY": "CapY", "originZ": "CapZ", "length": "CapW", "width": "CapW", "height": "CapH" }
+    },
+    {
+      "id": "c0020000000000000000000000000004",
+      "type": "group",
+      "name": "结构柱组合",
+      "appearance": { "color": "#9DA6AD" },
+      "references": {
+        "commandIds": [
+          "c0020000000000000000000000000001",
+          "c0020000000000000000000000000002",
+          "c0020000000000000000000000000003"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ModelScript.Graphics</AssemblyName>
+    <RootNamespace>ModelScript.Graphics</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ModelScript.Core\ModelScript.Core.csproj" />
+    <ProjectReference Include="..\ModelScript.Editor\ModelScript.Editor.csproj" />
+    <ProjectReference Include="..\ModelScript.ExpressionEngine\ModelScript.ExpressionEngine.csproj" />
+  </ItemGroup>
+</Project>

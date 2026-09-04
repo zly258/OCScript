@@ -1,0 +1,39 @@
+﻿# IDE and user state
+.vs/
+.idea/
+*.rsuser
+*.suo
+*.user
+*.sln.docstates
+*.DotSettings.user
+
+# Build and publish output
+**/bin/
+**/obj/
+artifacts/
+publish/
+*.binlog
+*.log
+
+# Generated external SDKs and native runtimes
+/external/
+
+# Package, archive and diagnostic artifacts
+packages/
+BenchmarkDotNet.Artifacts/
+coverage/
+*.nupkg
+*.snupkg
+*.zip
+*.7z
+*.rar
+*.dmp
+
+# Local tool state
+.workbuddy/
+.localhistory/
+
+# Temporary files
+*.tmp
+*~
+~$*

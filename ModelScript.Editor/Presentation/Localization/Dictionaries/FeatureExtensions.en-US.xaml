@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="Menu_DiscreteArray">Discrete Array</sys:String>
+    <sys:String x:Key="Description_DiscreteArray">Discrete Array</sys:String>
+    <sys:String x:Key="DisplayName_DiscreteOffsets">Offsets</sys:String>
+    <sys:String x:Key="Menu_Fillet">Fillet</sys:String>
+    <sys:String x:Key="Description_Fillet">Fillet</sys:String>
+    <sys:String x:Key="DisplayName_FilletRadius">Radius</sys:String>
+    <sys:String x:Key="Menu_Chamfer">Chamfer</sys:String>
+    <sys:String x:Key="Description_Chamfer">Chamfer</sys:String>
+    <sys:String x:Key="DisplayName_ChamferDistance">Distance</sys:String>
+    <sys:String x:Key="Menu_EdgeFeature">Edge Feature</sys:String>
+    <sys:String x:Key="EdgeFeature_TypeFillet">Fillet</sys:String>
+    <sys:String x:Key="EdgeFeature_TypeChamfer">Chamfer</sys:String>
+    <sys:String x:Key="Category_EdgeFeature">Edge Feature</sys:String>
+    <sys:String x:Key="DisplayName_AllEdges">All Edges</sys:String>
+    <sys:String x:Key="DisplayName_SelectedEdgeCount">Selected Edge Count</sys:String>
+    <sys:String x:Key="DisplayName_SelectionSummary">Scope</sys:String>
+    <sys:String x:Key="DisplayName_NoEdgesSelected">No edges selected (click toolbar to pick)</sys:String>
+
+    <sys:String x:Key="View_HighlightRed">Red Highlight</sys:String>
+    <sys:String x:Key="View_HighlightYellow">Yellow Highlight</sys:String>
+    <sys:String x:Key="Status_HighlightRed">Selection highlight: red.</sys:String>
+    <sys:String x:Key="Status_HighlightYellow">Selection highlight: yellow.</sys:String>
+    <sys:String x:Key="Status_SaveBeforeSwitch">Save the current script before switching or reloading.</sys:String>
+
+    <sys:String x:Key="Button_ExportModel">Export Model</sys:String>
+    <sys:String x:Key="Dialog_ExportModel">Export Model</sys:String>
+    <sys:String x:Key="Runtime_UnsupportedExportExtension">Unsupported model export extension: {0}</sys:String>
+
+    <sys:String x:Key="Menu_SelectFeatureEdges">Select Edges</sys:String>
+    <sys:String x:Key="Menu_SelectFeatureFaces">Select Faces</sys:String>
+    <sys:String x:Key="Menu_ClearFeatureEdges">Clear</sys:String>
+    <sys:String x:Key="Menu_FinishFeatureEdges">Finish</sys:String>
+    <sys:String x:Key="Status_SelectEdgeFeatureTransform">Select an edge feature transform first.</sys:String>
+    <sys:String x:Key="Status_EdgeSelectionUnavailable">Edge/face selection is unavailable for the current scene.</sys:String>
+    <sys:String x:Key="Status_SelectFeatureEdges">Select edges in the scene, then click Finish.</sys:String>
+    <sys:String x:Key="Status_SelectFeatureFaces">Click faces in the scene to add boundary edges, then click Finish.</sys:String>
+    <sys:String x:Key="Status_FeatureEdgesSelected">Selected edges: {0}.</sys:String>
+    <sys:String x:Key="Status_FeatureEdgeSelectionFinished">Edge selection finished and the feature was refreshed.</sys:String>
+
+    <sys:String x:Key="Sample_ArrayPattern">Discrete Array Pattern</sys:String>
+    <sys:String x:Key="Sample_EdgeFeatures">Fillet / Chamfer</sys:String>
+    <sys:String x:Key="Sample_Bracket">Mounting Bracket</sys:String>
+
+    <sys:String x:Key="Help_TreeFunctions">Functions</sys:String>
+    <sys:String x:Key="Help_TreeCommands">Commands</sys:String>
+    <sys:String x:Key="Help_PropertiesBelow">Parameters are listed below. The fx icon marks values that accept expressions.</sys:String>
+
+    <sys:String x:Key="Graphics_UnsupportedTransform">Unsupported transform: {0}</sys:String>
+    <sys:String x:Key="Occt_OperationFillet">fillet</sys:String>
+    <sys:String x:Key="Occt_OperationChamfer">chamfer</sys:String>
+    <sys:String x:Key="Occt_EdgeReferenceUnresolved">The selected edge can no longer be resolved ({0}). Select the edge again.</sys:String>
+</ResourceDictionary>

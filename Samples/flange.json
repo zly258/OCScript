@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 8,
+  "id": "6b6badedf082d6d3514ccff7bbde5d3e",
+  "name": "高颈对焊法兰",
+  "group": "管道构件",
+  "originName": null,
+  "parameters": [
+    { "name": "OuterR", "type": "double", "defaultValue": "300", "group": "法兰盘规格", "description": "法兰盘外半径 (mm)" },
+    { "name": "InnerR", "type": "double", "defaultValue": "140", "group": "法兰盘规格", "description": "中心流体通孔半径 (mm)" },
+    { "name": "PlateT", "type": "double", "defaultValue": "45", "group": "法兰盘规格", "description": "法兰盘基板厚度 (mm)" },
+    { "name": "HubR", "type": "double", "defaultValue": "205", "group": "法兰颈部", "description": "锥颈大端外半径 (mm)" },
+    { "name": "HubH", "type": "double", "defaultValue": "110", "group": "法兰颈部", "description": "高颈总高度 (mm)" },
+    { "name": "FaceR", "type": "double", "defaultValue": "185", "group": "密封面", "description": "突面(RF)密封面外半径 (mm)" },
+    { "name": "FaceH", "type": "double", "defaultValue": "20", "group": "密封面", "description": "突面密封面凸起高度 (mm)" },
+    { "name": "BoltR", "type": "double", "defaultValue": "18", "group": "螺栓孔位", "description": "螺栓通孔半径 (mm)" },
+    { "name": "BoltCircleR", "type": "double", "defaultValue": "235", "group": "螺栓孔位", "description": "螺栓孔分布中心圆半径 (mm)" },
+    { "name": "BoltCount", "type": "integer", "defaultValue": "8", "group": "螺栓孔位", "description": "螺栓孔均布数量" }
+  ],
+  "expressions": [
+    { "name": "Zero", "expression": "0", "type": "double" },
+    { "name": "FullAngle", "expression": "360", "type": "degree" },
+    { "name": "FaceZ", "expression": "HubH", "type": "double" },
+    { "name": "BoltZ", "expression": "-2", "type": "double" },
+    { "name": "BoltH", "expression": "PlateT+4", "type": "double" }
+  ],
+  "commands": [
+    { "id": "82aac7ab94f56a264dd5eb3f51c31b7b", "type": "tube-solid", "name": "法兰盘基板", "appearance": { "color": "#668EAA" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "OuterR", "innerRadius": "InnerR", "height": "PlateT" } },
+    { "id": "e34db44894608a79baac8af23107997b", "type": "tube-solid", "name": "焊接锥颈", "appearance": { "color": "#668EAA" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "HubR", "innerRadius": "InnerR", "height": "HubH" } },
+    { "id": "65a67d578f87d4facb5dfb2ac2830fa5", "type": "tube-solid", "name": "突面密封面", "appearance": { "color": "#789DB6" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "FaceZ", "outerRadius": "FaceR", "innerRadius": "InnerR", "height": "FaceH" } },
+    { "id": "8929d532b2ae3141656aa4a1196a7dfb", "type": "boolean-solid", "name": "盘颈合并", "appearance": { "color": "#668EAA" }, "values": { "booleanType": "union" }, "references": { "targetId": "82aac7ab94f56a264dd5eb3f51c31b7b", "toolIds": ["e34db44894608a79baac8af23107997b"] } },
+    { "id": "5238536f351abadde95cb52058d3a115", "type": "boolean-solid", "name": "法兰本体毛坯", "appearance": { "color": "#668EAA" }, "values": { "booleanType": "union" }, "references": { "targetId": "8929d532b2ae3141656aa4a1196a7dfb", "toolIds": ["65a67d578f87d4facb5dfb2ac2830fa5"] } },
+    {
+      "id": "4077176933087d0d3f68b4a5a79e96f2",
+      "type": "cylinder-solid",
+      "name": "螺栓孔圆周切除",
+      "appearance": { "color": "#C9D1D8" },
+      "values": { "originX": "BoltCircleR", "originY": "Zero", "originZ": "BoltZ", "radius": "BoltR", "height": "BoltH" },
+      "transforms": [{ "type": "circle-array", "name": "螺栓孔圆周阵列", "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "axis": "z", "angle": "FullAngle", "arrayNumber": "BoltCount" } }]
+    },
+    { "id": "b87ef0dae61f0be92ca1ef2018116c0f", "type": "boolean-solid", "name": "法兰总成", "appearance": { "color": "#668EAA" }, "values": { "booleanType": "subtract" }, "references": { "targetId": "5238536f351abadde95cb52058d3a115", "toolIds": ["4077176933087d0d3f68b4a5a79e96f2"] } }
+  ],
+  "placementPoints": []
+}

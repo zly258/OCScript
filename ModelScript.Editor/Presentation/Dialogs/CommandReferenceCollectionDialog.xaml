@@ -1,0 +1,30 @@
+<Window x:Class="ModelScript.Presentation.Dialogs.CommandReferenceCollectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource Dialog_CommandReferences}" Width="760" Height="560" MinWidth="660" MinHeight="450"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="CanResizeWithGrip"
+        Background="{DynamicResource BrushWindowBackground}" FontFamily="{DynamicResource AppFontFamily}" FontSize="13">
+    <Grid Margin="14">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="92"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <TextBox x:Name="TbSearch" Grid.Row="0" Grid.Column="0" Margin="0,0,0,10" Height="30" VerticalContentAlignment="Center" ToolTip="{DynamicResource Hint_SearchCommandReference}"/>
+        <TextBlock Grid.Row="0" Grid.Column="2" Text="{DynamicResource Label_SelectedReferences}" VerticalAlignment="Center" Margin="2,0,0,10" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}"/>
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource PanelCardStyle}">
+            <ListView x:Name="AvailableList" SelectionMode="Extended" BorderThickness="0" Background="{DynamicResource BrushPanelBackground}" Margin="2">
+                <ListView.View><GridView><GridViewColumn Header="{DynamicResource Label_Name}" Width="210" DisplayMemberBinding="{Binding Name}"/><GridViewColumn Header="ID" Width="90" DisplayMemberBinding="{Binding ShortId}"/><GridViewColumn Header="{DynamicResource Label_Type}" Width="150" DisplayMemberBinding="{Binding TypeName}"/></GridView></ListView.View>
+            </ListView>
+        </Border>
+        <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Button x:Name="BtnAdd" Content="{DynamicResource Button_Add}" MinWidth="76" Height="28" Margin="2" ToolTip="{DynamicResource Button_Add}"/>
+            <Button x:Name="BtnRemove" Content="{DynamicResource Button_Remove}" MinWidth="76" Height="28" Margin="2" ToolTip="{DynamicResource Button_Remove}"/>
+            <Button x:Name="BtnUp" Content="{DynamicResource Button_MoveUp}" MinWidth="76" Height="28" Margin="2,10,2,2" ToolTip="{DynamicResource Button_MoveUp}"/>
+            <Button x:Name="BtnDown" Content="{DynamicResource Button_MoveDown}" MinWidth="76" Height="28" Margin="2" ToolTip="{DynamicResource Button_MoveDown}"/>
+        </StackPanel>
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource PanelCardStyle}">
+            <ListView x:Name="SelectedList" SelectionMode="Extended" BorderThickness="0" Background="{DynamicResource BrushPanelBackground}" Margin="2"><ListView.View><GridView><GridViewColumn Header="{DynamicResource Label_Name}" Width="220" DisplayMemberBinding="{Binding Name}"/><GridViewColumn Header="ID" Width="100" DisplayMemberBinding="{Binding ShortId}"/></GridView></ListView.View></ListView>
+        </Border>
+        <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="0,14,0,0" Padding="0,12,0,0" BorderBrush="{DynamicResource BrushDivider}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button x:Name="BtnCancel" Content="{DynamicResource Button_Cancel}" MinWidth="88" IsCancel="True"/><Button x:Name="BtnOk" Content="{DynamicResource Button_OK}" MinWidth="88" Margin="8,0,0,0" IsDefault="True"/></StackPanel>
+        </Border>
+    </Grid>
+</Window>

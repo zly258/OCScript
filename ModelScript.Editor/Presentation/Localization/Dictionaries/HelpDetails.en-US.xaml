@@ -1,0 +1,35 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="Help_ExampleLabel">Example</sys:String>
+    <sys:String x:Key="ColorDialog_Title">Color</sys:String>
+    <sys:String x:Key="ColorDialog_Preview">Preview</sys:String>
+    <sys:String x:Key="ColorDialog_Hex">Hex</sys:String>
+    <sys:String x:Key="ColorDialog_Red">Red</sys:String>
+    <sys:String x:Key="ColorDialog_Green">Green</sys:String>
+    <sys:String x:Key="ColorDialog_Blue">Blue</sys:String>
+    <sys:String x:Key="Error_UIErrorTitle">UI Error</sys:String>
+    <sys:String x:Key="Error_FatalErrorTitle">Fatal Error</sys:String>
+    <sys:String x:Key="Help_CommonSolidNote">Solid commands create or derive 3D bodies. Dimension and placement fields marked as expressions can be entered as literal numbers, parameter names, named expressions, or compound expressions.</sys:String>
+    <sys:String x:Key="Help_CommonProfileNote">Profile commands create planar closed or open geometry on the selected sketch plane. Their dimensional fields can be driven by parameters and expressions and may be referenced by later solid features.</sys:String>
+    <sys:String x:Key="Help_CommonCurveNote">Curve commands create path/reference geometry. Coordinate and dimensional fields can be driven by parameters and expressions; compatible curves may be referenced by sweep or combination commands.</sys:String>
+    <sys:String x:Key="Help_CommonGroupNote">Group commands organize references to existing commands; grouping does not replace the referenced geometry.</sys:String>
+
+    <sys:String x:Key="HelpCmd_ExtrudeSolidCommand">Creates a solid by extruding a referenced profile or curve. ProfileId must resolve to an existing profile/line command. The extrusion input controls the extrusion distance/direction and can itself use parameters or expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_RevolutionSolidCommand">Creates a solid by revolving a referenced profile around the configured axis. ProfileId must resolve to an existing profile/line command. The revolution angle controls the angular sweep.</sys:String>
+    <sys:String x:Key="HelpCmd_SweepSolidCommand">Creates a solid by sweeping ProfileId along PathId. The profile and path must already exist. Line commands and Helix are valid paths, so a helix can be used for spring/thread-like sweep geometry.</sys:String>
+    <sys:String x:Key="HelpCmd_LoftSolidCommand">Creates a transition solid through the ordered SectionIds. Section order is significant; each section must resolve to an existing profile or curve.</sys:String>
+    <sys:String x:Key="HelpCmd_BooleanSolidCommand">Combines solids using the configured Boolean operation. TargetId identifies the base solid and ToolIds identifies one or more tool solids. References must point to existing solid commands.</sys:String>
+    <sys:String x:Key="HelpCmd_RoundedRectangleShapeCommand">Creates a closed planar rounded-rectangle profile from origin, length, width, and corner radius. Corner radius is limited by half of the shorter side. Numeric inputs also accept parameter names and expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_SlotShapeCommand">Creates a closed planar slot/capsule profile from origin, length, and width. Length must be greater than or equal to width. The resulting profile can be referenced by solid features such as Extrude.</sys:String>
+    <sys:String x:Key="HelpCmd_HelixLineCommand">Creates a 3D helical path from origin, radius, pitch, turns, and sampling resolution. It is represented as a polyline path and can be referenced directly by Sweep.</sys:String>
+    <sys:String x:Key="HelpCmd_PrismSolidCommand">Creates a regular-polygon prism from side count, radius, height, and placement inputs. Side count is an integer-constrained expression; dimensional inputs accept numbers, parameters, or expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_TorusSolidCommand">Creates a torus primitive from major radius, minor radius, and placement inputs. Radius and placement fields support direct numbers or expressions.</sys:String>
+
+    <sys:String x:Key="HelpCmd_MoveCommand">Translates the owning command by the configured X/Y/Z vector. Vector components can be numbers or expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_RotateCommand">Rotates the owning command around the configured base point and axis components. Rotation inputs can reference parameters and expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_MirrorCommand">Mirrors the owning command across the plane derived from the configured points. Copy mode keeps the original and adds the mirrored result.</sys:String>
+    <sys:String x:Key="HelpCmd_LineArrayCommand">Creates repeated copies along a translation vector. Count is integer-constrained; spacing/vector fields accept expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_RectangleArrayCommand">Creates a rectangular array using X/Y counts and spacing. Counts are integer-constrained expressions.</sys:String>
+    <sys:String x:Key="HelpCmd_CircleArrayCommand">Creates a circular array around the configured origin/axis over the specified angular span. Count and angle may reference parameters or expressions.</sys:String>
+</ResourceDictionary>

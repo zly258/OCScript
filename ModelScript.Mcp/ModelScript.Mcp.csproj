@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ModelScript.Mcp</AssemblyName>
+    <RootNamespace>ModelScript.Mcp</RootNamespace>
+  </PropertyGroup>
+</Project>

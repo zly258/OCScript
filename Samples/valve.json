@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 8,
+  "id": "2dfbd3044d084d7542e3582a517bee76",
+  "name": "工业球阀",
+  "group": "管道构件",
+  "originName": null,
+  "parameters": [
+    { "name": "BodyR", "type": "double", "defaultValue": "50", "group": "阀体尺寸", "description": "主球形阀体半径 (mm)" },
+    { "name": "NozzleR", "type": "double", "defaultValue": "26", "group": "连接管嘴", "description": "流道接管外半径 (mm)" },
+    { "name": "PipeL", "type": "double", "defaultValue": "50", "group": "连接管嘴", "description": "左右接管伸出长度 (mm)" },
+    { "name": "PipeOffset", "type": "double", "defaultValue": "38", "group": "连接管嘴", "description": "接管相对中心偏移量 (mm)" },
+    { "name": "FlangeR", "type": "double", "defaultValue": "48", "group": "连接法兰", "description": "端部连接法兰半径 (mm)" },
+    { "name": "FlangeT", "type": "double", "defaultValue": "12", "group": "连接法兰", "description": "端部连接法兰厚度 (mm)" },
+    { "name": "FlangeOffset", "type": "double", "defaultValue": "88", "group": "连接法兰", "description": "法兰相对中心偏移量 (mm)" },
+    { "name": "StemSeatR", "type": "double", "defaultValue": "18", "group": "驱动操纵", "description": "阀盖填料函阀座半径 (mm)" },
+    { "name": "StemR", "type": "double", "defaultValue": "7", "group": "驱动操纵", "description": "立式阀杆半径 (mm)" },
+    { "name": "HandleL", "type": "double", "defaultValue": "120", "group": "驱动操纵", "description": "操纵手柄全长 (mm)" },
+    { "name": "HandleW", "type": "double", "defaultValue": "14", "group": "驱动操纵", "description": "操纵手柄宽度 (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "Angle90", "type": "degree", "expression": "90" },
+    { "name": "NegPipeOffset", "type": "double", "expression": "-PipeOffset" },
+    { "name": "NegFlangeOffset", "type": "double", "expression": "-FlangeOffset" },
+    { "name": "HandleX", "type": "double", "expression": "-HandleL/2" },
+    { "name": "HandleY", "type": "double", "expression": "-HandleW/2" }
+  ],
+  "commands": [
+    { "id": "682ecbb248004337830c57363e7a031c", "type": "sphere-solid", "name": "球阀承压阀体", "appearance": { "color": "#4D84A8" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "BodyR" } },
+    { "id": "1ba8cd4773c04c7f9729a4feb8652244", "type": "cylinder-solid", "name": "左侧进水接管", "appearance": { "color": "#66889D" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "NozzleR", "height": "PipeL" }, "transforms": [{ "type": "rotate", "name": "左接管水平旋转", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "-Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "左接管定位", "values": { "vecX": "NegPipeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
+    { "id": "247c8291a6c64386b1c4260c39666603", "type": "cylinder-solid", "name": "左侧连接法兰", "appearance": { "color": "#7E929F" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "FlangeR", "height": "FlangeT" }, "transforms": [{ "type": "rotate", "name": "左法兰水平旋转", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "-Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "左法兰定位", "values": { "vecX": "NegFlangeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
+    { "id": "71b62173cd1a4bc5a38171ed12228c4c", "type": "cylinder-solid", "name": "右侧出水接管", "appearance": { "color": "#66889D" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "NozzleR", "height": "PipeL" }, "transforms": [{ "type": "rotate", "name": "右接管水平旋转", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "右接管定位", "values": { "vecX": "PipeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
+    { "id": "c21c112e54454964b6cf6c424a54eefc", "type": "cylinder-solid", "name": "右侧连接法兰", "appearance": { "color": "#7E929F" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "radius": "FlangeR", "height": "FlangeT" }, "transforms": [{ "type": "rotate", "name": "右法兰水平旋转", "values": { "baseX": "Zero", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }, { "type": "move", "name": "右法兰定位", "values": { "vecX": "FlangeOffset", "vecY": "Zero", "vecZ": "Zero" } }] },
+    { "id": "c2519e527fb048af85323eb60972cd64", "type": "cylinder-solid", "name": "阀盖填料座", "appearance": { "color": "#6C8FA5" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "38", "radius": "StemSeatR", "height": "22" } },
+    { "id": "a536c4d4d033460793c851461f12f265", "type": "cylinder-solid", "name": "操作阀杆", "appearance": { "color": "#AAB2B7" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "55", "radius": "StemR", "height": "35" } },
+    { "id": "7f6c8b0a62434082adaf2e43c5b0be5f", "type": "box-solid", "name": "操纵手柄", "appearance": { "color": "#C75B52" }, "values": { "originX": "HandleX", "originY": "HandleY", "originZ": "90", "length": "HandleL", "width": "HandleW", "height": "8" } },
+    { "id": "3aa95db4fbcd4e50b3e999c006f11668", "type": "group", "name": "工业球阀总成", "appearance": { "color": "#4D84A8" }, "references": { "commandIds": ["682ecbb248004337830c57363e7a031c", "1ba8cd4773c04c7f9729a4feb8652244", "247c8291a6c64386b1c4260c39666603", "71b62173cd1a4bc5a38171ed12228c4c", "c21c112e54454964b6cf6c424a54eefc", "c2519e527fb048af85323eb60972cd64", "a536c4d4d033460793c851461f12f265", "7f6c8b0a62434082adaf2e43c5b0be5f"] } }
+  ],
+  "placementPoints": []
+}

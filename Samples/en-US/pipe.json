@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 8,
+  "id": "b0080000000000000000000000000001",
+  "name": "Straight Pipe",
+  "group": "Piping",
+  "originName": null,
+  "parameters": [
+    { "name": "PipeL", "type": "double", "defaultValue": "1600", "group": "Pipe Body", "description": "Total pipe length (mm)" },
+    { "name": "OuterR", "type": "double", "defaultValue": "80", "group": "Cross Section", "description": "Steel pipe outer radius (mm)" },
+    { "name": "InnerR", "type": "double", "defaultValue": "72", "group": "Cross Section", "description": "Steel pipe inner radius (mm)" },
+    { "name": "InsulR", "type": "double", "defaultValue": "96", "group": "Insulation", "description": "Insulation jacket outer radius (mm)" },
+    { "name": "InsulL", "type": "double", "defaultValue": "1100", "group": "Insulation", "description": "Insulation jacket coverage length (mm)" },
+    { "name": "CollarR", "type": "double", "defaultValue": "88", "group": "Ends", "description": "End collar outer radius (mm)" },
+    { "name": "CollarL", "type": "double", "defaultValue": "40", "group": "Ends", "description": "End collar length (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "InsulZ", "type": "double", "expression": "(PipeL-InsulL)/2" },
+    { "name": "TopCollarZ", "type": "double", "expression": "PipeL-CollarL" }
+  ],
+  "commands": [
+    {
+      "id": "c0080000000000000000000000000001",
+      "type": "tube-solid",
+      "name": "Steel Pipe Body",
+      "appearance": { "color": "#4D7C9E" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "OuterR", "innerRadius": "InnerR", "height": "PipeL" }
+    },
+    {
+      "id": "c0080000000000000000000000000002",
+      "type": "tube-solid",
+      "name": "Thermal Insulation Jacket",
+      "appearance": { "color": "#C89B60" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "InsulZ", "outerRadius": "InsulR", "innerRadius": "OuterR", "height": "InsulL" }
+    },
+    {
+      "id": "c0080000000000000000000000000003",
+      "type": "tube-solid",
+      "name": "Bottom Weld Collar",
+      "appearance": { "color": "#7A868E" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "OuterR", "height": "CollarL" }
+    },
+    {
+      "id": "c0080000000000000000000000000004",
+      "type": "tube-solid",
+      "name": "Top Weld Collar",
+      "appearance": { "color": "#7A868E" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "TopCollarZ", "outerRadius": "CollarR", "innerRadius": "OuterR", "height": "CollarL" }
+    },
+    {
+      "id": "c0080000000000000000000000000005",
+      "type": "group",
+      "name": "Straight Pipe Assembly",
+      "appearance": { "color": "#4D7C9E" },
+      "references": {
+        "commandIds": [
+          "c0080000000000000000000000000001",
+          "c0080000000000000000000000000002",
+          "c0080000000000000000000000000003",
+          "c0080000000000000000000000000004"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

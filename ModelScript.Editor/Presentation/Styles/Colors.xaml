@@ -1,0 +1,73 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="AppFontFamily">Microsoft YaHei UI</FontFamily>
+
+    <Color x:Key="ColorWindowBackground">#F2F4F7</Color>
+    <Color x:Key="ColorSurface">#FFFFFF</Color>
+    <Color x:Key="ColorSurfaceMuted">#F7F9FB</Color>
+    <Color x:Key="ColorPanelHeaderBackground">#F4F7FA</Color>
+    <Color x:Key="ColorRibbonSurface">#F8FAFC</Color>
+    <Color x:Key="ColorDivider">#D6DEE6</Color>
+    <Color x:Key="ColorPanelBorder">#CBD5DE</Color>
+    <Color x:Key="ColorTextPrimary">#22313F</Color>
+    <Color x:Key="ColorTextSecondary">#5B6875</Color>
+    <Color x:Key="ColorTextMuted">#87939F</Color>
+    <Color x:Key="ColorIconPrimary">#586B7D</Color>
+    <Color x:Key="ColorAccent">#2F6F9F</Color>
+    <Color x:Key="ColorAccentHover">#285F89</Color>
+    <Color x:Key="ColorAccentPressed">#214F72</Color>
+    <Color x:Key="ColorAccentSoft">#E5EFF7</Color>
+    <Color x:Key="ColorHover">#EEF3F7</Color>
+    <Color x:Key="ColorSelected">#DFEBF4</Color>
+    <Color x:Key="ColorPressed">#D4E4F0</Color>
+    <Color x:Key="ColorDisabled">#A7B1BA</Color>
+    <Color x:Key="ColorFocus">#6A9FC8</Color>
+    <Color x:Key="ColorViewportBackground">#F8FAFC</Color>
+    <Color x:Key="ColorSuccess">#26865D</Color>
+    <Color x:Key="ColorWarning">#B7791F</Color>
+    <Color x:Key="ColorError">#C74434</Color>
+
+    <Color x:Key="ColorRibbonHover">#EAF1F7</Color>
+    <Color x:Key="ColorRibbonPressed">#DCE9F3</Color>
+    <Color x:Key="ColorRibbonChecked">#E1ECF5</Color>
+    <Color x:Key="ColorRibbonBorder">#B7CBDC</Color>
+
+    <SolidColorBrush x:Key="BrushWindowBackground" Color="{DynamicResource ColorWindowBackground}"/>
+    <SolidColorBrush x:Key="BrushPanelBackground" Color="{DynamicResource ColorSurface}"/>
+    <SolidColorBrush x:Key="BrushSurfaceMuted" Color="{DynamicResource ColorSurfaceMuted}"/>
+    <SolidColorBrush x:Key="BrushPanelHeaderBackground" Color="{DynamicResource ColorPanelHeaderBackground}"/>
+    <SolidColorBrush x:Key="BrushRibbonSurface" Color="{DynamicResource ColorRibbonSurface}"/>
+    <SolidColorBrush x:Key="BrushDivider" Color="{DynamicResource ColorDivider}"/>
+    <SolidColorBrush x:Key="BrushPanelBorder" Color="{DynamicResource ColorPanelBorder}"/>
+    <SolidColorBrush x:Key="BrushTextPrimary" Color="{DynamicResource ColorTextPrimary}"/>
+    <SolidColorBrush x:Key="BrushTextSecondary" Color="{DynamicResource ColorTextSecondary}"/>
+    <SolidColorBrush x:Key="BrushTextMuted" Color="{DynamicResource ColorTextMuted}"/>
+    <SolidColorBrush x:Key="BrushIconPrimary" Color="{DynamicResource ColorIconPrimary}"/>
+    <SolidColorBrush x:Key="BrushAccent" Color="{DynamicResource ColorAccent}"/>
+    <SolidColorBrush x:Key="BrushAccentSoft" Color="{DynamicResource ColorAccentSoft}"/>
+    <SolidColorBrush x:Key="BrushHover" Color="{DynamicResource ColorHover}"/>
+    <SolidColorBrush x:Key="BrushSelectionBackground" Color="{DynamicResource ColorSelected}"/>
+    <SolidColorBrush x:Key="BrushPressedBackground" Color="{DynamicResource ColorPressed}"/>
+    <SolidColorBrush x:Key="BrushDisabledText" Color="{DynamicResource ColorDisabled}"/>
+    <SolidColorBrush x:Key="BrushAccentHover" Color="{DynamicResource ColorAccentHover}"/>
+    <SolidColorBrush x:Key="BrushAccentPressed" Color="{DynamicResource ColorAccentPressed}"/>
+    <SolidColorBrush x:Key="BrushFocus" Color="{DynamicResource ColorFocus}"/>
+    <SolidColorBrush x:Key="BrushViewportBackground" Color="{DynamicResource ColorViewportBackground}"/>
+    <SolidColorBrush x:Key="BrushText" Color="{DynamicResource ColorTextPrimary}"/>
+    <SolidColorBrush x:Key="BrushSuccess" Color="{DynamicResource ColorSuccess}"/>
+    <SolidColorBrush x:Key="BrushWarning" Color="{DynamicResource ColorWarning}"/>
+    <SolidColorBrush x:Key="BrushError" Color="{DynamicResource ColorError}"/>
+    <SolidColorBrush x:Key="BrushRibbonHover" Color="{DynamicResource ColorRibbonHover}"/>
+    <SolidColorBrush x:Key="BrushRibbonPressed" Color="{DynamicResource ColorRibbonPressed}"/>
+    <SolidColorBrush x:Key="BrushRibbonChecked" Color="{DynamicResource ColorRibbonChecked}"/>
+    <SolidColorBrush x:Key="BrushRibbonBorder" Color="{DynamicResource ColorRibbonBorder}"/>
+
+    <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{DynamicResource ColorSurface}"/>
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="{DynamicResource ColorPanelBorder}"/>
+    <SolidColorBrush x:Key="ControlHoverBrush" Color="{DynamicResource ColorHover}"/>
+    <SolidColorBrush x:Key="ControlPressedBrush" Color="{DynamicResource ColorPressed}"/>
+    <SolidColorBrush x:Key="ControlAccentBrush" Color="{DynamicResource ColorAccent}"/>
+    <SolidColorBrush x:Key="ControlTextBrush" Color="{DynamicResource ColorTextPrimary}"/>
+    <SolidColorBrush x:Key="ControlMutedTextBrush" Color="{DynamicResource ColorTextSecondary}"/>
+    <SolidColorBrush x:Key="ControlDisabledBrush" Color="{DynamicResource ColorSurfaceMuted}"/>
+</ResourceDictionary>

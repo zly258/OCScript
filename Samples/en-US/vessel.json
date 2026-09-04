@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 8,
+  "id": "b0150000000000000000000000000001",
+  "name": "Horizontal Pressure Vessel",
+  "group": "Piping",
+  "originName": null,
+  "parameters": [
+    { "name": "ShellR", "type": "double", "defaultValue": "500", "group": "Shell Dimensions", "description": "Vessel shell outer radius (mm)" },
+    { "name": "ShellL", "type": "double", "defaultValue": "2000", "group": "Shell Dimensions", "description": "Vessel straight tangent length (mm)" },
+    { "name": "SaddleW", "type": "double", "defaultValue": "250", "group": "Saddle Supports", "description": "Saddle support base longitudinal width (mm)" },
+    { "name": "SaddleH", "type": "double", "defaultValue": "280", "group": "Saddle Supports", "description": "Saddle support clearance height (mm)" },
+    { "name": "SaddleL", "type": "double", "defaultValue": "900", "group": "Saddle Supports", "description": "Saddle support transverse span (mm)" },
+    { "name": "SaddleSpan", "type": "double", "defaultValue": "1200", "group": "Saddle Supports", "description": "Distance between saddle centers (mm)" },
+    { "name": "ManholeR", "type": "double", "defaultValue": "160", "group": "Top Nozzles", "description": "Top inspection manhole neck radius (mm)" },
+    { "name": "ManholeH", "type": "double", "defaultValue": "160", "group": "Top Nozzles", "description": "Top inspection manhole neck height (mm)" },
+    { "name": "CoverR", "type": "double", "defaultValue": "210", "group": "Top Nozzles", "description": "Manhole blind flange cover radius (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "Angle90", "type": "degree", "expression": "90" },
+    { "name": "NegHalfL", "type": "double", "expression": "-ShellL/2" },
+    { "name": "HalfL", "type": "double", "expression": "ShellL/2" },
+    { "name": "Saddle1X", "type": "double", "expression": "-SaddleSpan/2-SaddleW/2" },
+    { "name": "Saddle2X", "type": "double", "expression": "SaddleSpan/2-SaddleW/2" },
+    { "name": "SaddleY", "type": "double", "expression": "-SaddleL/2" },
+    { "name": "SaddleZ", "type": "double", "expression": "-ShellR-SaddleH" },
+    { "name": "ManholeZ", "type": "double", "expression": "ShellR" },
+    { "name": "CoverZ", "type": "double", "expression": "ShellR+ManholeH" }
+  ],
+  "commands": [
+    {
+      "id": "c0150000000000000000000000000001",
+      "type": "cylinder-solid",
+      "name": "Cylindrical Pressure Shell",
+      "appearance": { "color": "#768E9C" },
+      "values": { "originX": "NegHalfL", "originY": "Zero", "originZ": "Zero", "radius": "ShellR", "height": "ShellL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Horizontal", "values": { "baseX": "NegHalfL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0150000000000000000000000000002",
+      "type": "sphere-solid",
+      "name": "Left Hemispherical Head",
+      "appearance": { "color": "#768E9C" },
+      "values": { "originX": "NegHalfL", "originY": "Zero", "originZ": "Zero", "radius": "ShellR" }
+    },
+    {
+      "id": "c0150000000000000000000000000003",
+      "type": "sphere-solid",
+      "name": "Right Hemispherical Head",
+      "appearance": { "color": "#768E9C" },
+      "values": { "originX": "HalfL", "originY": "Zero", "originZ": "Zero", "radius": "ShellR" }
+    },
+    {
+      "id": "c0150000000000000000000000000004",
+      "type": "box-solid",
+      "name": "Left Saddle Support",
+      "appearance": { "color": "#4A545E" },
+      "values": { "originX": "Saddle1X", "originY": "SaddleY", "originZ": "SaddleZ", "length": "SaddleW", "width": "SaddleL", "height": "SaddleH" }
+    },
+    {
+      "id": "c0150000000000000000000000000005",
+      "type": "box-solid",
+      "name": "Right Saddle Support",
+      "appearance": { "color": "#4A545E" },
+      "values": { "originX": "Saddle2X", "originY": "SaddleY", "originZ": "SaddleZ", "length": "SaddleW", "width": "SaddleL", "height": "SaddleH" }
+    },
+    {
+      "id": "c0150000000000000000000000000006",
+      "type": "cylinder-solid",
+      "name": "Top Inspection Manhole",
+      "appearance": { "color": "#8AA0AE" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "ManholeZ", "radius": "ManholeR", "height": "ManholeH" }
+    },
+    {
+      "id": "c0150000000000000000000000000007",
+      "type": "cylinder-solid",
+      "name": "Manhole Blind Flange Cover",
+      "appearance": { "color": "#9CB2BF" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "CoverZ", "radius": "CoverR", "height": "24" }
+    },
+    {
+      "id": "c0150000000000000000000000000008",
+      "type": "group",
+      "name": "Pressure Vessel Assembly",
+      "appearance": { "color": "#768E9C" },
+      "references": {
+        "commandIds": [
+          "c0150000000000000000000000000001",
+          "c0150000000000000000000000000002",
+          "c0150000000000000000000000000003",
+          "c0150000000000000000000000000004",
+          "c0150000000000000000000000000005",
+          "c0150000000000000000000000000006",
+          "c0150000000000000000000000000007"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

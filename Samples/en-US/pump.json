@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 8,
+  "id": "7db6076cb6b9e37c7ae6f661430e45a5",
+  "name": "Centrifugal Pump Unit",
+  "group": "Piping",
+  "originName": null,
+  "parameters": [
+    { "name": "BaseL", "type": "double", "defaultValue": "2200", "group": "Baseplate", "description": "Common baseplate total length (mm)" },
+    { "name": "BaseW", "type": "double", "defaultValue": "900", "group": "Baseplate", "description": "Common baseplate width (mm)" },
+    { "name": "BaseH", "type": "double", "defaultValue": "100", "group": "Baseplate", "description": "Common baseplate beam height (mm)" },
+    { "name": "CasingR", "type": "double", "defaultValue": "300", "group": "Pump Head", "description": "Volute pump casing radius (mm)" },
+    { "name": "CasingT", "type": "double", "defaultValue": "180", "group": "Pump Head", "description": "Volute pump casing thickness (mm)" },
+    { "name": "MotorR", "type": "double", "defaultValue": "230", "group": "Electric Motor", "description": "Motor frame outer radius (mm)" },
+    { "name": "MotorL", "type": "double", "defaultValue": "850", "group": "Electric Motor", "description": "Motor frame total length (mm)" },
+    { "name": "SuctionR", "type": "double", "defaultValue": "140", "group": "Nozzles", "description": "Horizontal suction nozzle radius (mm)" },
+    { "name": "SuctionL", "type": "double", "defaultValue": "420", "group": "Nozzles", "description": "Horizontal suction nozzle extension (mm)" },
+    { "name": "DischargeR", "type": "double", "defaultValue": "110", "group": "Nozzles", "description": "Vertical discharge nozzle radius (mm)" },
+    { "name": "DischargeH", "type": "double", "defaultValue": "500", "group": "Nozzles", "description": "Vertical discharge nozzle height (mm)" },
+    { "name": "DischargeFlangeT", "type": "double", "defaultValue": "55", "group": "Nozzles", "description": "Discharge flange thickness (mm)" },
+    { "name": "CouplingR", "type": "double", "defaultValue": "80", "group": "Coupling", "description": "Coupling guard outer radius (mm)" },
+    { "name": "CouplingL", "type": "double", "defaultValue": "240", "group": "Coupling", "description": "Coupling guard length (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "Angle90", "type": "degree", "expression": "90" },
+    { "name": "BaseX", "type": "double", "expression": "-BaseL/2" },
+    { "name": "BaseY", "type": "double", "expression": "-BaseW/2" },
+    { "name": "CasingCenterX", "type": "double", "expression": "-BaseL*0.20" },
+    { "name": "CasingStartX", "type": "double", "expression": "CasingCenterX-CasingT/2" },
+    { "name": "CasingEndX", "type": "double", "expression": "CasingCenterX+CasingT/2" },
+    { "name": "CasingZ", "type": "double", "expression": "BaseH+CasingR+80" },
+    { "name": "SuctionStartX", "type": "double", "expression": "CasingStartX-SuctionL+40" },
+    { "name": "CouplingStartX", "type": "double", "expression": "CasingEndX-20" },
+    { "name": "MotorStartX", "type": "double", "expression": "CouplingStartX+CouplingL-20" },
+    { "name": "DischargeZ", "type": "double", "expression": "CasingZ+CasingR*0.72" },
+    { "name": "DischargeFlangeZ", "type": "double", "expression": "DischargeZ+DischargeH" },
+    { "name": "MotorFootX1", "type": "double", "expression": "MotorStartX+MotorL*0.18" },
+    { "name": "MotorFootX2", "type": "double", "expression": "MotorStartX+MotorL*0.66" },
+    { "name": "FootY", "type": "double", "expression": "-MotorR*0.65" },
+    { "name": "FootZ", "type": "double", "expression": "BaseH" },
+    { "name": "FootW", "type": "double", "expression": "MotorR*1.30" }
+  ],
+  "commands": [
+    { "id": "d29736477f952c2612b25fa675de91f8", "type": "box-solid", "name": "Common Baseplate", "appearance": { "color": "#6F7882" }, "values": { "originX": "BaseX", "originY": "BaseY", "originZ": "Zero", "length": "BaseL", "width": "BaseW", "height": "BaseH" } },
+    { "id": "bb1aa00e4a830a36a6498d7188d25ab4", "type": "cylinder-solid", "name": "Volute Pump Casing", "appearance": { "color": "#5B8FAD" }, "values": { "originX": "CasingStartX", "originY": "Zero", "originZ": "CasingZ", "radius": "CasingR", "height": "CasingT" }, "transforms": [{ "type": "rotate", "name": "Rotate Casing Horizontal", "values": { "baseX": "CasingStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
+    { "id": "ce139b0473693945471cdfd170dc7e8f", "type": "cylinder-solid", "name": "Electric Motor", "appearance": { "color": "#527A9B" }, "values": { "originX": "MotorStartX", "originY": "Zero", "originZ": "CasingZ", "radius": "MotorR", "height": "MotorL" }, "transforms": [{ "type": "rotate", "name": "Rotate Motor Horizontal", "values": { "baseX": "MotorStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
+    { "id": "bb6a05f71b1b669727421a608b46b2ed", "type": "cylinder-solid", "name": "Drive Coupling", "appearance": { "color": "#A8ADB1" }, "values": { "originX": "CouplingStartX", "originY": "Zero", "originZ": "CasingZ", "radius": "CouplingR", "height": "CouplingL" }, "transforms": [{ "type": "rotate", "name": "Rotate Coupling Horizontal", "values": { "baseX": "CouplingStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
+    { "id": "21dd39beb590650f302cc8578bc05b85", "type": "tube-solid", "name": "Axial Suction Nozzle", "appearance": { "color": "#7DA7BE" }, "values": { "originX": "SuctionStartX", "originY": "Zero", "originZ": "CasingZ", "outerRadius": "SuctionR", "innerRadius": "SuctionR*0.78", "height": "SuctionL" }, "transforms": [{ "type": "rotate", "name": "Rotate Suction Horizontal", "values": { "baseX": "SuctionStartX", "baseY": "Zero", "baseZ": "CasingZ", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }] },
+    { "id": "c9cc90172849e2a38e38caf61d9c7fd5", "type": "tube-solid", "name": "Vertical Discharge Nozzle", "appearance": { "color": "#7DA7BE" }, "values": { "originX": "CasingCenterX", "originY": "Zero", "originZ": "DischargeZ", "outerRadius": "DischargeR", "innerRadius": "DischargeR*0.76", "height": "DischargeH" } },
+    { "id": "538ecec81cd5c915d44456aed87e96b9", "type": "tube-solid", "name": "Discharge Connection Flange", "appearance": { "color": "#A8ADB1" }, "values": { "originX": "CasingCenterX", "originY": "Zero", "originZ": "DischargeFlangeZ", "outerRadius": "DischargeR*1.45", "innerRadius": "DischargeR", "height": "DischargeFlangeT" } },
+    { "id": "b60d59b2a293cb9e8555d24950f239aa", "type": "box-solid", "name": "Pump Support Foot", "appearance": { "color": "#59636C" }, "values": { "originX": "CasingStartX", "originY": "-CasingR*0.55", "originZ": "BaseH", "length": "CasingT", "width": "CasingR*1.10", "height": "80" } },
+    { "id": "79e4d3f8806e50a2e11999255fd3d662", "type": "box-solid", "name": "Motor Front Mounting Foot", "appearance": { "color": "#59636C" }, "values": { "originX": "MotorFootX1", "originY": "FootY", "originZ": "FootZ", "length": "160", "width": "FootW", "height": "150" } },
+    { "id": "7451c875e9cd3f39eab6ea74d97e5215", "type": "box-solid", "name": "Motor Rear Mounting Foot", "appearance": { "color": "#59636C" }, "values": { "originX": "MotorFootX2", "originY": "FootY", "originZ": "FootZ", "length": "160", "width": "FootW", "height": "150" } },
+    {
+      "id": "c0160000000000000000000000000001",
+      "type": "group",
+      "name": "Centrifugal Pump Package",
+      "appearance": { "color": "#5B8FAD" },
+      "references": {
+        "commandIds": [
+          "d29736477f952c2612b25fa675de91f8",
+          "bb1aa00e4a830a36a6498d7188d25ab4",
+          "ce139b0473693945471cdfd170dc7e8f",
+          "bb6a05f71b1b669727421a608b46b2ed",
+          "21dd39beb590650f302cc8578bc05b85",
+          "c9cc90172849e2a38e38caf61d9c7fd5",
+          "538ecec81cd5c915d44456aed87e96b9",
+          "b60d59b2a293cb9e8555d24950f239aa",
+          "79e4d3f8806e50a2e11999255fd3d662",
+          "7451c875e9cd3f39eab6ea74d97e5215"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

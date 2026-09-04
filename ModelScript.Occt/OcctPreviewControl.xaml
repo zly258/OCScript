@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="ModelScript.Occt.OcctPreviewControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:occt="clr-namespace:OcctNet;assembly=OcctNet.Wpf"
+             MinWidth="360" MinHeight="300">
+    <Border Background="#20262E" BorderBrush="#AEB7C2" BorderThickness="1">
+        <occt:OcctWpfViewport x:Name="Viewport" />
+    </Border>
+</UserControl>

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 8,
+  "id": "b0110000000000000000000000000001",
+  "name": "Equal Tee",
+  "group": "Piping",
+  "originName": null,
+  "parameters": [
+    { "name": "MainL", "type": "double", "defaultValue": "360", "group": "Overall Dimensions", "description": "Horizontal main run length (mm)" },
+    { "name": "BranchH", "type": "double", "defaultValue": "180", "group": "Overall Dimensions", "description": "Vertical branch center height (mm)" },
+    { "name": "PipeR", "type": "double", "defaultValue": "55", "group": "Pipe Sizing", "description": "Pipe outer radius (mm)" },
+    { "name": "InnerR", "type": "double", "defaultValue": "48", "group": "Pipe Sizing", "description": "Pipe inner radius (mm)" },
+    { "name": "CollarR", "type": "double", "defaultValue": "65", "group": "Ends", "description": "End weld collar outer radius (mm)" },
+    { "name": "CollarL", "type": "double", "defaultValue": "18", "group": "Ends", "description": "End weld collar thickness (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "type": "double", "expression": "0" },
+    { "name": "Angle90", "type": "degree", "expression": "90" },
+    { "name": "HalfMainL", "type": "double", "expression": "MainL/2" },
+    { "name": "NegHalfMainL", "type": "double", "expression": "-MainL/2" },
+    { "name": "CollarRightX", "type": "double", "expression": "MainL/2-CollarL" },
+    { "name": "TopCollarZ", "type": "double", "expression": "BranchH-CollarL" }
+  ],
+  "commands": [
+    {
+      "id": "c0110000000000000000000000000001",
+      "type": "tube-solid",
+      "name": "Main Run Pipe",
+      "appearance": { "color": "#4B7A98" },
+      "values": { "originX": "NegHalfMainL", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "MainL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Main Horizontal", "values": { "baseX": "NegHalfMainL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0110000000000000000000000000002",
+      "type": "tube-solid",
+      "name": "Branch Pipe",
+      "appearance": { "color": "#4B7A98" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "outerRadius": "PipeR", "innerRadius": "InnerR", "height": "BranchH" }
+    },
+    {
+      "id": "c0110000000000000000000000000003",
+      "type": "tube-solid",
+      "name": "Left Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "NegHalfMainL", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Left Collar", "values": { "baseX": "NegHalfMainL", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0110000000000000000000000000004",
+      "type": "tube-solid",
+      "name": "Right Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "CollarRightX", "originY": "Zero", "originZ": "Zero", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" },
+      "transforms": [{ "type": "rotate", "name": "Rotate Right Collar", "values": { "baseX": "CollarRightX", "baseY": "Zero", "baseZ": "Zero", "vecX": "Zero", "vecY": "Angle90", "vecZ": "Zero" } }]
+    },
+    {
+      "id": "c0110000000000000000000000000005",
+      "type": "tube-solid",
+      "name": "Branch Weld Collar",
+      "appearance": { "color": "#768692" },
+      "values": { "originX": "Zero", "originY": "Zero", "originZ": "TopCollarZ", "outerRadius": "CollarR", "innerRadius": "PipeR", "height": "CollarL" }
+    },
+    {
+      "id": "c0110000000000000000000000000006",
+      "type": "group",
+      "name": "Equal Tee Assembly",
+      "appearance": { "color": "#4B7A98" },
+      "references": {
+        "commandIds": [
+          "c0110000000000000000000000000001",
+          "c0110000000000000000000000000002",
+          "c0110000000000000000000000000003",
+          "c0110000000000000000000000000004",
+          "c0110000000000000000000000000005"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

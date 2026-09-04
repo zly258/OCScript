@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ModelScript</AssemblyName>
+    <RootNamespace>ModelScript.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ModelScript.Editor\ModelScript.Editor.csproj" />
+    <ProjectReference Include="..\ModelScript.Occt\ModelScript.Occt.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\external\OcctCSharpBridge\win-x64\OcctNative.dll"
+          Link="runtime\OcctNative.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Condition="Exists('..\external\OcctCSharpBridge\win-x64\OcctNative.dll')" />
+    <None Include="..\external\OcctRuntime\win-x64\*.dll"
+          Link="runtime\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Condition="Exists('..\external\OcctRuntime\win-x64')" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Samples\**\*.json"
+             Link="Samples\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

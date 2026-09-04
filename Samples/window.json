@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 8,
+  "id": "3896d76f5da1bdb67e276f4e7efc80fd",
+  "name": "参数化双扇窗",
+  "group": "建筑构件",
+  "originName": null,
+  "parameters": [
+    { "name": "W", "type": "double", "defaultValue": "1600", "group": "窗洞尺寸", "description": "窗洞开间宽度 (mm)" },
+    { "name": "H", "type": "double", "defaultValue": "1400", "group": "窗洞尺寸", "description": "窗洞总高度 (mm)" },
+    { "name": "Frame", "type": "double", "defaultValue": "70", "group": "边框构造", "description": "边框立挺宽度 (mm)" },
+    { "name": "Depth", "type": "double", "defaultValue": "100", "group": "边框构造", "description": "窗框截面进深 (mm)" },
+    { "name": "Mullion", "type": "double", "defaultValue": "55", "group": "边框构造", "description": "中梃立柱宽度 (mm)" },
+    { "name": "GlassT", "type": "double", "defaultValue": "16", "group": "玻璃扇面", "description": "中空玻璃厚度 (mm)" }
+  ],
+  "expressions": [
+    { "name": "Zero", "expression": "0", "type": "double" },
+    { "name": "RightX", "expression": "W-Frame", "type": "double" },
+    { "name": "TopZ", "expression": "H-Frame", "type": "double" },
+    { "name": "MidX", "expression": "W/2-Mullion/2", "type": "double" },
+    { "name": "GlassY", "expression": "(Depth-GlassT)/2", "type": "double" },
+    { "name": "GlassZ", "expression": "Frame", "type": "double" },
+    { "name": "GlassW", "expression": "(W-2*Frame-Mullion)/2", "type": "double" },
+    { "name": "GlassH", "expression": "H-2*Frame", "type": "double" },
+    { "name": "RightGlassX", "expression": "Frame+GlassW+Mullion", "type": "double" },
+    { "name": "FrameBeamL", "expression": "W-2*Frame", "type": "double" }
+  ],
+  "commands": [
+    { "id": "9e60445812958c2070bdb0294e44cfe9", "type": "box-solid", "name": "左边框立挺", "appearance": { "color": "#727B83" }, "values": { "originX": "Zero", "originY": "Zero", "originZ": "Zero", "length": "Frame", "width": "Depth", "height": "H" } },
+    { "id": "2088acd6be8be74be33c85de9a11c193", "type": "box-solid", "name": "右边框立挺", "appearance": { "color": "#727B83" }, "values": { "originX": "RightX", "originY": "Zero", "originZ": "Zero", "length": "Frame", "width": "Depth", "height": "H" } },
+    { "id": "b116d1bc9b97a2d1436bc327f969ec65", "type": "box-solid", "name": "下槛横梁", "appearance": { "color": "#727B83" }, "values": { "originX": "Frame", "originY": "Zero", "originZ": "Zero", "length": "FrameBeamL", "width": "Depth", "height": "Frame" } },
+    { "id": "1f5da0f7fe0a4ed4a64f44a2cdcbd2c1", "type": "box-solid", "name": "上框横梁", "appearance": { "color": "#727B83" }, "values": { "originX": "Frame", "originY": "Zero", "originZ": "TopZ", "length": "FrameBeamL", "width": "Depth", "height": "Frame" } },
+    { "id": "7e577ec80233a14dde2999e3fd29025f", "type": "box-solid", "name": "中梃立柱", "appearance": { "color": "#727B83" }, "values": { "originX": "MidX", "originY": "Zero", "originZ": "Frame", "length": "Mullion", "width": "Depth", "height": "GlassH" } },
+    { "id": "296064b932782d1ec8b2e5096c337726", "type": "box-solid", "name": "左侧中空玻璃", "appearance": { "color": "#85B8D0" }, "values": { "originX": "Frame", "originY": "GlassY", "originZ": "GlassZ", "length": "GlassW", "width": "GlassT", "height": "GlassH" } },
+    { "id": "a57eb91bde877eff79300c835ae8273d", "type": "box-solid", "name": "右侧中空玻璃", "appearance": { "color": "#85B8D0" }, "values": { "originX": "RightGlassX", "originY": "GlassY", "originZ": "GlassZ", "length": "GlassW", "width": "GlassT", "height": "GlassH" } },
+    {
+      "id": "d0070000000000000000000000000001",
+      "type": "group",
+      "name": "双扇窗组合",
+      "appearance": { "color": "#727B83" },
+      "references": {
+        "commandIds": [
+          "9e60445812958c2070bdb0294e44cfe9",
+          "2088acd6be8be74be33c85de9a11c193",
+          "b116d1bc9b97a2d1436bc327f969ec65",
+          "1f5da0f7fe0a4ed4a64f44a2cdcbd2c1",
+          "7e577ec80233a14dde2999e3fd29025f",
+          "296064b932782d1ec8b2e5096c337726",
+          "a57eb91bde877eff79300c835ae8273d"
+        ]
+      }
+    }
+  ],
+  "placementPoints": []
+}

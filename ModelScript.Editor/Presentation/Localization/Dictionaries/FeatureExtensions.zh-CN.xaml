@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <sys:String x:Key="Menu_DiscreteArray">离散阵列</sys:String>
+    <sys:String x:Key="Description_DiscreteArray">离散阵列</sys:String>
+    <sys:String x:Key="DisplayName_DiscreteOffsets">偏移位置</sys:String>
+    <sys:String x:Key="Menu_Fillet">圆角</sys:String>
+    <sys:String x:Key="Description_Fillet">圆角</sys:String>
+    <sys:String x:Key="DisplayName_FilletRadius">圆角半径</sys:String>
+    <sys:String x:Key="Menu_Chamfer">倒角</sys:String>
+    <sys:String x:Key="Description_Chamfer">倒角</sys:String>
+    <sys:String x:Key="DisplayName_ChamferDistance">倒角距离</sys:String>
+    <sys:String x:Key="Menu_EdgeFeature">边特征</sys:String>
+    <sys:String x:Key="EdgeFeature_TypeFillet">圆角</sys:String>
+    <sys:String x:Key="EdgeFeature_TypeChamfer">倒角</sys:String>
+    <sys:String x:Key="Category_EdgeFeature">边特征</sys:String>
+    <sys:String x:Key="DisplayName_AllEdges">所有边</sys:String>
+    <sys:String x:Key="DisplayName_SelectedEdgeCount">已选边数量</sys:String>
+    <sys:String x:Key="DisplayName_SelectionSummary">作用范围</sys:String>
+    <sys:String x:Key="DisplayName_NoEdgesSelected">未选边 (点击上方工具栏选边/选面)</sys:String>
+
+    <sys:String x:Key="View_HighlightRed">红色高亮</sys:String>
+    <sys:String x:Key="View_HighlightYellow">黄色高亮</sys:String>
+    <sys:String x:Key="Status_HighlightRed">场景选择高亮：红色。</sys:String>
+    <sys:String x:Key="Status_HighlightYellow">场景选择高亮：黄色。</sys:String>
+    <sys:String x:Key="Status_SaveBeforeSwitch">当前脚本有未保存修改，请先保存后再切换或重新加载。</sys:String>
+
+    <sys:String x:Key="Button_ExportModel">导出模型</sys:String>
+    <sys:String x:Key="Dialog_ExportModel">导出模型</sys:String>
+    <sys:String x:Key="Runtime_UnsupportedExportExtension">不支持的模型导出后缀：{0}</sys:String>
+
+    <sys:String x:Key="Menu_SelectFeatureEdges">选边</sys:String>
+    <sys:String x:Key="Menu_SelectFeatureFaces">选面</sys:String>
+    <sys:String x:Key="Menu_ClearFeatureEdges">清空</sys:String>
+    <sys:String x:Key="Menu_FinishFeatureEdges">完成</sys:String>
+    <sys:String x:Key="Status_SelectEdgeFeatureTransform">请先选择边特征变换。</sys:String>
+    <sys:String x:Key="Status_EdgeSelectionUnavailable">当前场景无法进行边/面选择。</sys:String>
+    <sys:String x:Key="Status_SelectFeatureEdges">请在场景中点选边，然后点击“完成”。</sys:String>
+    <sys:String x:Key="Status_SelectFeatureFaces">请在场景中点击面（自动添加其所有周界边），然后点击“完成”。</sys:String>
+    <sys:String x:Key="Status_FeatureEdgesSelected">已选择 {0} 条边。</sys:String>
+    <sys:String x:Key="Status_FeatureEdgeSelectionFinished">边选择完成，特征已刷新。</sys:String>
+
+    <sys:String x:Key="Sample_ArrayPattern">离散阵列示例</sys:String>
+    <sys:String x:Key="Sample_EdgeFeatures">圆角 / 倒角示例</sys:String>
+    <sys:String x:Key="Sample_Bracket">安装支架示例</sys:String>
+
+    <sys:String x:Key="Help_TreeFunctions">函数</sys:String>
+    <sys:String x:Key="Help_TreeCommands">命令</sys:String>
+    <sys:String x:Key="Help_PropertiesBelow">具体参数见下方；带 fx 图标的参数支持直接输入表达式。</sys:String>
+
+    <sys:String x:Key="Graphics_UnsupportedTransform">不支持的变换：{0}</sys:String>
+    <sys:String x:Key="Occt_OperationFillet">圆角</sys:String>
+    <sys:String x:Key="Occt_OperationChamfer">倒角</sys:String>
+    <sys:String x:Key="Occt_EdgeReferenceUnresolved">已选择的边无法继续解析（{0}），请重新选择该边。</sys:String>
+</ResourceDictionary>

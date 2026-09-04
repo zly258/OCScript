@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>Library</OutputType>
+    <AssemblyName>ModelScript.Editor</AssemblyName>
+    <RootNamespace>ModelScript</RootNamespace>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Page Include="App.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\Strings.en-US.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\Strings.zh-CN.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\ParameterPreview.en-US.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\ParameterPreview.zh-CN.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\ExpressionHelp.en-US.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\ExpressionHelp.zh-CN.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\HelpDetails.en-US.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\HelpDetails.zh-CN.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\FeatureExtensions.en-US.xaml" />
+    <Page Include="Presentation\Localization\Dictionaries\FeatureExtensions.zh-CN.xaml" />
+    <Page Include="Presentation\Styles\Colors.xaml" />
+    <Page Include="Presentation\Styles\Branding.xaml" />
+    <Page Include="Presentation\Styles\CommonControls.xaml" />
+    <Page Include="Presentation\Styles\AdvancedControls.xaml" />
+    <Page Include="Presentation\Styles\GridSplitter.xaml" />
+    <Page Include="Presentation\Styles\TreeView.xaml" />
+    <Page Include="Presentation\Ribbon\Ribbon.xaml" />
+    <Page Include="Presentation\Windows\ModelEditorWindow.xaml" />
+    <Page Include="Presentation\Windows\ParameterSettingDialog.xaml" />
+    <Page Include="Presentation\Windows\HelpWindow.xaml" />
+    <Page Include="Presentation\Dialogs\ExpressionEditorDialog.xaml" />
+    <Page Include="Presentation\Dialogs\CommandReferenceCollectionDialog.xaml" />
+  </ItemGroup>
+<ItemGroup>
+    <ProjectReference Include="..\ModelScript.Core\ModelScript.Core.csproj" />
+    <ProjectReference Include="..\ModelScript.ExpressionEngine\ModelScript.ExpressionEngine.csproj" />
+  </ItemGroup>
+</Project>
