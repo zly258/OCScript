@@ -17,6 +17,14 @@ ModelScript 是一款基于 WPF 与 Open CASCADE Technology（OCCT）的 Windows
 - 统一导出 STEP / IGES。
 - 简体中文与英文界面。
 
+## 界面截图
+
+本分支是基于 **Avalonia** 的 Windows x64 编辑器。以下位置预留给中文 Avalonia 界面截图，按指定路径放入图片即可显示。
+
+![wpf 中文界面](docs/screenshots/wpf-zh-CN.png)
+
+英文截图使用 `docs/screenshots/wpf-en-US.png`，由 [English documentation](README.md) 引用。本分支只需这两张截图。
+
 ## 环境要求
 
 | 组件 | 要求 |

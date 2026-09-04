@@ -19,12 +19,15 @@ namespace ModelScript.Presentation.Tree
         private static readonly ConditionalWeakTable<TreeNodeHeader, TreeViewItem> HeaderOwners = new();
         private static int _checkCascadeDepth;
 
-        public static void SetHeader(TreeViewItem item, string text) => SetHeader(item, text, true);
-        public static void SetHeader(TreeViewItem item, string text, bool isCheckable)
+        public static void SetHeader(TreeViewItem item, string text) => SetHeaderCore(item, text, true, true);
+        public static void SetHeader(TreeViewItem item, string text, bool isCheckable) => SetHeaderCore(item, text, isCheckable, true);
+        public static void SetSingleColumnHeader(TreeViewItem item, string text, bool isCheckable) => SetHeaderCore(item, text, isCheckable, false);
+
+        private static void SetHeaderCore(TreeViewItem item, string text, bool isCheckable, bool showType)
         {
             if (item == null) return;
             string name = text ?? string.Empty;
-            string type = GetTypeText(item.Tag);
+            string type = showType ? GetTypeText(item.Tag) : string.Empty;
             if (item.Header is TreeNodeHeader header)
             {
                 header.NameText = name;

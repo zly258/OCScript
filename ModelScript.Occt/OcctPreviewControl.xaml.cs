@@ -8,6 +8,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace ModelScript.Occt
 {
@@ -220,6 +221,11 @@ namespace ModelScript.Occt
                 });
             }
             SynchronizeScene(_pendingItems, null, fit: true);
+            Dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(() =>
+            {
+                if (IsViewportReady)
+                    Viewport.RefreshNativeView();
+            }));
         }
 
         private void SynchronizeScene(OcctPreviewItem[] items, HashSet<string> branchFilter, bool fit)

@@ -129,14 +129,23 @@
 
     <Style TargetType="{x:Type ribbon:RibbonGroup}">
         <Setter Property="Margin" Value="0"/>
-        <Setter Property="Padding" Value="4,1"/>
+        <Setter Property="Padding" Value="3,1"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ribbon:RibbonGroup}">
                     <Border BorderBrush="{DynamicResource BrushDivider}" BorderThickness="0,0,1,0" Padding="{TemplateBinding Padding}" Margin="0,1">
                         <Grid><Grid.RowDefinitions><RowDefinition Height="88"/><RowDefinition Height="16"/></Grid.RowDefinitions>
-                            <ItemsPresenter Grid.Row="0" VerticalAlignment="Stretch" HorizontalAlignment="Left"/>
-                            <TextBlock Grid.Row="1" Text="{TemplateBinding Header}" Foreground="{DynamicResource BrushTextMuted}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="1,0"/>
+                            <ItemsPresenter x:Name="GroupItems" Grid.Row="0" VerticalAlignment="Stretch" HorizontalAlignment="Left"/>
+                            <TextBlock Grid.Row="1"
+                                       Width="{Binding ActualWidth, ElementName=GroupItems}"
+                                       Text="{TemplateBinding Header}"
+                                       Foreground="{DynamicResource BrushTextMuted}"
+                                       FontSize="10"
+                                       HorizontalAlignment="Left"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"
+                                       Margin="1,0"/>
                         </Grid>
                     </Border>
                 </ControlTemplate>
@@ -148,7 +157,8 @@
     <Style TargetType="{x:Type ribbon:RibbonButton}">
         <Setter Property="Height" Value="27"/>
         <Setter Property="Margin" Value="0"/>
-        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="5,0"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -174,7 +184,8 @@
     <Style TargetType="{x:Type ribbon:RibbonToggleButton}">
         <Setter Property="Height" Value="27"/>
         <Setter Property="Margin" Value="0"/>
-        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="5,0"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>

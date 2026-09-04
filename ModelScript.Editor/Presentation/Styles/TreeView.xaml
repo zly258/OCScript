@@ -5,7 +5,7 @@
         <Grid MinHeight="27" VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="84"/>
+                <ColumnDefinition x:Name="TypeColumn" Width="84"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
@@ -27,6 +27,9 @@
                 <Setter TargetName="NodeCheckBox" Property="Visibility" Value="Collapsed"/>
                 <Setter TargetName="CheckColumn" Property="Width" Value="0"/>
                 <Setter TargetName="NameTextBlock" Property="FontWeight" Value="SemiBold"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding TypeText}" Value="">
+                <Setter TargetName="TypeColumn" Property="Width" Value="0"/>
             </DataTrigger>
         </DataTemplate.Triggers>
     </DataTemplate>

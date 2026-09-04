@@ -17,6 +17,14 @@ ModelScript is a Windows x64 parametric CAD editor built with WPF and Open CASCA
 - STEP / IGES export.
 - English and Simplified Chinese UI.
 
+## UI screenshot
+
+This branch contains the **Avalonia** editor for Windows x64. The screenshot below is reserved for the English Avalonia UI; add your image at the indicated path.
+
+![wpf editor — English](docs/screenshots/wpf-en-US.png)
+
+Use `docs/screenshots/wpf-zh-CN.png` for the Chinese UI shown in [简体中文文档](README.zh-CN.md). This branch needs only these two screenshots.
+
 ## Requirements
 
 | Component | Requirement |

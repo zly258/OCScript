@@ -22,7 +22,7 @@ namespace ModelScript.Presentation.Tree.Builders
                 Tag = "ScriptsRoot",
                 FontWeight = FontWeights.Bold
             };
-            TreeNodeHeaderService.SetHeader(rootNode, ModelScript.Localization.LanguageManager.Instance.GetString("Scripts"), false);
+            TreeNodeHeaderService.SetSingleColumnHeader(rootNode, ModelScript.Localization.LanguageManager.Instance.GetString("Scripts"), false);
             treeView.Items.Add(rootNode);
 
             SortedDictionary<string, List<ScriptInfo>> scriptDict = new SortedDictionary<string, List<ScriptInfo>>();
@@ -49,7 +49,7 @@ namespace ModelScript.Presentation.Tree.Builders
                 if (!nodeDict.TryGetValue(key, out groupNode))
                 {
                     groupNode = new TreeViewItem();
-                    TreeNodeHeaderService.SetHeader(groupNode, key, true);
+                    TreeNodeHeaderService.SetSingleColumnHeader(groupNode, key, true);
                     rootNode.Items.Add(groupNode);
                     nodeDict[key] = groupNode;
                 }
@@ -60,7 +60,7 @@ namespace ModelScript.Presentation.Tree.Builders
                     {
                         Tag = scriptInfo
                     };
-                    TreeNodeHeaderService.SetHeader(scriptItem, scriptInfo.Name, true);
+                    TreeNodeHeaderService.SetSingleColumnHeader(scriptItem, scriptInfo.Name, true);
                     groupNode.Items.Add(scriptItem);
                 }
             }
@@ -87,7 +87,7 @@ namespace ModelScript.Presentation.Tree.Builders
                 }
 
                 TreeViewItem groupNode = new TreeViewItem();
-                TreeNodeHeaderService.SetHeader(groupNode, level, true);
+                TreeNodeHeaderService.SetSingleColumnHeader(groupNode, level, true);
                 if (i == 0)
                     rootNode.Items.Add(groupNode);
                 else if (curGroupNode != null)
@@ -101,4 +101,3 @@ namespace ModelScript.Presentation.Tree.Builders
         }
     }
 }
-

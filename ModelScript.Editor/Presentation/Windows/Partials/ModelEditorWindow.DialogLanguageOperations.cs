@@ -77,7 +77,7 @@ namespace ModelScript.Presentation.Windows
         private void RefreshScriptRootLocalizedHeader()
         {
             if (TvScripts.Items.Count > 0 && TvScripts.Items[0] is TreeViewItem root)
-                TreeNodeHeaderService.SetHeader(root, LanguageManager.Instance.GetString("Scripts"), false);
+                TreeNodeHeaderService.SetSingleColumnHeader(root, LanguageManager.Instance.GetString("Scripts"), false);
         }
 
         private static void RefreshScriptTreeLocalizedHeaders(ItemCollection items)
@@ -90,7 +90,7 @@ namespace ModelScript.Presentation.Windows
                 if (item is not TreeViewItem treeItem)
                     continue;
 
-                TreeNodeHeaderService.SetHeader(treeItem, TreeNodeHeaderService.GetText(treeItem),
+                TreeNodeHeaderService.SetSingleColumnHeader(treeItem, TreeNodeHeaderService.GetText(treeItem),
                     treeItem.Header is not TreeNodeHeader header || header.IsCheckable);
 
                 RefreshScriptTreeLocalizedHeaders(treeItem.Items);
