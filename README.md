@@ -4,6 +4,8 @@
 
 ModelScript is a Windows x64 parametric CAD editor built with WPF and Open CASCADE Technology (OCCT). It uses a strict JSON document model, typed parameters and expressions, command-local transforms, and an OCCT-backed preview/export pipeline.
 
+> **Dependency notice:** ModelScript depends on **OcctCSharpBridge** (version 3.0, ABI 5 shared Binary SDK) as the OCCT interop layer. All OCCT access goes through the Bridge assemblies `OcctNet.dll` and `OcctNet.Wpf.dll` plus its native `OcctNative.dll`. ModelScript does not build, vendor, or cache Bridge binaries — it requires the Bridge SDK to be installed on the machine before it can build or run. See [Bridge SDK and build](#bridge-sdk-and-build).
+
 ## Main capabilities
 
 - Typed parameters and expressions: `Double`, `Integer`, `Degree`, `String`, and `Boolean`.
@@ -34,11 +36,17 @@ Use `docs/screenshots/wpf-zh-CN.png` for the Chinese UI shown in [简体中文�
 | Target framework | `net10.0-windows7.0` |
 | C# | 14 |
 | Geometry kernel | OCCT 7.9.0 |
-| Bridge | OcctCSharpBridge 3.0, ABI 5 shared Binary SDK |
+| **Required dependency** | **OcctCSharpBridge 3.0, ABI 5 shared Binary SDK (must be installed before building or running)** |
 
 ## Bridge SDK and build
 
 ModelScript consumes the machine-installed OcctCSharpBridge SDK directly. It no longer clones, rebuilds, synchronizes, or caches Bridge binaries under this repository.
+
+The Bridge SDK is a hard build-time and runtime dependency, not an optional component:
+
+- `OcctNet.dll` and `OcctNet.Wpf.dll` are referenced from `$(OcctBridgeSdkRoot)` (see `ModelScript.Occt.csproj` and `Directory.Build.props`).
+- `OcctNative.dll` and the OCCT/third-party native runtime are staged from the Bridge SDK into build/publish outputs.
+- If the SDK cannot be located or fails validation, the build fails and the app cannot start.
 
 Install or update the Bridge SDK from the OcctCSharpBridge repository:
 

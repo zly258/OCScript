@@ -4,6 +4,8 @@
 
 ModelScript 是一款基于 WPF 与 Open CASCADE Technology（OCCT）的 Windows x64 参数化 CAD 编辑器。项目采用严格的 JSON 文档模型、带类型的参数/表达式、命令内嵌变换，以及基于 OCCT 的预览与导出管线。
 
+> **依赖声明：** 本项目依赖 **OcctCSharpBridge**（3.0 版本，ABI 5 共享 Binary SDK）作为 OCCT 互操作层。所有 OCCT 访问都通过 Bridge 程序集 `OcctNet.dll`、`OcctNet.Wpf.dll` 及其原生 `OcctNative.dll` 完成。ModelScript 不构建、不内置、不缓存 Bridge 二进制——构建或运行前必须先在机器上安装 Bridge SDK。详见 [Bridge SDK 与构建](#bridge-sdk-与构建)。
+
 ## 主要能力
 
 - 参数与表达式类型：`Double`、`Integer`、`Degree`、`String`、`Boolean`。
@@ -34,11 +36,17 @@ ModelScript 是一款基于 WPF 与 Open CASCADE Technology（OCCT）的 Windows
 | Target Framework | `net10.0-windows7.0` |
 | C# | 14 |
 | 几何内核 | OCCT 7.9.0 |
-| Bridge | OcctCSharpBridge 3.0，ABI 5 共享 Binary SDK |
+| **必需依赖** | **OcctCSharpBridge 3.0，ABI 5 共享 Binary SDK（构建或运行前必须已安装）** |
 
 ## Bridge SDK 与构建
 
 ModelScript 现在直接消费机器上已安装的 OcctCSharpBridge SDK，不再在本仓库中克隆、重建、同步或缓存 Bridge 二进制。
+
+Bridge SDK 是构建期与运行期的硬依赖，不是可选组件：
+
+- `OcctNet.dll` 与 `OcctNet.Wpf.dll` 通过 `$(OcctBridgeSdkRoot)` 引用（见 `ModelScript.Occt.csproj` 与 `Directory.Build.props`）。
+- `OcctNative.dll` 及 OCCT/第三方 Native Runtime 由 Bridge SDK 部署到构建/发布产物中。
+- 若无法定位 SDK 或校验失败，构建会失败，程序也无法启动。
 
 在 OcctCSharpBridge 仓库中安装或更新共享 SDK：
 
