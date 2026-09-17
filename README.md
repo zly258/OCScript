@@ -19,11 +19,11 @@ ModelScript is a Windows x64 parametric CAD editor built with WPF and Open CASCA
 
 ## UI screenshot
 
-This branch contains the **Avalonia** editor for Windows x64. The screenshot below is reserved for the English Avalonia UI; add your image at the indicated path.
+This branch contains the **WPF** editor for Windows x64.
 
 ![wpf editor — English](docs/screenshots/wpf-en-US.png)
 
-Use `docs/screenshots/wpf-zh-CN.png` for the Chinese UI shown in [简体中文文档](README.zh-CN.md). This branch needs only these two screenshots.
+Use `docs/screenshots/wpf-zh-CN.png` for the Chinese UI shown in [简体中文文档](README.zh-CN.md).
 
 ## Requirements
 
@@ -33,19 +33,26 @@ Use `docs/screenshots/wpf-zh-CN.png` for the Chinese UI shown in [简体中文�
 | .NET SDK | Stable .NET 10 SDK |
 | Target framework | `net10.0-windows7.0` |
 | C# | 14 |
-| Geometry kernel | OCCT 7.9 |
-| Bridge | OcctCSharpBridge 3, ABI 5 Binary SDK |
+| Geometry kernel | OCCT 7.9.0 |
+| Bridge | OcctCSharpBridge 3.0, ABI 5 shared Binary SDK |
 
-## Build and dependency sync
+## Bridge SDK and build
 
-Dependency synchronization is separate from project builds:
+ModelScript consumes the machine-installed OcctCSharpBridge SDK directly. It no longer clones, rebuilds, synchronizes, or caches Bridge binaries under this repository.
+
+Install or update the Bridge SDK from the OcctCSharpBridge repository:
 
 ```powershell
-.\sync.ps1
-.\sync.ps1 -BridgeBranch main-dev
+.\publish.ps1 -OcctRoot "D:\tools\occt-vc144-64"
 ```
 
-`sync.ps1` builds and installs the selected OcctCSharpBridge Binary SDK and synchronizes the OCCT native runtime. Generated dependencies live under `external/` and are not committed.
+The default SDK location is:
+
+```text
+C:\Program Files\OcctCSharpBridge\SDK\3.0\win-x64
+```
+
+To use another installed SDK location, set `OCCTCSHARPBRIDGE_SDK` or pass `-BridgeSdk` to ModelScript's build/publish scripts.
 
 Normal build:
 
@@ -53,24 +60,27 @@ Normal build:
 .\build.ps1 Release
 ```
 
-Run:
+Clean build:
 
 ```powershell
-.\run.ps1
+.\build.ps1 Release -Clean
 ```
 
-Publish:
+Run with an explicit OCCT 7.9 installation:
 
 ```powershell
-.\publish.ps1 -Configuration Release
+.\run.ps1 -OcctRoot "D:\tools\occt-vc144-64"
 ```
 
-If OCCT cannot be discovered automatically:
+`run.ps1` also accepts `OCCT_ROOT` or `CASROOT`; if neither is set it uses `D:\tools\occt-vc144-64` as the local default.
+
+Publish a self-contained package:
 
 ```powershell
-.\sync.ps1 -OcctRoot "D:\tools\occt-vc144-64"
-.\sync.ps1 -BridgeBranch main-dev -OcctRoot "D:\tools\occt-vc144-64"
+.\publish.ps1 -Configuration Release -OcctRoot "D:\tools\occt-vc144-64"
 ```
+
+Publishing copies the validated Bridge native library plus the OCCT/third-party native runtime into the package `runtime/` directory. These deployment files are generated artifacts and are not kept as a second SDK in the source tree.
 
 ## Project structure
 
@@ -83,8 +93,8 @@ ModelScript.Graphics/         Geometry build contracts and build pipeline
 ModelScript.Occt/             OCCT preview, scene selection/control, CAD export
 ModelScript.Mcp/              MCP process and editor Pipe client
 Samples/                      Built-in schema-v8 samples
-tools/                        Bridge/OCCT synchronization scripts
-sync.ps1                      Dependency synchronization entry point
+Directory.Build.props         Shared build settings and Bridge SDK location
+Directory.Build.targets       Bridge SDK validation and development native staging
 build.ps1                     Build entry point
 run.ps1                       Application launch entry point
 publish.ps1                   Release package entry point
@@ -113,8 +123,9 @@ Core rules:
 - Source, XAML, JSON, Markdown, PowerShell, and project files use UTF-8 with BOM.
 - Keep UI text in localization resources.
 - Keep Ribbon commands, `SupportedCommandCatalog`, JSON factory, help, and documentation aligned.
-- Keep Core UI-neutral, Graphics kernel-neutral, and OCCT runtime staging separate.
-- Consume only the validated generated Bridge Binary SDK and do not commit Bridge binaries or duplicated Bridge source.
+- Keep Core UI-neutral and Graphics kernel-neutral.
+- Consume only the installed, validated OcctCSharpBridge Binary SDK; do not commit Bridge binaries, duplicated Bridge source, or a repository-local SDK cache.
+- Keep OCCT native deployment staging inside build/publish outputs rather than under source control.
 
 ## Data locations
 

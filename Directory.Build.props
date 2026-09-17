@@ -12,5 +12,7 @@
     <NoWarn>$(NoWarn);CA1861;CA1310;CA1866</NoWarn>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Product>ModelScript</Product>
+    <OcctBridgeSdkRoot Condition="'$(OCCTCSHARPBRIDGE_SDK)' != ''">$(OCCTCSHARPBRIDGE_SDK)</OcctBridgeSdkRoot>
+    <OcctBridgeSdkRoot Condition="'$(OcctBridgeSdkRoot)' == ''">$(ProgramFiles)\OcctCSharpBridge\SDK\3.0\win-x64</OcctBridgeSdkRoot>
   </PropertyGroup>
 </Project>

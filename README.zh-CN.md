@@ -19,11 +19,11 @@ ModelScript 是一款基于 WPF 与 Open CASCADE Technology（OCCT）的 Windows
 
 ## 界面截图
 
-本分支是基于 **Avalonia** 的 Windows x64 编辑器。以下位置预留给中文 Avalonia 界面截图，按指定路径放入图片即可显示。
+本分支是基于 **WPF** 的 Windows x64 编辑器。
 
 ![wpf 中文界面](docs/screenshots/wpf-zh-CN.png)
 
-英文截图使用 `docs/screenshots/wpf-en-US.png`，由 [English documentation](README.md) 引用。本分支只需这两张截图。
+英文截图使用 `docs/screenshots/wpf-en-US.png`。
 
 ## 环境要求
 
@@ -33,44 +33,54 @@ ModelScript 是一款基于 WPF 与 Open CASCADE Technology（OCCT）的 Windows
 | .NET SDK | 稳定版 .NET 10 SDK |
 | Target Framework | `net10.0-windows7.0` |
 | C# | 14 |
-| 几何内核 | OCCT 7.9 |
-| Bridge | OcctCSharpBridge 3，ABI 5 Binary SDK |
+| 几何内核 | OCCT 7.9.0 |
+| Bridge | OcctCSharpBridge 3.0，ABI 5 共享 Binary SDK |
 
-## 构建与依赖同步
+## Bridge SDK 与构建
 
-依赖同步与项目构建分离：
+ModelScript 现在直接消费机器上已安装的 OcctCSharpBridge SDK，不再在本仓库中克隆、重建、同步或缓存 Bridge 二进制。
+
+在 OcctCSharpBridge 仓库中安装或更新共享 SDK：
 
 ```powershell
-.\sync.ps1
-.\sync.ps1 -BridgeBranch main-dev
+.\publish.ps1 -OcctRoot "D:\tools\occt-vc144-64"
 ```
 
-`sync.ps1` 负责构建并安装指定 OcctCSharpBridge 分支的 Binary SDK，并同步 OCCT Native Runtime。生成依赖位于 `external/`，不提交到 Git。
+默认安装位置：
 
-日常构建直接使用已同步依赖：
+```text
+C:\Program Files\OcctCSharpBridge\SDK\3.0\win-x64
+```
+
+如需使用其他安装位置，可设置 `OCCTCSHARPBRIDGE_SDK`，也可以给 ModelScript 的构建/发布脚本传入 `-BridgeSdk`。
+
+日常构建：
 
 ```powershell
 .\build.ps1 Release
 ```
 
-启动：
+清理后构建：
 
 ```powershell
-.\run.ps1
+.\build.ps1 Release -Clean
 ```
 
-发布：
+显式指定 OCCT 7.9 安装目录启动：
 
 ```powershell
-.\publish.ps1 -Configuration Release
+.\run.ps1 -OcctRoot "D:\tools\occt-vc144-64"
 ```
 
-如果无法自动发现 OCCT，可显式指定：
+`run.ps1` 也会读取 `OCCT_ROOT` 或 `CASROOT`；都未设置时，本地默认使用 `D:\tools\occt-vc144-64`。
+
+发布自包含包：
 
 ```powershell
-.\sync.ps1 -OcctRoot "D:\tools\occt-vc144-64"
-.\sync.ps1 -BridgeBranch main-dev -OcctRoot "D:\tools\occt-vc144-64"
+.\publish.ps1 -Configuration Release -OcctRoot "D:\tools\occt-vc144-64"
 ```
+
+发布时会把已校验 Bridge SDK 中的 Native Bridge，以及 OCCT/第三方 Native Runtime 放入发布包的 `runtime/` 目录。这些文件仅属于构建/发布产物，不再作为第二套 SDK 保存在源码仓库中。
 
 ## 项目结构
 
@@ -83,8 +93,8 @@ ModelScript.Graphics/         几何构建契约与构建管线
 ModelScript.Occt/             OCCT 预览、场景选择/控制、CAD 导出
 ModelScript.Mcp/              MCP 进程与编辑器 Pipe Client
 Samples/                      内置 schema-v8 示例
-tools/                        Bridge/OCCT 同步脚本
-sync.ps1                      依赖同步入口
+Directory.Build.props         公共构建设置与 Bridge SDK 路径
+Directory.Build.targets       Bridge SDK 校验与开发期 Native 部署
 build.ps1                     构建入口
 run.ps1                       程序启动入口
 publish.ps1                   发布打包入口
@@ -113,8 +123,9 @@ ModelScript 当前只接受 **JSON schema v8**。不保留旧 XML 读取、隐�
 - Source、XAML、JSON、Markdown、PowerShell、项目文件统一 UTF-8 with BOM。
 - UI 文本放入本地化资源，不在视图中硬编码业务语言文本。
 - Ribbon、`SupportedCommandCatalog`、JSON Factory、帮助和文档保持一致。
-- Core 保持 UI 无关，Graphics 保持内核无关，OCCT Runtime 独立同步。
-- 只消费校验后的 Bridge Binary SDK，不提交 Bridge 二进制或重复源码。
+- Core 保持 UI 无关，Graphics 保持内核无关。
+- 只消费机器上已安装并校验的 OcctCSharpBridge Binary SDK；不提交 Bridge 二进制、重复源码或仓库本地 SDK 缓存。
+- OCCT Native 部署仅在构建/发布产物中生成，不再同步进源码目录。
 
 ## 数据位置
 

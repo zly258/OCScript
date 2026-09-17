@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <UseWPF>true</UseWPF>
     <AssemblyName>ModelScript.Occt</AssemblyName>
@@ -12,11 +12,11 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="OcctNet">
-      <HintPath>..\external\OcctCSharpBridge\win-x64\OcctNet.dll</HintPath>
+      <HintPath>$(OcctBridgeSdkRoot)\OcctNet.dll</HintPath>
       <Private>true</Private>
     </Reference>
     <Reference Include="OcctNet.Wpf">
-      <HintPath>..\external\OcctCSharpBridge\win-x64\OcctNet.Wpf.dll</HintPath>
+      <HintPath>$(OcctBridgeSdkRoot)\OcctNet.Wpf.dll</HintPath>
       <Private>true</Private>
     </Reference>
   </ItemGroup>

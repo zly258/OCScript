@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <ModelScriptUsesOcctBridge Condition="'$(MSBuildProjectName)' == 'ModelScript.Occt' or '$(MSBuildProjectName)' == 'ModelScript.App'">true</ModelScriptUsesOcctBridge>
+  </PropertyGroup>
+
+  <Target Name="ValidateOcctBridgeSdk"
+          BeforeTargets="ResolveReferences"
+          Condition="'$(ModelScriptUsesOcctBridge)' == 'true'">
+    <Error Condition="!Exists('$(OcctBridgeSdkRoot)\OcctNative.dll')" Text="OcctCSharpBridge SDK is missing or incomplete at '$(OcctBridgeSdkRoot)'. Install it with the Bridge publish.ps1 script or set OCCTCSHARPBRIDGE_SDK." />
+    <Error Condition="!Exists('$(OcctBridgeSdkRoot)\OcctNet.dll')" Text="OcctNet.dll is missing from '$(OcctBridgeSdkRoot)'." />
+    <Error Condition="!Exists('$(OcctBridgeSdkRoot)\OcctNet.Wpf.dll')" Text="OcctNet.Wpf.dll is missing from '$(OcctBridgeSdkRoot)'." />
+    <Error Condition="!Exists('$(OcctBridgeSdkRoot)\bridge-contract.json')" Text="bridge-contract.json is missing from '$(OcctBridgeSdkRoot)'." />
+    <Error Condition="!Exists('$(OcctBridgeSdkRoot)\bridge-manifest.json')" Text="bridge-manifest.json is missing from '$(OcctBridgeSdkRoot)'." />
+  </Target>
+
+  <Target Name="CopyOcctBridgeNativeForDevelopment"
+          AfterTargets="Build"
+          Condition="'$(MSBuildProjectName)' == 'ModelScript.App'">
+    <Copy SourceFiles="$(OcctBridgeSdkRoot)\OcctNative.dll"
+          DestinationFolder="$(TargetDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>
