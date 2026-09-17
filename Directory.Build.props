@@ -12,7 +12,11 @@
     <NoWarn>$(NoWarn);CA1861;CA1310;CA1866</NoWarn>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Product>ModelScript</Product>
+    <OcctBridgeLocalPortable>$(MSBuildThisFileDirectory)..\OcctCSharpBridge\artifacts\publish\OcctCSharpBridge-3.0.0-win-x64-portable</OcctBridgeLocalPortable>
     <OcctBridgeSdkRoot Condition="'$(OCCTCSHARPBRIDGE_SDK)' != ''">$(OCCTCSHARPBRIDGE_SDK)</OcctBridgeSdkRoot>
+    <OcctBridgeSdkRoot Condition="'$(OcctBridgeSdkRoot)' == '' and Exists('$(OcctBridgeLocalPortable)\package-manifest.json')">$(OcctBridgeLocalPortable)</OcctBridgeSdkRoot>
     <OcctBridgeSdkRoot Condition="'$(OcctBridgeSdkRoot)' == ''">$(ProgramFiles)\OcctCSharpBridge\SDK\3.0\win-x64</OcctBridgeSdkRoot>
+    <OcctBridgeRuntimeRoot Condition="Exists('$(OcctBridgeSdkRoot)\OcctNative.dll')">$(OcctBridgeSdkRoot)</OcctBridgeRuntimeRoot>
+    <OcctBridgeRuntimeRoot Condition="'$(OcctBridgeRuntimeRoot)' == '' and Exists('$(OcctBridgeSdkRoot)\runtime\OcctNative.dll')">$(OcctBridgeSdkRoot)\runtime</OcctBridgeRuntimeRoot>
   </PropertyGroup>
 </Project>

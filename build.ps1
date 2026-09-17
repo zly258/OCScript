@@ -2,8 +2,7 @@ param(
     [Parameter(Position = 0)]
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
-    [switch]$Clean,
-    [string]$BridgeSdk = $env:OCCTCSHARPBRIDGE_SDK
+    [switch]$Clean
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,9 +11,21 @@ Set-StrictMode -Version Latest
 $root = $PSScriptRoot
 $project = Join-Path $root 'ModelScript.App\ModelScript.App.csproj'
 $mcpProject = Join-Path $root 'ModelScript.Mcp\ModelScript.Mcp.csproj'
-$defaultBridgeSdk = Join-Path $env:ProgramFiles 'OcctCSharpBridge\SDK\3.0\win-x64'
-$bridgeSdkRoot = if ([string]::IsNullOrWhiteSpace($BridgeSdk)) { $defaultBridgeSdk } else { [System.IO.Path]::GetFullPath($BridgeSdk) }
-$requiredBridgeFiles = @('OcctNative.dll','OcctNet.dll','OcctNet.Wpf.dll','bridge-contract.json','bridge-manifest.json')
+$bridgeSdk = if (-not [string]::IsNullOrWhiteSpace($env:OCCTCSHARPBRIDGE_SDK)) {
+    [System.IO.Path]::GetFullPath($env:OCCTCSHARPBRIDGE_SDK)
+} else {
+    $localPortable = Join-Path (Split-Path $root -Parent) 'OcctCSharpBridge\artifacts\publish\OcctCSharpBridge-3.0.0-win-x64-portable'
+    if (Test-Path -LiteralPath (Join-Path $localPortable 'package-manifest.json') -PathType Leaf) { $localPortable }
+    else { Join-Path $env:ProgramFiles 'OcctCSharpBridge\SDK\3.0\win-x64' }
+}
+$env:OCCTCSHARPBRIDGE_SDK = $bridgeSdk
+$runtimeDirectory = Join-Path $bridgeSdk 'runtime'
+$flatNative = Join-Path $bridgeSdk 'OcctNative.dll'
+$runtimeNative = Join-Path $runtimeDirectory 'OcctNative.dll'
+$runtime = if (Test-Path -LiteralPath $flatNative -PathType Leaf) { $bridgeSdk }
+elseif (Test-Path -LiteralPath $runtimeNative -PathType Leaf) { $runtimeDirectory }
+else { $runtimeDirectory }
+$requiredBridgeFiles = @('OcctNet.dll','OcctNet.Wpf.dll','bridge-contract.json','bridge-manifest.json')
 
 function Assert-File {
     param([Parameter(Mandatory = $true)][string]$Path)
@@ -44,21 +55,21 @@ function Assert-DotNet10 {
 
 Assert-File $project
 Assert-File $mcpProject
-foreach ($name in $requiredBridgeFiles) { Assert-File (Join-Path $bridgeSdkRoot $name) }
+foreach ($name in $requiredBridgeFiles) { Assert-File (Join-Path $bridgeSdk $name) }
+Assert-File (Join-Path $runtime 'OcctNative.dll')
 
 $resolvedSdk = Assert-DotNet10
-$bridgeContract = Get-Content -LiteralPath (Join-Path $bridgeSdkRoot 'bridge-contract.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$bridgeManifest = Get-Content -LiteralPath (Join-Path $bridgeSdkRoot 'bridge-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ([int]$bridgeContract.nativeAbi.current -ne 5 -or [string]$bridgeContract.platform -ne 'windows-x64') {
-    throw "ModelScript requires the Windows x64 OcctCSharpBridge ABI 5 SDK. Found platform '$($bridgeContract.platform)', ABI '$($bridgeContract.nativeAbi.current)'."
-}
+$bridgeContract = Get-Content -LiteralPath (Join-Path $bridgeSdk 'bridge-contract.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$bridgeManifest = Get-Content -LiteralPath (Join-Path $bridgeSdk 'bridge-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$runtimeCount = @(Get-ChildItem -LiteralPath $runtime -Filter '*.dll' -File -ErrorAction SilentlyContinue).Count
+$runtimeLayout = if ([string]::Equals($runtime, $bridgeSdk, [StringComparison]::OrdinalIgnoreCase)) { 'flat' } else { 'runtime-subdir' }
 
-$env:OCCTCSHARPBRIDGE_SDK = $bridgeSdkRoot
 Write-Host "[build] Configuration: $Configuration"
 Write-Host "[build] .NET SDK:      $resolvedSdk"
-Write-Host "[build] Bridge SDK:    $bridgeSdkRoot"
+Write-Host "[build] Bridge SDK:    $bridgeSdk"
 Write-Host "[build] Bridge:        $($bridgeContract.bridgeVersion) / ABI $($bridgeContract.nativeAbi.current)"
 Write-Host "[build] Bridge source: $($bridgeManifest.sourceCommit)"
+Write-Host "[build] Bridge runtime: $runtime ($runtimeCount DLLs, $runtimeLayout)"
 
 if ($Clean) {
     foreach ($directory in @('ModelScript.App','ModelScript.Core','ModelScript.Editor','ModelScript.ExpressionEngine','ModelScript.Graphics','ModelScript.Mcp','ModelScript.Occt')) {

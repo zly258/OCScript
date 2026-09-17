@@ -6,7 +6,6 @@ param(
     [string]$OutputPath = '',
     [switch]$FrameworkDependent,
     [switch]$NoArchive,
-    [string]$BridgeSdk = $env:OCCTCSHARPBRIDGE_SDK,
     [string]$OcctRoot = $env:OCCT_ROOT
 )
 
@@ -16,8 +15,20 @@ Set-StrictMode -Version Latest
 $root = [System.IO.Path]::GetFullPath($PSScriptRoot)
 $project = Join-Path $root 'ModelScript.App\ModelScript.App.csproj'
 $buildScript = Join-Path $root 'build.ps1'
-$defaultBridgeSdk = Join-Path $env:ProgramFiles 'OcctCSharpBridge\SDK\3.0\win-x64'
-$bridgeSdkRoot = if ([string]::IsNullOrWhiteSpace($BridgeSdk)) { $defaultBridgeSdk } else { [System.IO.Path]::GetFullPath($BridgeSdk) }
+$bridgeSdk = if (-not [string]::IsNullOrWhiteSpace($env:OCCTCSHARPBRIDGE_SDK)) {
+    [System.IO.Path]::GetFullPath($env:OCCTCSHARPBRIDGE_SDK)
+} else {
+    $localPortable = Join-Path (Split-Path $root -Parent) 'OcctCSharpBridge\artifacts\publish\OcctCSharpBridge-3.0.0-win-x64-portable'
+    if (Test-Path -LiteralPath (Join-Path $localPortable 'package-manifest.json') -PathType Leaf) { $localPortable }
+    else { Join-Path $env:ProgramFiles 'OcctCSharpBridge\SDK\3.0\win-x64' }
+}
+$env:OCCTCSHARPBRIDGE_SDK = $bridgeSdk
+$runtimeDirectory = Join-Path $bridgeSdk 'runtime'
+$flatNative = Join-Path $bridgeSdk 'OcctNative.dll'
+$runtimeNative = Join-Path $runtimeDirectory 'OcctNative.dll'
+$bridgeRuntime = if (Test-Path -LiteralPath $flatNative -PathType Leaf) { $bridgeSdk }
+elseif (Test-Path -LiteralPath $runtimeNative -PathType Leaf) { $runtimeDirectory }
+else { $runtimeDirectory }
 $defaultOutput = Join-Path $root "artifacts\publish\ModelScript-$Configuration-$RuntimeIdentifier"
 $output = if ([string]::IsNullOrWhiteSpace($OutputPath)) {
     [System.IO.Path]::GetFullPath($defaultOutput)
@@ -85,9 +96,10 @@ function Assert-PublishedFile {
 
 Assert-File $project
 Assert-File $buildScript
-foreach ($name in @('OcctNative.dll','OcctNet.dll','OcctNet.Wpf.dll','bridge-contract.json','bridge-manifest.json')) {
-    Assert-File (Join-Path $bridgeSdkRoot $name)
+foreach ($name in @('OcctNet.dll','OcctNet.Wpf.dll','bridge-contract.json','bridge-manifest.json')) {
+    Assert-File (Join-Path $bridgeSdk $name)
 }
+Assert-File (Join-Path $bridgeRuntime 'OcctNative.dll')
 Assert-SafeOutputPath $output
 
 if ([string]::IsNullOrWhiteSpace($OcctRoot)) { $OcctRoot = $env:CASROOT }
@@ -98,11 +110,10 @@ if ([string]::IsNullOrWhiteSpace($occtBin)) {
     throw "OCCT 7.9 runtime was not found below '$OcctRoot'. Pass -OcctRoot or set OCCT_ROOT/CASROOT."
 }
 
-$env:OCCTCSHARPBRIDGE_SDK = $bridgeSdkRoot
 $selfContainedValue = if ($FrameworkDependent) { 'false' } else { 'true' }
 
 Write-Host '[publish] Building projects...' -ForegroundColor Cyan
-& $buildScript -Configuration $Configuration -BridgeSdk $bridgeSdkRoot
+& $buildScript -Configuration $Configuration
 if (-not $?) { throw 'Project build failed.' }
 
 if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Recurse -Force }
@@ -111,7 +122,8 @@ New-Item -ItemType Directory -Path $output -Force | Out-Null
 Write-Host "[publish] Configuration:  $Configuration"
 Write-Host "[publish] Runtime:        $RuntimeIdentifier"
 Write-Host "[publish] Self-contained: $selfContainedValue"
-Write-Host "[publish] Bridge SDK:     $bridgeSdkRoot"
+Write-Host "[publish] Bridge SDK:     $bridgeSdk"
+Write-Host "[publish] Bridge runtime: $bridgeRuntime"
 Write-Host "[publish] OCCT root:      $OcctRoot"
 Write-Host "[publish] Output:         $output"
 
@@ -130,9 +142,9 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXIT
 New-Item -ItemType Directory -Path $runtimeOutput -Force | Out-Null
 $rootNative = Join-Path $output 'OcctNative.dll'
 if (Test-Path -LiteralPath $rootNative -PathType Leaf) { Remove-Item -LiteralPath $rootNative -Force }
-Copy-Item -LiteralPath (Join-Path $bridgeSdkRoot 'OcctNative.dll') -Destination (Join-Path $runtimeOutput 'OcctNative.dll') -Force
-Copy-Item -LiteralPath (Join-Path $bridgeSdkRoot 'bridge-contract.json') -Destination (Join-Path $output 'bridge-contract.json') -Force
-Copy-Item -LiteralPath (Join-Path $bridgeSdkRoot 'bridge-manifest.json') -Destination (Join-Path $output 'bridge-manifest.json') -Force
+Copy-Item -LiteralPath (Join-Path $bridgeRuntime 'OcctNative.dll') -Destination (Join-Path $runtimeOutput 'OcctNative.dll') -Force
+Copy-Item -LiteralPath (Join-Path $bridgeSdk 'bridge-contract.json') -Destination (Join-Path $output 'bridge-contract.json') -Force
+Copy-Item -LiteralPath (Join-Path $bridgeSdk 'bridge-manifest.json') -Destination (Join-Path $output 'bridge-manifest.json') -Force
 
 $copiedRuntimeDlls = Copy-NativeRuntime -SourceDirectory $occtBin -DestinationDirectory $runtimeOutput
 $thirdPartyRoot = Join-Path $OcctRoot '3rdparty-vc14-64'
