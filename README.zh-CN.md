@@ -1,6 +1,6 @@
 <h1 align="center">ModelScript</h1>
 
-<p align="center">基于 WPF、.NET 10 与 Open CASCADE Technology (OCCT) 的 Windows x64 参数化 CAD 编辑器，采用严格的 JSON schema v8 文档模型。</p>
+<p align="center"><b>用结构化参数、表达式和 JSON 命令创建可修改的 CAD 模型，结合 MCP 从 AI 生成几何，并支持 STEP/IGES 导出。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

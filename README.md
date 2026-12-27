@@ -1,6 +1,6 @@
 <h1 align="center">ModelScript</h1>
 
-<p align="center">Windows x64 parametric CAD editor built with WPF, .NET 10, and Open CASCADE Technology (OCCT) on a strict JSON schema v8 document model.</p>
+<p align="center"><b>Create editable parametric CAD models using typed parameters, expressions and structured JSON commands, with MCP integration and STEP/IGES export.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
