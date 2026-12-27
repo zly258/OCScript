@@ -27,33 +27,19 @@ ModelScript (`zly258/OCScript`) combines typed parameters and expressions, comma
 
 ## Architecture
 
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                       ModelScript.App (ModelScript.exe)                      │
-│               WPF desktop entry point and runtime composition                │
-└───────────────────┬───────────────────────────────────────┬──────────────────┘
-                    │                                       │
-                    ▼                                       ▼
-┌────────────────────────────────────┐   ┌─────────────────────────────────────┐
-│         ModelScript.Editor         │   │          ModelScript.Occt           │
-│  Command models, WPF UI, JSON v8   │◀──│  OCCT preview, selection, STEP/IGES │
-└──────────┬────────────────┬────────┘   └──────────┬──────────────┬───────────┘
-           │                │                       │              │
-           ▼                ▼                       ▼              │
-┌──────────────────┐ ┌────────────────────────┐ ┌──────────────────────┐
-│ ModelScript.Core │ │ ModelScript.Expression │ │ ModelScript.Graphics │
-│ Contracts, IDs,  │ │ Engine                 │ │ Kernel-neutral build │
-│ topology refs    │ │ Parsing & evaluation   │ │ contracts & pipeline │
-└──────────────────┘ └────────────────────────┘ └──────────────────────┘
-                                                                   │
-                                                                   ▼
-┌──────────────────────────────────┐               ┌───────────────────────────┐
-│  ModelScript.Mcp                 │ Named Pipe    │   OcctCSharpBridge 3.0    │
-│  (ModelScript.Mcp.exe, stdio)    │──────────────▶│   OcctNet / OcctNative    │
-│  Connects to ModelScript.exe     │ Agent.v1      │            │              │
-└──────────────────────────────────┘               │            ▼              │
-                                                   │       OCCT 7.9.0          │
-                                                   └───────────────────────────┘
+```mermaid
+flowchart TB
+    App["ModelScript.App / WPF"]
+    Editor["Editor and JSON document"]
+    Core["Core and ExpressionEngine"]
+    Graphics["Graphics / Occt build pipeline"]
+    Bridge["OcctCSharpBridge / OCCT"]
+    MCP["ModelScript.Mcp"]
+    MCP -->|Named pipe| App
+    App --> Editor
+    Editor --> Core
+    Editor --> Graphics
+    Graphics --> Bridge
 ```
 
 ## Usage Example

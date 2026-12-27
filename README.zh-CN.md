@@ -27,33 +27,19 @@ ModelScript（仓库：`zly258/OCScript`）将带类型的参数与表达式、�
 
 ## 架构概览
 
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                       ModelScript.App (ModelScript.exe)                      │
-│                           WPF 桌面入口与运行时组合                           │
-└───────────────────┬───────────────────────────────────────┬──────────────────┘
-                    │                                       │
-                    ▼                                       ▼
-┌────────────────────────────────────┐   ┌─────────────────────────────────────┐
-│         ModelScript.Editor         │   │          ModelScript.Occt           │
-│   Command 模型、WPF UI、JSON v8    │◀──│   OCCT 预览、场景选择、STEP/IGES    │
-└──────────┬────────────────┬────────┘   └──────────┬──────────────┬───────────┘
-           │                │                       │              │
-           ▼                ▼                       ▼              │
-┌──────────────────┐ ┌────────────────────────┐ ┌──────────────────────┐
-│ ModelScript.Core │ │ ModelScript.Expression │ │ ModelScript.Graphics │
-│ 元数据、ID、     │ │ Engine                 │ │ 内核无关的构建契约   │
-│ 拓扑引用契约     │ │ 表达式解析与求值       │ │ 与几何构建管线       │
-└──────────────────┘ └────────────────────────┘ └──────────────────────┘
-                                                                   │
-                                                                   ▼
-┌──────────────────────────────────┐               ┌───────────────────────────┐
-│  ModelScript.Mcp                 │ Named Pipe    │   OcctCSharpBridge 3.0    │
-│  (ModelScript.Mcp.exe, stdio)    │──────────────▶│   OcctNet / OcctNative    │
-│  连接运行中的 ModelScript.exe    │ Agent.v1      │            │              │
-└──────────────────────────────────┘               │            ▼              │
-                                                   │       OCCT 7.9.0          │
-                                                   └───────────────────────────┘
+```mermaid
+flowchart TB
+    App["ModelScript.App / WPF"]
+    Editor["编辑器与 JSON 文档"]
+    Core["Core 与表达式引擎"]
+    Graphics["Graphics / Occt 建模管线"]
+    Bridge["OcctCSharpBridge / OCCT"]
+    MCP["ModelScript.Mcp"]
+    MCP -->|命名管道| App
+    App --> Editor
+    Editor --> Core
+    Editor --> Graphics
+    Graphics --> Bridge
 ```
 
 ## 使用示例
